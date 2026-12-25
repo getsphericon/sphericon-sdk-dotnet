@@ -1,3 +1,5 @@
 /tmp/
 bin/
 obj/
+# The generator's own log differs from run to run.
+.kiota.log
