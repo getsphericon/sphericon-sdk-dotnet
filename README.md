@@ -33,6 +33,9 @@ one. Without it your requests, with the data in them, go to `api.sphericon.app`:
 var client = Sphericon.Client.Connect(token, new Uri("https://crm.example.com/api"));
 ```
 
+The third argument of `Connect` takes an `HttpMessageHandler`, for a proxy or a certificate of your
+own.
+
 Every request carries `Sphericon-Version`, the API version the client was generated against, so an
 instance that upgrades does not change what your server is answered.
 

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.Serialization;
 using Microsoft.Kiota.Abstractions.Authentication;
@@ -17,13 +18,14 @@ public static class Client
     /// <summary>Connects to the external API with a workspace token.</summary>
     /// <param name="token">The workspace API token.</param>
     /// <param name="apiUrl">The API URL of an instance you host yourself, such as https://crm.example.com/api.</param>
-    public static ApiClient Connect(string token, Uri? apiUrl = null)
+    /// <param name="handler">The HTTP handler that sends the requests, for a proxy or a certificate of your own.</param>
+    public static ApiClient Connect(string token, Uri? apiUrl = null, HttpMessageHandler? handler = null)
     {
         apiUrl ??= ProductionUrl;
         var auth = new ApiKeyAuthenticationProvider(
             $"Bearer {token}", "Authorization", ApiKeyAuthenticationProvider.KeyLocation.Header, apiUrl.Host);
         // The API version this SDK was generated against, the contract's latest: sent on every request.
-        var http = KiotaClientFactory.Create();
+        var http = KiotaClientFactory.Create(handler);
         http.DefaultRequestHeaders.Add("Sphericon-Version", Version);
         var adapter = new HttpClientRequestAdapter(auth, httpClient: http) { BaseUrl = apiUrl.AbsoluteUri.TrimEnd('/') };
         return new ApiClient(adapter);
