@@ -18,7 +18,7 @@ Or run `dotnet pack` in it to build a NuGet package.
 
 ## Connect
 
-Create an API token in the workspace's **Settings → Developers** and keep it on the server:
+Create an API token in the workspace's **Settings → API access** and keep it on the server:
 
 ```csharp
 var client = Sphericon.Client.Connect(Environment.GetEnvironmentVariable("SPHERICON_API_TOKEN")!);
