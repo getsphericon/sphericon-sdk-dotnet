@@ -1,0 +1,11 @@
+min_version = "2026.12.11"
+
+[tools]
+dotnet = "10.0.405"
+
+[tasks.test]
+description = "Build the package and run the tests"
+run = [
+  "dotnet pack Sphericon.csproj --output tmp/package",
+  "dotnet run tests/Client.cs",
+]
