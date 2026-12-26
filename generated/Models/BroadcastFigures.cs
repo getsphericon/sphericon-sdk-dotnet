@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// The delivery figures every Channel reports of a broadcast, derived from its recipients and theirmessages: a Broadcast&apos;s summary answers them, and each Channel&apos;s figures on /site spread them besidethe figures of its own (ADR 0210).
+    /// The delivery figures every Channel reports of a broadcast, derived from its recipients and theirmessages: a Broadcast&apos;s summary answers them, and each Channel&apos;s figures on /ui spread them besidethe figures of its own (ADR 0210).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BroadcastFigures : IAdditionalDataHolder, IBackedModel, IParsable
