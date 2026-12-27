@@ -14,6 +14,22 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class IntegrationConfig : IAdditionalDataHolder, IBackedModel, IParsable
     {
+        /// <summary>The Callback setup of the Connection&apos;s own address, where the Provider also posts to it; absent elsewhere.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.AccountCallback? AccountCallback
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AccountCallback?>("accountCallback"); }
+            set { BackingStore?.Set("accountCallback", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.AccountCallback AccountCallback
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AccountCallback>("accountCallback"); }
+            set { BackingStore?.Set("accountCallback", value); }
+        }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
         {
@@ -38,7 +54,7 @@ namespace Sphericon.Generated.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>How an SMS sender&apos;s callbacks reach the Integration&apos;s hook; absent for a sender of another Channel.</summary>
+        /// <summary>How an SMS or a WhatsApp sender&apos;s callbacks reach the Integration&apos;s hook; absent for a sender ofanother Channel.</summary>
         public global::Sphericon.Generated.Models.CallbackSetup? CallbackSetup
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.CallbackSetup?>("callbackSetup"); }
@@ -104,6 +120,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("values", value); }
         }
 #endif
+        /// <summary>The token to paste into the Provider beside `hookUrl`, where the Provider asks for one; presentonly while `callbackSetup` is `manual`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VerifyToken
+        {
+            get { return BackingStore?.Get<string?>("verifyToken"); }
+            set { BackingStore?.Set("verifyToken", value); }
+        }
+#nullable restore
+#else
+        public string VerifyToken
+        {
+            get { return BackingStore?.Get<string>("verifyToken"); }
+            set { BackingStore?.Set("verifyToken", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.IntegrationConfig"/> and sets the default values.
         /// </summary>
@@ -130,6 +162,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "accountCallback", n => { AccountCallback = n.GetObjectValue<global::Sphericon.Generated.Models.AccountCallback>(global::Sphericon.Generated.Models.AccountCallback.CreateFromDiscriminatorValue); } },
                 { "address", n => { Address = n.GetStringValue(); } },
                 { "callbackSetup", n => { CallbackSetup = n.GetEnumValue<global::Sphericon.Generated.Models.CallbackSetup>(); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Sphericon.Generated.Models.IntegrationChannel>(); } },
@@ -137,6 +170,7 @@ namespace Sphericon.Generated.Models
                 { "kind", n => { Kind = n.GetEnumValue<global::Sphericon.Generated.Models.IntegrationConfig_kind>(); } },
                 { "providerId", n => { ProviderId = n.GetStringValue(); } },
                 { "values", n => { Values = n.GetObjectValue<global::Sphericon.Generated.Models.SenderValues>(global::Sphericon.Generated.Models.SenderValues.CreateFromDiscriminatorValue); } },
+                { "verifyToken", n => { VerifyToken = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -146,6 +180,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.AccountCallback>("accountCallback", AccountCallback);
             writer.WriteStringValue("address", Address);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.CallbackSetup>("callbackSetup", CallbackSetup);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.IntegrationChannel>("channel", Channel);
@@ -153,6 +188,7 @@ namespace Sphericon.Generated.Models
             writer.WriteEnumValue<global::Sphericon.Generated.Models.IntegrationConfig_kind>("kind", Kind);
             writer.WriteStringValue("providerId", ProviderId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.SenderValues>("values", Values);
+            writer.WriteStringValue("verifyToken", VerifyToken);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

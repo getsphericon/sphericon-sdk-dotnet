@@ -14,12 +14,22 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OrderRevenueTestInput : IBackedModel, IParsable
     {
-        /// <summary>The bound in the minor unit of `currency` (cents for USD, whole yen for JPY): zero or more</summary>
-        public long? Amount
+        /// <summary>The bound, a decimal string in the main unit of `currency`, such as `50.00` or `50` for USD: zero ormore, and refused with more decimal places than ISO 4217 gives the currency</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Amount
         {
-            get { return BackingStore?.Get<long?>("amount"); }
+            get { return BackingStore?.Get<string?>("amount"); }
             set { BackingStore?.Set("amount", value); }
         }
+#nullable restore
+#else
+        public string Amount
+        {
+            get { return BackingStore?.Get<string>("amount"); }
+            set { BackingStore?.Set("amount", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>The currency of the Orders summed and of the bound</summary>
@@ -97,7 +107,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "amount", n => { Amount = n.GetLongValue(); } },
+                { "amount", n => { Amount = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "line", n => { Line = n.GetObjectValue<global::Sphericon.Generated.Models.LineFilterInput>(global::Sphericon.Generated.Models.LineFilterInput.CreateFromDiscriminatorValue); } },
                 { "measure", n => { Measure = n.GetEnumValue<global::Sphericon.Generated.Models.OrderRevenueTestInput_measure>(); } },
@@ -112,7 +122,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteLongValue("amount", Amount);
+            writer.WriteStringValue("amount", Amount);
             writer.WriteStringValue("currency", Currency);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.LineFilterInput>("line", Line);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.OrderRevenueTestInput_measure>("measure", Measure);

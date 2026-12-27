@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AnalyticsEmailRow"/>, <see cref="global::Sphericon.Generated.Models.AnalyticsSmsRow"/>, <see cref="global::Sphericon.Generated.Models.AnalyticsTelegramRow"/>
+    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AnalyticsEmailRow"/>, <see cref="global::Sphericon.Generated.Models.AnalyticsSmsRow"/>, <see cref="global::Sphericon.Generated.Models.AnalyticsTelegramRow"/>, <see cref="global::Sphericon.Generated.Models.AnalyticsWhatsAppRow"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AnalyticsChannel : IBackedModel, IComposedTypeWrapper, IParsable
@@ -62,6 +62,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("AnalyticsTelegramRow", value); }
         }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.AnalyticsWhatsAppRow"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.AnalyticsWhatsAppRow? AnalyticsWhatsAppRow
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AnalyticsWhatsAppRow?>("AnalyticsWhatsAppRow"); }
+            set { BackingStore?.Set("AnalyticsWhatsAppRow", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.AnalyticsWhatsAppRow AnalyticsWhatsAppRow
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AnalyticsWhatsAppRow>("AnalyticsWhatsAppRow"); }
+            set { BackingStore?.Set("AnalyticsWhatsAppRow", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>
@@ -93,6 +109,10 @@ namespace Sphericon.Generated.Models
             {
                 result.AnalyticsTelegramRow = new global::Sphericon.Generated.Models.AnalyticsTelegramRow();
             }
+            else if("whatsapp".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.AnalyticsWhatsAppRow = new global::Sphericon.Generated.Models.AnalyticsWhatsAppRow();
+            }
             return result;
         }
         /// <summary>
@@ -112,6 +132,10 @@ namespace Sphericon.Generated.Models
             else if(AnalyticsTelegramRow != null)
             {
                 return AnalyticsTelegramRow.GetFieldDeserializers();
+            }
+            else if(AnalyticsWhatsAppRow != null)
+            {
+                return AnalyticsWhatsAppRow.GetFieldDeserializers();
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -133,6 +157,10 @@ namespace Sphericon.Generated.Models
             else if(AnalyticsTelegramRow != null)
             {
                 writer.WriteObjectValue<global::Sphericon.Generated.Models.AnalyticsTelegramRow>(null, AnalyticsTelegramRow);
+            }
+            else if(AnalyticsWhatsAppRow != null)
+            {
+                writer.WriteObjectValue<global::Sphericon.Generated.Models.AnalyticsWhatsAppRow>(null, AnalyticsWhatsAppRow);
             }
         }
     }

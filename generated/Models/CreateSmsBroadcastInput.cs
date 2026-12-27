@@ -16,22 +16,6 @@ namespace Sphericon.Generated.Models
     {
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>What the broadcast says; omitted is an empty text with link tracking on</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Sphericon.Generated.Models.SmsBroadcastContentInput? Content
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SmsBroadcastContentInput?>("content"); }
-            set { BackingStore?.Set("content", value); }
-        }
-#nullable restore
-#else
-        public global::Sphericon.Generated.Models.SmsBroadcastContentInput Content
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SmsBroadcastContentInput>("content"); }
-            set { BackingStore?.Set("content", value); }
-        }
-#endif
         /// <summary>Sending integration, of the broadcast&apos;s Channel; null or omitted means the Channel&apos;s default. An archived integration, or one of another Channel, is refused with 400.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,6 +80,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("topicId", value); }
         }
 #endif
+        /// <summary>What the broadcast says, one Variant for now; omitted is an empty text with link tracking on</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.SmsBroadcastVariantInput>? Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.SmsBroadcastVariantInput>?>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.SmsBroadcastVariantInput> Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.SmsBroadcastVariantInput>>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.CreateSmsBroadcastInput"/> and sets the default values.
         /// </summary>
@@ -121,11 +121,11 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "content", n => { Content = n.GetObjectValue<global::Sphericon.Generated.Models.SmsBroadcastContentInput>(global::Sphericon.Generated.Models.SmsBroadcastContentInput.CreateFromDiscriminatorValue); } },
                 { "integrationId", n => { IntegrationId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "segmentId", n => { SegmentId = n.GetStringValue(); } },
                 { "topicId", n => { TopicId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
+                { "variants", n => { Variants = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.SmsBroadcastVariantInput>(global::Sphericon.Generated.Models.SmsBroadcastVariantInput.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -135,11 +135,11 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Sphericon.Generated.Models.SmsBroadcastContentInput>("content", Content);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("integrationId", IntegrationId);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("segmentId", SegmentId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("topicId", TopicId);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.SmsBroadcastVariantInput>("variants", Variants);
         }
     }
 }

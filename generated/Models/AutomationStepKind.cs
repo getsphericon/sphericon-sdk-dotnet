@@ -47,6 +47,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Sms,
         #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp")]
+        #pragma warning disable CS1591
+        Whatsapp,
+        #pragma warning restore CS1591
         [EnumMember(Value = "wait")]
         #pragma warning disable CS1591
         Wait,

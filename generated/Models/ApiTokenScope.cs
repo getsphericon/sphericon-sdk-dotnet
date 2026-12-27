@@ -55,6 +55,14 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         TopicsWrite,
         #pragma warning restore CS1591
+        [EnumMember(Value = "results:read")]
+        #pragma warning disable CS1591
+        ResultsRead,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "results:write")]
+        #pragma warning disable CS1591
+        ResultsWrite,
+        #pragma warning restore CS1591
         [EnumMember(Value = "broadcasts:read")]
         #pragma warning disable CS1591
         BroadcastsRead,

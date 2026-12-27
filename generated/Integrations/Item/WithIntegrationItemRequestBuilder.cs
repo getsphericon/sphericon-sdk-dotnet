@@ -4,6 +4,8 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Sphericon.Generated.Integrations.Item.KeyRotations;
+using Sphericon.Generated.Integrations.Item.WhatsappTemplates;
+using Sphericon.Generated.Integrations.Item.WhatsappTestSend;
 using Sphericon.Generated.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -22,6 +24,16 @@ namespace Sphericon.Generated.Integrations.Item
         public global::Sphericon.Generated.Integrations.Item.KeyRotations.KeyRotationsRequestBuilder KeyRotations
         {
             get => new global::Sphericon.Generated.Integrations.Item.KeyRotations.KeyRotationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The whatsappTemplates property</summary>
+        public global::Sphericon.Generated.Integrations.Item.WhatsappTemplates.WhatsappTemplatesRequestBuilder WhatsappTemplates
+        {
+            get => new global::Sphericon.Generated.Integrations.Item.WhatsappTemplates.WhatsappTemplatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The whatsappTestSend property</summary>
+        public global::Sphericon.Generated.Integrations.Item.WhatsappTestSend.WhatsappTestSendRequestBuilder WhatsappTestSend
+        {
+            get => new global::Sphericon.Generated.Integrations.Item.WhatsappTestSend.WhatsappTestSendRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Integrations.Item.WithIntegrationItemRequestBuilder"/> and sets the default values.

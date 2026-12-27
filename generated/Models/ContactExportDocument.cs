@@ -166,6 +166,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("visitors", value); }
         }
 #endif
+        /// <summary>WhatsApp user ids of the contact&apos;s number</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.ContactExportWhatsappUserId>? WhatsappUserIds
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.ContactExportWhatsappUserId>?>("whatsappUserIds"); }
+            set { BackingStore?.Set("whatsappUserIds", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.ContactExportWhatsappUserId> WhatsappUserIds
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.ContactExportWhatsappUserId>>("whatsappUserIds"); }
+            set { BackingStore?.Set("whatsappUserIds", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ContactExportDocument"/> and sets the default values.
         /// </summary>
@@ -201,6 +217,7 @@ namespace Sphericon.Generated.Models
                 { "tags", n => { Tags = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportTag>(global::Sphericon.Generated.Models.ContactExportTag.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "unsubscribes", n => { Unsubscribes = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportUnsubscribe>(global::Sphericon.Generated.Models.ContactExportUnsubscribe.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "visitors", n => { Visitors = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportVisitor>(global::Sphericon.Generated.Models.ContactExportVisitor.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "whatsappUserIds", n => { WhatsappUserIds = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportWhatsappUserId>(global::Sphericon.Generated.Models.ContactExportWhatsappUserId.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -219,6 +236,7 @@ namespace Sphericon.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportTag>("tags", Tags);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportUnsubscribe>("unsubscribes", Unsubscribes);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportVisitor>("visitors", Visitors);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportWhatsappUserId>("whatsappUserIds", WhatsappUserIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

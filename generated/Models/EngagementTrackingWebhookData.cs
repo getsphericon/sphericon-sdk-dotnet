@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// The data of `email.engagement_tracking_granted`, `email.engagement_tracking_denied` and their `sms.` and `telegram.` siblings
+    /// The data of `email.engagement_tracking_granted`, `email.engagement_tracking_denied` and their `sms.`, `telegram.` and `whatsapp.` siblings
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EngagementTrackingWebhookData : IAdditionalDataHolder, IBackedModel, IParsable

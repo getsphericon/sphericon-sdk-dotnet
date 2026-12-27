@@ -40,7 +40,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("successes"); }
             set { BackingStore?.Set("successes", value); }
         }
-        /// <summary>The figure&apos;s value over the samples: a rate in [0,1], or revenue per message in the minor unit of the Reporting currency</summary>
+        /// <summary>The figure&apos;s value over the samples: a rate in [0,1], or revenue per message in the main unit of the Reporting currency (dollars for USD)</summary>
         public double? Value
         {
             get { return BackingStore?.Get<double?>("value"); }

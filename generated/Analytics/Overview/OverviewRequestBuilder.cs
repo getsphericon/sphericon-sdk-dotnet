@@ -22,7 +22,7 @@ namespace Sphericon.Generated.Analytics.Overview
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OverviewRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,to}", pathParameters)
+        public OverviewRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,resultId,to}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Sphericon.Generated.Analytics.Overview
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OverviewRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,to}", rawUrl)
+        public OverviewRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/analytics/overview{?from,interval,resultId,to}", rawUrl)
         {
         }
         /// <summary>
@@ -109,6 +109,16 @@ namespace Sphericon.Generated.Analytics.Overview
             /// <summary>Adds `series`, the same figures by day (a period of at most 92 days), week or month. The first and the last may be cut by the period.</summary>
             [QueryParameter("interval")]
             public global::Sphericon.Generated.Models.AnalyticsInterval? IntervalAsAnalyticsInterval { get; set; }
+            /// <summary>The Result `result` is of. Without it, the first of the list.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("resultId")]
+            public string? ResultId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("resultId")]
+            public string ResultId { get; set; }
+#endif
             /// <summary>The last Report day, included, at most 366 days from `from`. Not after today, and today without it.</summary>
             [QueryParameter("to")]
             public Date? To { get; set; }

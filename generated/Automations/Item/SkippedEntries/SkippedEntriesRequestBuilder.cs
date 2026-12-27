@@ -102,10 +102,10 @@ namespace Sphericon.Generated.Automations.Item.SkippedEntries
             [QueryParameter("contactId")]
             public string ContactId { get; set; }
 #endif
-            /// <summary>The number of the page, from 1: 1 when absent. A page past the last one is empty</summary>
+            /// <summary>From 1; a page past the last one is empty</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Most items on the page: 25 when absent, at most 100; a larger size is refused</summary>
+            /// <summary>Most items on the page</summary>
             [QueryParameter("pageSize")]
             public int? PageSize { get; set; }
         }

@@ -273,6 +273,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("timeZone", value); }
         }
 #endif
+        /// <summary>The evidence of the WhatsApp consent the contact&apos;s phone gave outside sphericon: records an`imported` WhatsApp confirmation for the phone, as `POST /confirmations` does. Without it aphone stays unreachable on WhatsApp. An item with it and no phone fails</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.ImportedConsentEvidence? WhatsappConsent
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ImportedConsentEvidence?>("whatsappConsent"); }
+            set { BackingStore?.Set("whatsappConsent", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.ImportedConsentEvidence WhatsappConsent
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ImportedConsentEvidence>("whatsappConsent"); }
+            set { BackingStore?.Set("whatsappConsent", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.UpsertContactInput"/> and sets the default values.
         /// </summary>
@@ -314,6 +330,7 @@ namespace Sphericon.Generated.Models
                 { "subjectId", n => { SubjectId = n.GetObjectValue<global::Sphericon.Generated.Models.UpsertContactInput.UpsertContactInput_subjectId>(global::Sphericon.Generated.Models.UpsertContactInput.UpsertContactInput_subjectId.CreateFromDiscriminatorValue); } },
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "timeZone", n => { TimeZone = n.GetObjectValue<global::Sphericon.Generated.Models.TimeZoneName>(global::Sphericon.Generated.Models.TimeZoneName.CreateFromDiscriminatorValue); } },
+                { "whatsappConsent", n => { WhatsappConsent = n.GetObjectValue<global::Sphericon.Generated.Models.ImportedConsentEvidence>(global::Sphericon.Generated.Models.ImportedConsentEvidence.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -339,6 +356,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.UpsertContactInput.UpsertContactInput_subjectId>("subjectId", SubjectId);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.TimeZoneName>("timeZone", TimeZone);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.ImportedConsentEvidence>("whatsappConsent", WhatsappConsent);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="Date"/>, <see cref="global::Sphericon.Generated.Models.UpsertContactInput_birthdayMember1"/>

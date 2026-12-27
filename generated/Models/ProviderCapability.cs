@@ -27,5 +27,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         EmailSend,
         #pragma warning restore CS1591
+        [EnumMember(Value = "whatsappSend")]
+        #pragma warning disable CS1591
+        WhatsappSend,
+        #pragma warning restore CS1591
     }
 }

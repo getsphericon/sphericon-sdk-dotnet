@@ -105,16 +105,16 @@ namespace Sphericon.Generated.Models
         /// <summary>The Sending source the Telegram user left. Chat and provider stops cover everything.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Sphericon.Generated.Models.TelegramOptOutWebhookScope? Scope
+        public global::Sphericon.Generated.Models.OptOutWebhookScope? Scope
         {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.TelegramOptOutWebhookScope?>("scope"); }
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.OptOutWebhookScope?>("scope"); }
             set { BackingStore?.Set("scope", value); }
         }
 #nullable restore
 #else
-        public global::Sphericon.Generated.Models.TelegramOptOutWebhookScope Scope
+        public global::Sphericon.Generated.Models.OptOutWebhookScope Scope
         {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.TelegramOptOutWebhookScope>("scope"); }
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.OptOutWebhookScope>("scope"); }
             set { BackingStore?.Set("scope", value); }
         }
 #endif
@@ -155,7 +155,7 @@ namespace Sphericon.Generated.Models
                 { "contactId", n => { ContactId = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.TelegramUnsubscribedWebhookData.TelegramUnsubscribedWebhookData_email>(global::Sphericon.Generated.Models.TelegramUnsubscribedWebhookData.TelegramUnsubscribedWebhookData_email.CreateFromDiscriminatorValue); } },
                 { "integrationId", n => { IntegrationId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
-                { "scope", n => { Scope = n.GetObjectValue<global::Sphericon.Generated.Models.TelegramOptOutWebhookScope>(global::Sphericon.Generated.Models.TelegramOptOutWebhookScope.CreateFromDiscriminatorValue); } },
+                { "scope", n => { Scope = n.GetObjectValue<global::Sphericon.Generated.Models.OptOutWebhookScope>(global::Sphericon.Generated.Models.OptOutWebhookScope.CreateFromDiscriminatorValue); } },
                 { "via", n => { Via = n.GetEnumValue<global::Sphericon.Generated.Models.OptOutVia>(); } },
             };
         }
@@ -171,7 +171,7 @@ namespace Sphericon.Generated.Models
             writer.WriteStringValue("contactId", ContactId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.TelegramUnsubscribedWebhookData.TelegramUnsubscribedWebhookData_email>("email", Email);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("integrationId", IntegrationId);
-            writer.WriteObjectValue<global::Sphericon.Generated.Models.TelegramOptOutWebhookScope>("scope", Scope);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.OptOutWebhookScope>("scope", Scope);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.OptOutVia>("via", Via);
             writer.WriteAdditionalData(AdditionalData);
         }

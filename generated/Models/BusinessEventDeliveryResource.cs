@@ -14,7 +14,7 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BusinessEventDeliveryResource : IAdditionalDataHolder, IBackedModel, IParsable
     {
-        /// <summary>When a Member acknowledged this Conflict; only a conflicting delivery has it.</summary>
+        /// <summary>When a Member acknowledged this Conflict or the deletion of its Connection settled it; only a conflicting delivery has it.</summary>
         public DateTimeOffset? AcknowledgedAt
         {
             get { return BackingStore?.Get<DateTimeOffset?>("acknowledgedAt"); }

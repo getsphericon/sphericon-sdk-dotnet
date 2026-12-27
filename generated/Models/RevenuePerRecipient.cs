@@ -20,12 +20,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
-        /// <summary>Net revenue of the Orders credited to clicks of the tracked messages, refunds included, in the minor unit of the Reporting currency</summary>
-        public long? Amount
+        /// <summary>Net revenue of the Orders credited to clicks of the tracked messages, refunds included</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Amount
         {
-            get { return BackingStore?.Get<long?>("amount"); }
+            get { return BackingStore?.Get<string?>("amount"); }
             set { BackingStore?.Set("amount", value); }
         }
+#nullable restore
+#else
+        public string Amount
+        {
+            get { return BackingStore?.Get<string>("amount"); }
+            set { BackingStore?.Set("amount", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>When the Attribution window of the last tracked message closes, with the window in force now: until then an Order can still be credited and the figure still accrues. Null when no message is tracked.</summary>
@@ -66,7 +76,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("trackedMessages"); }
             set { BackingStore?.Set("trackedMessages", value); }
         }
-        /// <summary>`amount` over `trackedMessages`, in the minor unit of the Reporting currency, unrounded; null with no Reporting currency or no tracked message</summary>
+        /// <summary>`amount` over `trackedMessages`, in the main unit of the Reporting currency (dollars for USD), unrounded; null with no Reporting currency or no tracked message</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.RevenuePerRecipient.RevenuePerRecipient_value? Value
@@ -108,7 +118,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "amount", n => { Amount = n.GetLongValue(); } },
+                { "amount", n => { Amount = n.GetStringValue(); } },
                 { "creditClosesAt", n => { CreditClosesAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "reportingCurrency", n => { ReportingCurrency = n.GetObjectValue<global::Sphericon.Generated.Models.CurrencyCode>(global::Sphericon.Generated.Models.CurrencyCode.CreateFromDiscriminatorValue); } },
                 { "trackedMessages", n => { TrackedMessages = n.GetIntValue(); } },
@@ -122,7 +132,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteLongValue("amount", Amount);
+            writer.WriteStringValue("amount", Amount);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("creditClosesAt", CreditClosesAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.CurrencyCode>("reportingCurrency", ReportingCurrency);
             writer.WriteIntValue("trackedMessages", TrackedMessages);

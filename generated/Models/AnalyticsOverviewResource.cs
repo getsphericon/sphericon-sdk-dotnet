@@ -92,6 +92,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("previousPeriod", value); }
         }
 #endif
+        /// <summary>The Result asked for by `resultId`, else the first of the list; null while the list is empty</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.AnalyticsResult? Result
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AnalyticsResult?>("result"); }
+            set { BackingStore?.Set("result", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.AnalyticsResult Result
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AnalyticsResult>("result"); }
+            set { BackingStore?.Set("result", value); }
+        }
+#endif
         /// <summary>Revenue of the whole Workspace</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -139,6 +155,7 @@ namespace Sphericon.Generated.Models
                 { "contacts", n => { Contacts = n.GetObjectValue<global::Sphericon.Generated.Models.AnalyticsContacts>(global::Sphericon.Generated.Models.AnalyticsContacts.CreateFromDiscriminatorValue); } },
                 { "period", n => { Period = n.GetObjectValue<global::Sphericon.Generated.Models.AnalyticsDays>(global::Sphericon.Generated.Models.AnalyticsDays.CreateFromDiscriminatorValue); } },
                 { "previousPeriod", n => { PreviousPeriod = n.GetObjectValue<global::Sphericon.Generated.Models.AnalyticsDays>(global::Sphericon.Generated.Models.AnalyticsDays.CreateFromDiscriminatorValue); } },
+                { "result", n => { Result = n.GetObjectValue<global::Sphericon.Generated.Models.AnalyticsResult>(global::Sphericon.Generated.Models.AnalyticsResult.CreateFromDiscriminatorValue); } },
                 { "revenue", n => { Revenue = n.GetObjectValue<global::Sphericon.Generated.Models.AnalyticsRevenue>(global::Sphericon.Generated.Models.AnalyticsRevenue.CreateFromDiscriminatorValue); } },
             };
         }
@@ -154,6 +171,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AnalyticsContacts>("contacts", Contacts);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AnalyticsDays>("period", Period);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AnalyticsDays>("previousPeriod", PreviousPeriod);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.AnalyticsResult>("result", Result);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AnalyticsRevenue>("revenue", Revenue);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -94,7 +94,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("maxPerSecond", value); }
         }
 #endif
-        /// <summary>At most 100 characters; surrounding spaces are trimmed, and a name empty then is refused (400)</summary>
+        /// <summary>Surrounding spaces are trimmed; a name empty then is refused (400)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name

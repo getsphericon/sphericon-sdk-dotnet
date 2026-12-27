@@ -23,6 +23,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         ConnectionProviderRefused,
         #pragma warning restore CS1591
+        [EnumMember(Value = "integrationProviderRefused")]
+        #pragma warning disable CS1591
+        IntegrationProviderRefused,
+        #pragma warning restore CS1591
         [EnumMember(Value = "connectionSettingsUnusable")]
         #pragma warning disable CS1591
         ConnectionSettingsUnusable,
@@ -90,6 +94,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "integrationSilentIngestHook")]
         #pragma warning disable CS1591
         IntegrationSilentIngestHook,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "integrationNumberlessMessages")]
+        #pragma warning disable CS1591
+        IntegrationNumberlessMessages,
         #pragma warning restore CS1591
         [EnumMember(Value = "postalAddressMissing")]
         #pragma warning disable CS1591

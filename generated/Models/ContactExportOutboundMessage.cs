@@ -312,6 +312,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("providerMessageId", value); }
         }
 #endif
+        /// <summary>When the person read the message (WhatsApp)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.Timestamp? ReadAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp?>("readAt"); }
+            set { BackingStore?.Set("readAt", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.Timestamp ReadAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("readAt"); }
+            set { BackingStore?.Set("readAt", value); }
+        }
+#endif
         /// <summary>Sending domain</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -514,6 +530,7 @@ namespace Sphericon.Generated.Models
                 { "kind", n => { Kind = n.GetStringValue(); } },
                 { "openedAt", n => { OpenedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "providerMessageId", n => { ProviderMessageId = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportOutboundMessage.ContactExportOutboundMessage_providerMessageId>(global::Sphericon.Generated.Models.ContactExportOutboundMessage.ContactExportOutboundMessage_providerMessageId.CreateFromDiscriminatorValue); } },
+                { "readAt", n => { ReadAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "sendingDomain", n => { SendingDomain = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportOutboundMessage.ContactExportOutboundMessage_sendingDomain>(global::Sphericon.Generated.Models.ContactExportOutboundMessage.ContactExportOutboundMessage_sendingDomain.CreateFromDiscriminatorValue); } },
                 { "sendingSource", n => { SendingSource = n.GetObjectValue<global::Sphericon.Generated.Models.SendingSource>(global::Sphericon.Generated.Models.SendingSource.CreateFromDiscriminatorValue); } },
                 { "sentAt", n => { SentAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
@@ -554,6 +571,7 @@ namespace Sphericon.Generated.Models
             writer.WriteStringValue("kind", Kind);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("openedAt", OpenedAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportOutboundMessage.ContactExportOutboundMessage_providerMessageId>("providerMessageId", ProviderMessageId);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("readAt", ReadAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportOutboundMessage.ContactExportOutboundMessage_sendingDomain>("sendingDomain", SendingDomain);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.SendingSource>("sendingSource", SendingSource);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("sentAt", SentAt);

@@ -186,6 +186,28 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("revision"); }
             set { BackingStore?.Set("revision", value); }
         }
+        /// <summary>Why the Provider holds this sender alone (ADR 0403): `provider_refused` for a blocked number or account of it, its payment, or a number not connected, until the Integration is saved again; null when nothing does. A refusal of the whole account is `connectionHold`.</summary>
+        public global::Sphericon.Generated.Models.HoldReason? SenderHold
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.HoldReason?>("senderHold"); }
+            set { BackingStore?.Set("senderHold", value); }
+        }
+        /// <summary>The messages a second the Provider takes through this sender, its own Provider limit under its Connection&apos;s (ADR 0403), as the Provider reports it; null when it reports none. Nobody sets it by hand.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond? ThroughputPerSecond
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond?>("throughputPerSecond"); }
+            set { BackingStore?.Set("throughputPerSecond", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond ThroughputPerSecond
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond>("throughputPerSecond"); }
+            set { BackingStore?.Set("throughputPerSecond", value); }
+        }
+#endif
         /// <summary>Last update timestamp</summary>
         public DateTimeOffset? UpdatedAt
         {
@@ -248,6 +270,8 @@ namespace Sphericon.Generated.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
+                { "senderHold", n => { SenderHold = n.GetEnumValue<global::Sphericon.Generated.Models.HoldReason>(); } },
+                { "throughputPerSecond", n => { ThroughputPerSecond = n.GetObjectValue<global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond>(global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond.CreateFromDiscriminatorValue); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.SenderWarning>(global::Sphericon.Generated.Models.SenderWarning.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -273,9 +297,94 @@ namespace Sphericon.Generated.Models
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("provider", Provider);
             writer.WriteIntValue("revision", Revision);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.HoldReason>("senderHold", SenderHold);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond>("throughputPerSecond", ThroughputPerSecond);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.SenderWarning>("warnings", Warnings);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class IntegrationResource_throughputPerSecond : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer
+            {
+                get { return BackingStore?.Get<int?>("integer"); }
+                set { BackingStore?.Set("integer", value); }
+            }
+            /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1? IntegrationResourceThroughputPerSecondMember1
+            {
+                get { return BackingStore?.Get<global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1?>("IntegrationResource_throughputPerSecondMember1"); }
+                set { BackingStore?.Set("IntegrationResource_throughputPerSecondMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1 IntegrationResourceThroughputPerSecondMember1
+            {
+                get { return BackingStore?.Get<global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1>("IntegrationResource_throughputPerSecondMember1"); }
+                set { BackingStore?.Set("IntegrationResource_throughputPerSecondMember1", value); }
+            }
+#endif
+            /// <summary>
+            /// Instantiates a new <see cref="global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond"/> and sets the default values.
+            /// </summary>
+            public IntegrationResource_throughputPerSecond()
+            {
+                BackingStore = BackingStoreFactorySingleton.Instance.CreateBackingStore();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Sphericon.Generated.Models.IntegrationResource.IntegrationResource_throughputPerSecond();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.IntegrationResourceThroughputPerSecondMember1 = new global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(IntegrationResourceThroughputPerSecondMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(IntegrationResourceThroughputPerSecondMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Sphericon.Generated.Models.IntegrationResource_throughputPerSecondMember1>(null, IntegrationResourceThroughputPerSecondMember1);
+                }
+            }
         }
     }
 }

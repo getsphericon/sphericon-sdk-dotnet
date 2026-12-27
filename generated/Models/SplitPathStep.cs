@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.ApplyTagStep"/>, <see cref="global::Sphericon.Generated.Models.BranchStep"/>, <see cref="global::Sphericon.Generated.Models.EmailStep"/>, <see cref="global::Sphericon.Generated.Models.EndStep"/>, <see cref="global::Sphericon.Generated.Models.EnrollStep"/>, <see cref="global::Sphericon.Generated.Models.HttpStep"/>, <see cref="global::Sphericon.Generated.Models.NotifyStep"/>, <see cref="global::Sphericon.Generated.Models.RecordOptOutStep"/>, <see cref="global::Sphericon.Generated.Models.RemoveTagStep"/>, <see cref="global::Sphericon.Generated.Models.SetFieldStep"/>, <see cref="global::Sphericon.Generated.Models.SmsStep"/>, <see cref="global::Sphericon.Generated.Models.SplitStep"/>, <see cref="global::Sphericon.Generated.Models.TelegramStep"/>, <see cref="global::Sphericon.Generated.Models.WaitForEventStep"/>, <see cref="global::Sphericon.Generated.Models.WaitStep"/>, <see cref="global::Sphericon.Generated.Models.WaitUntilStep"/>
+    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.ApplyTagStep"/>, <see cref="global::Sphericon.Generated.Models.BranchStep"/>, <see cref="global::Sphericon.Generated.Models.EmailStep"/>, <see cref="global::Sphericon.Generated.Models.EndStep"/>, <see cref="global::Sphericon.Generated.Models.EnrollStep"/>, <see cref="global::Sphericon.Generated.Models.HttpStep"/>, <see cref="global::Sphericon.Generated.Models.NotifyStep"/>, <see cref="global::Sphericon.Generated.Models.RecordOptOutStep"/>, <see cref="global::Sphericon.Generated.Models.RemoveTagStep"/>, <see cref="global::Sphericon.Generated.Models.SetFieldStep"/>, <see cref="global::Sphericon.Generated.Models.SmsStep"/>, <see cref="global::Sphericon.Generated.Models.SplitStep"/>, <see cref="global::Sphericon.Generated.Models.TelegramStep"/>, <see cref="global::Sphericon.Generated.Models.WaitForEventStep"/>, <see cref="global::Sphericon.Generated.Models.WaitStep"/>, <see cref="global::Sphericon.Generated.Models.WaitUntilStep"/>, <see cref="global::Sphericon.Generated.Models.WhatsAppStep"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SplitPathStep : IBackedModel, IComposedTypeWrapper, IParsable
@@ -272,6 +272,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("WaitUntilStep", value); }
         }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.WhatsAppStep"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.WhatsAppStep? WhatsAppStep
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.WhatsAppStep?>("WhatsAppStep"); }
+            set { BackingStore?.Set("WhatsAppStep", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.WhatsAppStep WhatsAppStep
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.WhatsAppStep>("WhatsAppStep"); }
+            set { BackingStore?.Set("WhatsAppStep", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.SplitPathStep"/> and sets the default values.
         /// </summary>
@@ -353,6 +369,10 @@ namespace Sphericon.Generated.Models
             {
                 result.WaitUntilStep = new global::Sphericon.Generated.Models.WaitUntilStep();
             }
+            else if("whatsapp".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.WhatsAppStep = new global::Sphericon.Generated.Models.WhatsAppStep();
+            }
             return result;
         }
         /// <summary>
@@ -424,6 +444,10 @@ namespace Sphericon.Generated.Models
             else if(WaitUntilStep != null)
             {
                 return WaitUntilStep.GetFieldDeserializers();
+            }
+            else if(WhatsAppStep != null)
+            {
+                return WhatsAppStep.GetFieldDeserializers();
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -497,6 +521,10 @@ namespace Sphericon.Generated.Models
             else if(WaitUntilStep != null)
             {
                 writer.WriteObjectValue<global::Sphericon.Generated.Models.WaitUntilStep>(null, WaitUntilStep);
+            }
+            else if(WhatsAppStep != null)
+            {
+                writer.WriteObjectValue<global::Sphericon.Generated.Models.WhatsAppStep>(null, WhatsAppStep);
             }
         }
     }

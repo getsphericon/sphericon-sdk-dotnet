@@ -48,6 +48,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("sms", value); }
         }
 #endif
+        /// <summary>The consent of the contact&apos;s phone on WhatsApp: the item&apos;s, else the one the contact has</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EngagementTrackingObservationInput? Whatsapp
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EngagementTrackingObservationInput?>("whatsapp"); }
+            set { BackingStore?.Set("whatsapp", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EngagementTrackingObservationInput Whatsapp
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EngagementTrackingObservationInput>("whatsapp"); }
+            set { BackingStore?.Set("whatsapp", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ContactEngagementTrackingInput"/> and sets the default values.
         /// </summary>
@@ -75,6 +91,7 @@ namespace Sphericon.Generated.Models
             {
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.EngagementTrackingObservationInput>(global::Sphericon.Generated.Models.EngagementTrackingObservationInput.CreateFromDiscriminatorValue); } },
                 { "sms", n => { Sms = n.GetObjectValue<global::Sphericon.Generated.Models.EngagementTrackingObservationInput>(global::Sphericon.Generated.Models.EngagementTrackingObservationInput.CreateFromDiscriminatorValue); } },
+                { "whatsapp", n => { Whatsapp = n.GetObjectValue<global::Sphericon.Generated.Models.EngagementTrackingObservationInput>(global::Sphericon.Generated.Models.EngagementTrackingObservationInput.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -86,6 +103,7 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EngagementTrackingObservationInput>("email", Email);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EngagementTrackingObservationInput>("sms", Sms);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EngagementTrackingObservationInput>("whatsapp", Whatsapp);
         }
     }
 }

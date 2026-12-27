@@ -3,13 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>A Channel a Sending window holds (ADR 0134): only SMS, since email and Telegram go out at anyhour</summary>
+    /// <summary>A Channel a Sending window holds (ADR 0134): SMS and WhatsApp, since email and Telegram go out atany hour</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SendingWindowChannel
     {
         [EnumMember(Value = "sms")]
         #pragma warning disable CS1591
         Sms,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp")]
+        #pragma warning disable CS1591
+        Whatsapp,
         #pragma warning restore CS1591
     }
 }

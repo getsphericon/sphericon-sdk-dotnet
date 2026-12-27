@@ -238,6 +238,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("openedAt", value); }
         }
 #endif
+        /// <summary>When the person read the message (WhatsApp); it is no open</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.Timestamp? ReadAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp?>("readAt"); }
+            set { BackingStore?.Set("readAt", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.Timestamp ReadAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("readAt"); }
+            set { BackingStore?.Set("readAt", value); }
+        }
+#endif
         /// <summary>When the provider accepted the message</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -298,7 +314,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<bool?>("tracked"); }
             set { BackingStore?.Set("tracked", value); }
         }
-        /// <summary>When the provider reported the message undelivered (SMS)</summary>
+        /// <summary>When the provider reported the message undelivered (SMS, WhatsApp)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.Timestamp? UndeliveredAt
@@ -388,6 +404,7 @@ namespace Sphericon.Generated.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Sphericon.Generated.Models.MessageKind>(); } },
                 { "openedAt", n => { OpenedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
+                { "readAt", n => { ReadAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "sentAt", n => { SentAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "skippedReason", n => { SkippedReason = n.GetEnumValue<global::Sphericon.Generated.Models.SkippedReason>(); } },
                 { "subject", n => { Subject = n.GetObjectValue<global::Sphericon.Generated.Models.MessageResource.MessageResource_subject>(global::Sphericon.Generated.Models.MessageResource.MessageResource_subject.CreateFromDiscriminatorValue); } },
@@ -421,6 +438,7 @@ namespace Sphericon.Generated.Models
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.MessageKind>("kind", Kind);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("openedAt", OpenedAt);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("readAt", ReadAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("sentAt", SentAt);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.SkippedReason>("skippedReason", SkippedReason);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.MessageResource.MessageResource_subject>("subject", Subject);

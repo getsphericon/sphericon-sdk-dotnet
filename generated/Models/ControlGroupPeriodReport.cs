@@ -98,7 +98,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("restContacts"); }
             set { BackingStore?.Set("restContacts", value); }
         }
-        /// <summary>Net revenue per Contact of the Orders&apos; Movements in the period, in the minor unit of theReporting currency (cents for USD); Orders in another currency count nowhere</summary>
+        /// <summary>Net revenue per Contact of the Orders&apos; Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.ControlGroupComparison? RevenuePerContact

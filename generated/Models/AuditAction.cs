@@ -583,5 +583,17 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Webhook_endpointDelete,
         #pragma warning restore CS1591
+        [EnumMember(Value = "workspace_result.create")]
+        #pragma warning disable CS1591
+        Workspace_resultCreate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workspace_result.update")]
+        #pragma warning disable CS1591
+        Workspace_resultUpdate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workspace_result.delete")]
+        #pragma warning disable CS1591
+        Workspace_resultDelete,
+        #pragma warning restore CS1591
     }
 }

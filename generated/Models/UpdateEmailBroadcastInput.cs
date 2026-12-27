@@ -16,20 +16,20 @@ namespace Sphericon.Generated.Models
     {
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>What the broadcast says; an omitted field of it keeps its value. Omitted keeps the content.</summary>
+        /// <summary>Sender email address: a new value must be on a verified Sending domain of the workspace, or the write is a 400. An unchanged one is not re-checked, so a draft whose domain lost verification stays editable. Null goes back to the integration&apos;s default, omitted keeps it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Sphericon.Generated.Models.EmailBroadcastContentInput? Content
+        public global::Sphericon.Generated.Models.EmailAddress? FromEmail
         {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastContentInput?>("content"); }
-            set { BackingStore?.Set("content", value); }
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailAddress?>("fromEmail"); }
+            set { BackingStore?.Set("fromEmail", value); }
         }
 #nullable restore
 #else
-        public global::Sphericon.Generated.Models.EmailBroadcastContentInput Content
+        public global::Sphericon.Generated.Models.EmailAddress FromEmail
         {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastContentInput>("content"); }
-            set { BackingStore?.Set("content", value); }
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailAddress>("fromEmail"); }
+            set { BackingStore?.Set("fromEmail", value); }
         }
 #endif
         /// <summary>Sending integration, of the broadcast&apos;s Channel; null means the Channel&apos;s default. A change to an archived integration, or to one of another Channel, is refused with 400; the stored one written again is kept.</summary>
@@ -96,6 +96,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("topicId", value); }
         }
 #endif
+        /// <summary>What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.UpdateEmailBroadcastVariantInput>? Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.UpdateEmailBroadcastVariantInput>?>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.UpdateEmailBroadcastVariantInput> Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.UpdateEmailBroadcastVariantInput>>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.UpdateEmailBroadcastInput"/> and sets the default values.
         /// </summary>
@@ -121,11 +137,12 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "content", n => { Content = n.GetObjectValue<global::Sphericon.Generated.Models.EmailBroadcastContentInput>(global::Sphericon.Generated.Models.EmailBroadcastContentInput.CreateFromDiscriminatorValue); } },
+                { "fromEmail", n => { FromEmail = n.GetObjectValue<global::Sphericon.Generated.Models.EmailAddress>(global::Sphericon.Generated.Models.EmailAddress.CreateFromDiscriminatorValue); } },
                 { "integrationId", n => { IntegrationId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "segmentId", n => { SegmentId = n.GetStringValue(); } },
                 { "topicId", n => { TopicId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
+                { "variants", n => { Variants = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.UpdateEmailBroadcastVariantInput>(global::Sphericon.Generated.Models.UpdateEmailBroadcastVariantInput.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -135,11 +152,12 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailBroadcastContentInput>("content", Content);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailAddress>("fromEmail", FromEmail);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("integrationId", IntegrationId);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("segmentId", SegmentId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("topicId", TopicId);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.UpdateEmailBroadcastVariantInput>("variants", Variants);
         }
     }
 }

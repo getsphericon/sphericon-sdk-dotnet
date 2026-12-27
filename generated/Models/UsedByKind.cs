@@ -39,5 +39,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         AdAudience,
         #pragma warning restore CS1591
+        [EnumMember(Value = "workspaceResult")]
+        #pragma warning disable CS1591
+        WorkspaceResult,
+        #pragma warning restore CS1591
     }
 }

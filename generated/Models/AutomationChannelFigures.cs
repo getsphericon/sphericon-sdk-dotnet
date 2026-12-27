@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AutomationEmailFigures"/>, <see cref="global::Sphericon.Generated.Models.AutomationSmsFigures"/>, <see cref="global::Sphericon.Generated.Models.AutomationTelegramFigures"/>
+    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AutomationEmailFigures"/>, <see cref="global::Sphericon.Generated.Models.AutomationSmsFigures"/>, <see cref="global::Sphericon.Generated.Models.AutomationTelegramFigures"/>, <see cref="global::Sphericon.Generated.Models.AutomationWhatsAppFigures"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AutomationChannelFigures : IBackedModel, IComposedTypeWrapper, IParsable
@@ -62,6 +62,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("AutomationTelegramFigures", value); }
         }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.AutomationWhatsAppFigures"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.AutomationWhatsAppFigures? AutomationWhatsAppFigures
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AutomationWhatsAppFigures?>("AutomationWhatsAppFigures"); }
+            set { BackingStore?.Set("AutomationWhatsAppFigures", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.AutomationWhatsAppFigures AutomationWhatsAppFigures
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AutomationWhatsAppFigures>("AutomationWhatsAppFigures"); }
+            set { BackingStore?.Set("AutomationWhatsAppFigures", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>
@@ -93,6 +109,10 @@ namespace Sphericon.Generated.Models
             {
                 result.AutomationTelegramFigures = new global::Sphericon.Generated.Models.AutomationTelegramFigures();
             }
+            else if("whatsapp".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.AutomationWhatsAppFigures = new global::Sphericon.Generated.Models.AutomationWhatsAppFigures();
+            }
             return result;
         }
         /// <summary>
@@ -112,6 +132,10 @@ namespace Sphericon.Generated.Models
             else if(AutomationTelegramFigures != null)
             {
                 return AutomationTelegramFigures.GetFieldDeserializers();
+            }
+            else if(AutomationWhatsAppFigures != null)
+            {
+                return AutomationWhatsAppFigures.GetFieldDeserializers();
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -133,6 +157,10 @@ namespace Sphericon.Generated.Models
             else if(AutomationTelegramFigures != null)
             {
                 writer.WriteObjectValue<global::Sphericon.Generated.Models.AutomationTelegramFigures>(null, AutomationTelegramFigures);
+            }
+            else if(AutomationWhatsAppFigures != null)
+            {
+                writer.WriteObjectValue<global::Sphericon.Generated.Models.AutomationWhatsAppFigures>(null, AutomationWhatsAppFigures);
             }
         }
     }

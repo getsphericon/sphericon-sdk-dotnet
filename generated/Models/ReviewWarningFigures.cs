@@ -28,13 +28,13 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("busiestDay"); }
             set { BackingStore?.Set("busiestDay", value); }
         }
-        /// <summary>When the send cap would have let the broadcast out in full (`send_cap`)</summary>
+        /// <summary>About when the broadcast would have gone out in full (`send_cap`)</summary>
         public DateTimeOffset? FinishesAt
         {
             get { return BackingStore?.Get<DateTimeOffset?>("finishesAt"); }
             set { BackingStore?.Set("finishesAt", value); }
         }
-        /// <summary>The messages per 24 hours the send cap lets out (`send_cap`)</summary>
+        /// <summary>The messages per 24 hours the send cap lets broadcasts send (`send_cap`)</summary>
         public int? PerDay
         {
             get { return BackingStore?.Get<int?>("perDay"); }

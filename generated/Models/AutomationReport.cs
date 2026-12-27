@@ -54,6 +54,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("enrollSteps", value); }
         }
 #endif
+        /// <summary>The Result whose matcher is that of the goal of the live version, else of the draft, filterincluded; null when the goal is no Result</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EntityId? GoalResultId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId?>("goalResultId"); }
+            set { BackingStore?.Set("goalResultId", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EntityId GoalResultId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId>("goalResultId"); }
+            set { BackingStore?.Set("goalResultId", value); }
+        }
+#endif
         /// <summary>One entry per clicked link, most clicked first</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -246,6 +262,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("waitUntilSteps", value); }
         }
 #endif
+        /// <summary>Each Result after a click of any of the Automation&apos;s messages, over its whole historywhatever the period (ADR 0404), in the list&apos;s order; empty while the list is</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.AutomationWorkspaceResult>? WorkspaceResults
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.AutomationWorkspaceResult>?>("workspaceResults"); }
+            set { BackingStore?.Set("workspaceResults", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.AutomationWorkspaceResult> WorkspaceResults
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.AutomationWorkspaceResult>>("workspaceResults"); }
+            set { BackingStore?.Set("workspaceResults", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.AutomationReport"/> and sets the default values.
         /// </summary>
@@ -274,6 +306,7 @@ namespace Sphericon.Generated.Models
             {
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationChannelFigures>(global::Sphericon.Generated.Models.AutomationChannelFigures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "enrollSteps", n => { EnrollSteps = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationEnrollFigures>(global::Sphericon.Generated.Models.AutomationEnrollFigures.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "goalResultId", n => { GoalResultId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "links", n => { Links = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.LinkClicks>(global::Sphericon.Generated.Models.LinkClicks.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "notifySteps", n => { NotifySteps = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationNotifyFigures>(global::Sphericon.Generated.Models.AutomationNotifyFigures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "optOutSteps", n => { OptOutSteps = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationOptOutFigures>(global::Sphericon.Generated.Models.AutomationOptOutFigures.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -286,6 +319,7 @@ namespace Sphericon.Generated.Models
                 { "steps", n => { Steps = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationStepFigures>(global::Sphericon.Generated.Models.AutomationStepFigures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "versionSteps", n => { VersionSteps = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationVersionStepFigures>(global::Sphericon.Generated.Models.AutomationVersionStepFigures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "waitUntilSteps", n => { WaitUntilSteps = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationWaitUntilFigures>(global::Sphericon.Generated.Models.AutomationWaitUntilFigures.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "workspaceResults", n => { WorkspaceResults = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationWorkspaceResult>(global::Sphericon.Generated.Models.AutomationWorkspaceResult.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -297,6 +331,7 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationChannelFigures>("channels", Channels);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationEnrollFigures>("enrollSteps", EnrollSteps);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("goalResultId", GoalResultId);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.LinkClicks>("links", Links);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationNotifyFigures>("notifySteps", NotifySteps);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationOptOutFigures>("optOutSteps", OptOutSteps);
@@ -309,6 +344,7 @@ namespace Sphericon.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationStepFigures>("steps", Steps);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationVersionStepFigures>("versionSteps", VersionSteps);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationWaitUntilFigures>("waitUntilSteps", WaitUntilSteps);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationWorkspaceResult>("workspaceResults", WorkspaceResults);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

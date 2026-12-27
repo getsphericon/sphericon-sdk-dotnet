@@ -66,7 +66,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<DateTimeOffset?>("observedAt"); }
             set { BackingStore?.Set("observedAt", value); }
         }
-        /// <summary>The Contact&apos;s new number, on sms</summary>
+        /// <summary>The Contact&apos;s new number, on sms and whatsapp</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.OptOutsCarriedWebhookData.OptOutsCarriedWebhookData_phone? Phone

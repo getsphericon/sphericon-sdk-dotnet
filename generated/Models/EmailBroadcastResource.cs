@@ -44,22 +44,6 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
-        /// <summary>What the broadcast says, in the shape of its Channel</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Sphericon.Generated.Models.EmailBroadcastContent? Content
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastContent?>("content"); }
-            set { BackingStore?.Set("content", value); }
-        }
-#nullable restore
-#else
-        public global::Sphericon.Generated.Models.EmailBroadcastContent Content
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastContent>("content"); }
-            set { BackingStore?.Set("content", value); }
-        }
-#endif
         /// <summary>Creation timestamp</summary>
         public DateTimeOffset? CreatedAt
         {
@@ -80,6 +64,22 @@ namespace Sphericon.Generated.Models
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("failedAt"); }
             set { BackingStore?.Set("failedAt", value); }
+        }
+#endif
+        /// <summary>Sender email address; null is the integration&apos;s default</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EmailAddress? FromEmail
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailAddress?>("fromEmail"); }
+            set { BackingStore?.Set("fromEmail", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EmailAddress FromEmail
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailAddress>("fromEmail"); }
+            set { BackingStore?.Set("fromEmail", value); }
         }
 #endif
         /// <summary>Unique identifier</summary>
@@ -212,6 +212,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<DateTimeOffset?>("updatedAt"); }
             set { BackingStore?.Set("updatedAt", value); }
         }
+        /// <summary>What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.EmailBroadcastVariant>? Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.EmailBroadcastVariant>?>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.EmailBroadcastVariant> Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.EmailBroadcastVariant>>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource"/> and sets the default values.
         /// </summary>
@@ -240,9 +256,9 @@ namespace Sphericon.Generated.Models
             {
                 { "archivedAt", n => { ArchivedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Sphericon.Generated.Models.EmailBroadcastResource_channel>(); } },
-                { "content", n => { Content = n.GetObjectValue<global::Sphericon.Generated.Models.EmailBroadcastContent>(global::Sphericon.Generated.Models.EmailBroadcastContent.CreateFromDiscriminatorValue); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "failedAt", n => { FailedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
+                { "fromEmail", n => { FromEmail = n.GetObjectValue<global::Sphericon.Generated.Models.EmailAddress>(global::Sphericon.Generated.Models.EmailAddress.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
@@ -253,6 +269,7 @@ namespace Sphericon.Generated.Models
                 { "sentAt", n => { SentAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "topicId", n => { TopicId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
+                { "variants", n => { Variants = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.EmailBroadcastVariant>(global::Sphericon.Generated.Models.EmailBroadcastVariant.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -264,9 +281,9 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("archivedAt", ArchivedAt);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.EmailBroadcastResource_channel>("channel", Channel);
-            writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailBroadcastContent>("content", Content);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("failedAt", FailedAt);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailAddress>("fromEmail", FromEmail);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("revision", Revision);
@@ -277,6 +294,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("sentAt", SentAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("topicId", TopicId);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.EmailBroadcastVariant>("variants", Variants);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

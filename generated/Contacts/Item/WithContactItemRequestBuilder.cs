@@ -9,6 +9,7 @@ using Sphericon.Generated.Contacts.Item.DataExports;
 using Sphericon.Generated.Contacts.Item.Messages;
 using Sphericon.Generated.Contacts.Item.Tags;
 using Sphericon.Generated.Contacts.Item.TelegramStartLinks;
+using Sphericon.Generated.Contacts.Item.WhatsappStartLinks;
 using Sphericon.Generated.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -52,6 +53,11 @@ namespace Sphericon.Generated.Contacts.Item
         public global::Sphericon.Generated.Contacts.Item.TelegramStartLinks.TelegramStartLinksRequestBuilder TelegramStartLinks
         {
             get => new global::Sphericon.Generated.Contacts.Item.TelegramStartLinks.TelegramStartLinksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The whatsappStartLinks property</summary>
+        public global::Sphericon.Generated.Contacts.Item.WhatsappStartLinks.WhatsappStartLinksRequestBuilder WhatsappStartLinks
+        {
+            get => new global::Sphericon.Generated.Contacts.Item.WhatsappStartLinks.WhatsappStartLinksRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Contacts.Item.WithContactItemRequestBuilder"/> and sets the default values.

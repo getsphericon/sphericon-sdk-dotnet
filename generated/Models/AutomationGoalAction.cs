@@ -95,6 +95,30 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         SmsUnsubscribed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp.received")]
+        #pragma warning disable CS1591
+        WhatsappReceived,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp.confirmed")]
+        #pragma warning disable CS1591
+        WhatsappConfirmed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp.unsubscribed")]
+        #pragma warning disable CS1591
+        WhatsappUnsubscribed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp.number_changed")]
+        #pragma warning disable CS1591
+        WhatsappNumber_changed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp.engagement_tracking_granted")]
+        #pragma warning disable CS1591
+        WhatsappEngagement_tracking_granted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "whatsapp.engagement_tracking_denied")]
+        #pragma warning disable CS1591
+        WhatsappEngagement_tracking_denied,
+        #pragma warning restore CS1591
         [EnumMember(Value = "email.engagement_tracking_granted")]
         #pragma warning disable CS1591
         EmailEngagement_tracking_granted,

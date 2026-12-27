@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// The revenue of the Orders the Workspace sent, over some Report days, in the minor unit of theReporting currency (cents for USD). Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
+    /// The revenue of the Orders the Workspace sent, over some Report days, in the Reportingcurrency. Each sale, refund and cancellation counts on the day ithappened. Orders in another currency are in no figure.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AnalyticsRevenueFigures : IAdditionalDataHolder, IBackedModel, IParsable
@@ -27,11 +27,21 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("attributedOrders", value); }
         }
         /// <summary>The part of `revenue` from Orders credited to a click of a Broadcast&apos;s or an Automation&apos;s message</summary>
-        public long? AttributedRevenue
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AttributedRevenue
         {
-            get { return BackingStore?.Get<long?>("attributedRevenue"); }
+            get { return BackingStore?.Get<string?>("attributedRevenue"); }
             set { BackingStore?.Set("attributedRevenue", value); }
         }
+#nullable restore
+#else
+        public string AttributedRevenue
+        {
+            get { return BackingStore?.Get<string>("attributedRevenue"); }
+            set { BackingStore?.Set("attributedRevenue", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>The first Report day, `YYYY-MM-DD`</summary>
@@ -57,11 +67,21 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("orders", value); }
         }
         /// <summary>Net revenue of every Order, whether or not a message led to it</summary>
-        public long? Revenue
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Revenue
         {
-            get { return BackingStore?.Get<long?>("revenue"); }
+            get { return BackingStore?.Get<string?>("revenue"); }
             set { BackingStore?.Set("revenue", value); }
         }
+#nullable restore
+#else
+        public string Revenue
+        {
+            get { return BackingStore?.Get<string>("revenue"); }
+            set { BackingStore?.Set("revenue", value); }
+        }
+#endif
         /// <summary>The last Report day, included</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -105,10 +125,10 @@ namespace Sphericon.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "attributedOrders", n => { AttributedOrders = n.GetIntValue(); } },
-                { "attributedRevenue", n => { AttributedRevenue = n.GetLongValue(); } },
+                { "attributedRevenue", n => { AttributedRevenue = n.GetStringValue(); } },
                 { "from", n => { From = n.GetStringValue(); } },
                 { "orders", n => { Orders = n.GetIntValue(); } },
-                { "revenue", n => { Revenue = n.GetLongValue(); } },
+                { "revenue", n => { Revenue = n.GetStringValue(); } },
                 { "to", n => { To = n.GetStringValue(); } },
             };
         }
@@ -120,10 +140,10 @@ namespace Sphericon.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("attributedOrders", AttributedOrders);
-            writer.WriteLongValue("attributedRevenue", AttributedRevenue);
+            writer.WriteStringValue("attributedRevenue", AttributedRevenue);
             writer.WriteStringValue("from", From);
             writer.WriteIntValue("orders", Orders);
-            writer.WriteLongValue("revenue", Revenue);
+            writer.WriteStringValue("revenue", Revenue);
             writer.WriteStringValue("to", To);
             writer.WriteAdditionalData(AdditionalData);
         }

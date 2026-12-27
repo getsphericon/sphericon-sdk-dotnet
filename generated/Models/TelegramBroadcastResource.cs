@@ -44,22 +44,6 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.TelegramBroadcastResource_channel?>("channel"); }
             set { BackingStore?.Set("channel", value); }
         }
-        /// <summary>What the broadcast says, in the shape of its Channel</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Sphericon.Generated.Models.TelegramBroadcastContent? Content
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.TelegramBroadcastContent?>("content"); }
-            set { BackingStore?.Set("content", value); }
-        }
-#nullable restore
-#else
-        public global::Sphericon.Generated.Models.TelegramBroadcastContent Content
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.TelegramBroadcastContent>("content"); }
-            set { BackingStore?.Set("content", value); }
-        }
-#endif
         /// <summary>Creation timestamp</summary>
         public DateTimeOffset? CreatedAt
         {
@@ -212,6 +196,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<DateTimeOffset?>("updatedAt"); }
             set { BackingStore?.Set("updatedAt", value); }
         }
+        /// <summary>What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.TelegramBroadcastVariant>? Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.TelegramBroadcastVariant>?>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.TelegramBroadcastVariant> Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.TelegramBroadcastVariant>>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.TelegramBroadcastResource"/> and sets the default values.
         /// </summary>
@@ -240,7 +240,6 @@ namespace Sphericon.Generated.Models
             {
                 { "archivedAt", n => { ArchivedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "channel", n => { Channel = n.GetEnumValue<global::Sphericon.Generated.Models.TelegramBroadcastResource_channel>(); } },
-                { "content", n => { Content = n.GetObjectValue<global::Sphericon.Generated.Models.TelegramBroadcastContent>(global::Sphericon.Generated.Models.TelegramBroadcastContent.CreateFromDiscriminatorValue); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "failedAt", n => { FailedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -253,6 +252,7 @@ namespace Sphericon.Generated.Models
                 { "sentAt", n => { SentAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "topicId", n => { TopicId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
+                { "variants", n => { Variants = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.TelegramBroadcastVariant>(global::Sphericon.Generated.Models.TelegramBroadcastVariant.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -264,7 +264,6 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("archivedAt", ArchivedAt);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.TelegramBroadcastResource_channel>("channel", Channel);
-            writer.WriteObjectValue<global::Sphericon.Generated.Models.TelegramBroadcastContent>("content", Content);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("failedAt", FailedAt);
             writer.WriteStringValue("id", Id);
@@ -277,6 +276,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("sentAt", SentAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("topicId", TopicId);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.TelegramBroadcastVariant>("variants", Variants);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

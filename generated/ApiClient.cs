@@ -54,7 +54,9 @@ using Sphericon.Generated.Unsubscribes;
 using Sphericon.Generated.Visitors;
 using Sphericon.Generated.WebhookAttempts;
 using Sphericon.Generated.Webhooks;
+using Sphericon.Generated.WhatsappBroadcasts;
 using Sphericon.Generated.Workspace;
+using Sphericon.Generated.WorkspaceResults;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -302,10 +304,20 @@ namespace Sphericon.Generated
         {
             get => new global::Sphericon.Generated.Webhooks.WebhooksRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The whatsappBroadcasts property</summary>
+        public global::Sphericon.Generated.WhatsappBroadcasts.WhatsappBroadcastsRequestBuilder WhatsappBroadcasts
+        {
+            get => new global::Sphericon.Generated.WhatsappBroadcasts.WhatsappBroadcastsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The workspace property</summary>
         public global::Sphericon.Generated.Workspace.WorkspaceRequestBuilder Workspace
         {
             get => new global::Sphericon.Generated.Workspace.WorkspaceRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The workspaceResults property</summary>
+        public global::Sphericon.Generated.WorkspaceResults.WorkspaceResultsRequestBuilder WorkspaceResults
+        {
+            get => new global::Sphericon.Generated.WorkspaceResults.WorkspaceResultsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.ApiClient"/> and sets the default values.

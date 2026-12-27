@@ -22,6 +22,12 @@ namespace Sphericon.Generated.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Tracked messages a person clicked, each once; over `revenuePerRecipient.trackedMessages` itis the Step&apos;s click rate</summary>
+        public int? Clicked
+        {
+            get { return BackingStore?.Get<int?>("clicked"); }
+            set { BackingStore?.Set("clicked", value); }
+        }
         /// <summary>Delivery and engagement on the Step&apos;s Channel across its sending versions</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,6 +122,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("waitingByCause", value); }
         }
 #endif
+        /// <summary>Each Result after a click of these messages (ADR 0404): its rate is over the same trackedmessages as the click rate</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.WorkspaceResultNamedFigure>? WorkspaceResults
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.WorkspaceResultNamedFigure>?>("workspaceResults"); }
+            set { BackingStore?.Set("workspaceResults", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.WorkspaceResultNamedFigure> WorkspaceResults
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.WorkspaceResultNamedFigure>>("workspaceResults"); }
+            set { BackingStore?.Set("workspaceResults", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.AutomationStepFigures"/> and sets the default values.
         /// </summary>
@@ -142,6 +164,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "clicked", n => { Clicked = n.GetIntValue(); } },
                 { "figures", n => { Figures = n.GetObjectValue<global::Sphericon.Generated.Models.AutomationChannelFigures>(global::Sphericon.Generated.Models.AutomationChannelFigures.CreateFromDiscriminatorValue); } },
                 { "revenuePerRecipient", n => { RevenuePerRecipient = n.GetObjectValue<global::Sphericon.Generated.Models.RevenuePerRecipient>(global::Sphericon.Generated.Models.RevenuePerRecipient.CreateFromDiscriminatorValue); } },
                 { "sent", n => { Sent = n.GetIntValue(); } },
@@ -151,6 +174,7 @@ namespace Sphericon.Generated.Models
                 { "stepId", n => { StepId = n.GetGuidValue(); } },
                 { "unconfirmed", n => { Unconfirmed = n.GetIntValue(); } },
                 { "waitingByCause", n => { WaitingByCause = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.DeferralCauseCount>(global::Sphericon.Generated.Models.DeferralCauseCount.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "workspaceResults", n => { WorkspaceResults = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.WorkspaceResultNamedFigure>(global::Sphericon.Generated.Models.WorkspaceResultNamedFigure.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -160,6 +184,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("clicked", Clicked);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AutomationChannelFigures>("figures", Figures);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.RevenuePerRecipient>("revenuePerRecipient", RevenuePerRecipient);
             writer.WriteIntValue("sent", Sent);
@@ -169,6 +194,7 @@ namespace Sphericon.Generated.Models
             writer.WriteGuidValue("stepId", StepId);
             writer.WriteIntValue("unconfirmed", Unconfirmed);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.DeferralCauseCount>("waitingByCause", WaitingByCause);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.WorkspaceResultNamedFigure>("workspaceResults", WorkspaceResults);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

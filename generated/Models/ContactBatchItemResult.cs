@@ -66,6 +66,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactBatchStatus?>("status"); }
             set { BackingStore?.Set("status", value); }
         }
+        /// <summary>The address the item likely meant, set with the `email_typo` warning; null otherwise and whenthe item failed. The suggestion is never written to the contact</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EmailAddress? SuggestedEmail
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailAddress?>("suggestedEmail"); }
+            set { BackingStore?.Set("suggestedEmail", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EmailAddress SuggestedEmail
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailAddress>("suggestedEmail"); }
+            set { BackingStore?.Set("suggestedEmail", value); }
+        }
+#endif
         /// <summary>Traits of the item worth a look; absent when there are none or the item failed</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -112,6 +128,7 @@ namespace Sphericon.Generated.Models
                 { "error", n => { Error = n.GetObjectValue<global::Sphericon.Generated.Models.ProblemDetails>(global::Sphericon.Generated.Models.ProblemDetails.CreateFromDiscriminatorValue); } },
                 { "index", n => { Index = n.GetIntValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Sphericon.Generated.Models.ContactBatchStatus>(); } },
+                { "suggestedEmail", n => { SuggestedEmail = n.GetObjectValue<global::Sphericon.Generated.Models.EmailAddress>(global::Sphericon.Generated.Models.EmailAddress.CreateFromDiscriminatorValue); } },
                 { "warnings", n => { Warnings = n.GetCollectionOfEnumValues<global::Sphericon.Generated.Models.ContactBatchWarning>()?.AsList(); } },
             };
         }
@@ -126,6 +143,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ProblemDetails>("error", Error);
             writer.WriteIntValue("index", Index);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.ContactBatchStatus>("status", Status);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailAddress>("suggestedEmail", SuggestedEmail);
             writer.WriteCollectionOfEnumValues<global::Sphericon.Generated.Models.ContactBatchWarning>("warnings", Warnings);
             writer.WriteAdditionalData(AdditionalData);
         }

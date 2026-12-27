@@ -43,6 +43,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Settings_unusable,
         #pragma warning restore CS1591
+        [EnumMember(Value = "template_unavailable")]
+        #pragma warning disable CS1591
+        Template_unavailable,
+        #pragma warning restore CS1591
         [EnumMember(Value = "high_bounces")]
         #pragma warning disable CS1591
         High_bounces,
