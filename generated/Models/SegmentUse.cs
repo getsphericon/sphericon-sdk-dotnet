@@ -44,13 +44,13 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
-        /// <summary>What kind of use this is: a scheduled or sending `broadcast` or a published `onsiteForm` whose audience is in or outside the segment. No other kind is a use</summary>
+        /// <summary>What kind of use this is: a scheduled or sending `broadcast`, a published `onsiteForm` whose audience is in or outside the segment, or an `adAudience` that keeps its people at an ad platform. No other kind is a use</summary>
         public global::Sphericon.Generated.Models.UsedByKind? Kind
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.UsedByKind?>("kind"); }
             set { BackingStore?.Set("kind", value); }
         }
-        /// <summary>The name of the broadcast or on-site form</summary>
+        /// <summary>The name of the broadcast or on-site form; for an ad audience, the name of its connection</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name

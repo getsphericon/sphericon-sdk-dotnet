@@ -47,7 +47,7 @@ namespace Sphericon.Generated.Events
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,includeMachine,page,pageSize}", pathParameters)
+        public EventsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,createdAfter,createdBefore,includeMachine,page,pageSize}", pathParameters)
         {
         }
         /// <summary>
@@ -55,7 +55,7 @@ namespace Sphericon.Generated.Events
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,includeMachine,page,pageSize}", rawUrl)
+        public EventsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events{?action,automationId,broadcastId,contactId,createdAfter,createdBefore,includeMachine,page,pageSize}", rawUrl)
         {
         }
         /// <summary>
@@ -84,7 +84,7 @@ namespace Sphericon.Generated.Events
             return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.EventPage>(requestInfo, global::Sphericon.Generated.Models.EventPage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+        /// Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
         /// </summary>
         /// <returns>A <see cref="global::Sphericon.Generated.Models.RecordEventsResult"/></returns>
         /// <param name="body">Request body for recording events</param>
@@ -130,7 +130,7 @@ namespace Sphericon.Generated.Events
             return requestInfo;
         }
         /// <summary>
-        /// Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription. The consent a customer collectedis recorded only through `POST /confirmations`.
+        /// Record one Event or many, at most 1000. The answer is `200` with a result per Event, inrequest order: a failing Event does not affect the others, and each failed one carries itserror shaped like a problem. A request that is refused as a whole (a body that is not valid,more than 1000 Events) is a `400` problem. With `backfill: true` the Events are history.An Event names its person by `subjectId`, `email` or `phone`. It attaches to the Contact thatholds one of them and changes nothing on it. A live Event of a person the Workspace does notknow creates the Contact with the keys the Event carries; it fails when its only key is an emailaddress at a domain that cannot receive mail or a phone that is no international number. Events with `backfill: true` create noContact: those of an unknown person are recorded without one and are not linked later, so loadthe Contacts first, through `POST /contacts/batch`.The Events are written as the HTTP API Data source. A Contact an Event creates is a claimwithout consent: it is not a confirmation of a subscription, and it gets no marketing emailuntil a consent is recorded. Record the consent you collected through `POST /confirmations`, orwith the Contact in `POST /contacts/batch`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request body for recording events</param>
@@ -206,6 +206,12 @@ namespace Sphericon.Generated.Events
             [QueryParameter("contactId")]
             public string ContactId { get; set; }
 #endif
+            /// <summary>Only the Events recorded at or after this time (`createdAt`, not when they happened)</summary>
+            [QueryParameter("createdAfter")]
+            public DateTimeOffset? CreatedAfter { get; set; }
+            /// <summary>Only the Events recorded strictly before this time (`createdAt`, not when they happened)</summary>
+            [QueryParameter("createdBefore")]
+            public DateTimeOffset? CreatedBefore { get; set; }
             /// <summary>true lists the opens and clicks made by software too; the default leaves them out</summary>
             [QueryParameter("includeMachine")]
             public bool? IncludeMachine { get; set; }

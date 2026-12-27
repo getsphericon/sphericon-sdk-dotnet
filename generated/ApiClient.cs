@@ -29,6 +29,7 @@ using Sphericon.Generated.EngagementTrackingRefusals;
 using Sphericon.Generated.Enrollments;
 using Sphericon.Generated.Events;
 using Sphericon.Generated.HttpStepPreviews;
+using Sphericon.Generated.Images;
 using Sphericon.Generated.InitialTokens;
 using Sphericon.Generated.Integrations;
 using Sphericon.Generated.Me;
@@ -175,6 +176,11 @@ namespace Sphericon.Generated
         public global::Sphericon.Generated.HttpStepPreviews.HttpStepPreviewsRequestBuilder HttpStepPreviews
         {
             get => new global::Sphericon.Generated.HttpStepPreviews.HttpStepPreviewsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The images property</summary>
+        public global::Sphericon.Generated.Images.ImagesRequestBuilder Images
+        {
+            get => new global::Sphericon.Generated.Images.ImagesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The initialTokens property</summary>
         public global::Sphericon.Generated.InitialTokens.InitialTokensRequestBuilder InitialTokens

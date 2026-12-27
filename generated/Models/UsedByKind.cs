@@ -35,5 +35,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         OnsiteForm,
         #pragma warning restore CS1591
+        [EnumMember(Value = "adAudience")]
+        #pragma warning disable CS1591
+        AdAudience,
+        #pragma warning restore CS1591
     }
 }

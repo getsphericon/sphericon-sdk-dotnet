@@ -14,8 +14,56 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SendTransactionalEmailInput : IBackedModel, IParsable
     {
+        /// <summary>Files sent with the email. They are not kept: the Message does not name them</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.EmailAttachmentInput>? Attachments
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.EmailAttachmentInput>?>("attachments"); }
+            set { BackingStore?.Set("attachments", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.EmailAttachmentInput> Attachments
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.EmailAttachmentInput>>("attachments"); }
+            set { BackingStore?.Set("attachments", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Addresses that get a copy no other recipient sees, under the rules of `cc`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Bcc
+        {
+            get { return BackingStore?.Get<List<string>?>("bcc"); }
+            set { BackingStore?.Set("bcc", value); }
+        }
+#nullable restore
+#else
+        public List<string> Bcc
+        {
+            get { return BackingStore?.Get<List<string>>("bcc"); }
+            set { BackingStore?.Set("bcc", value); }
+        }
+#endif
+        /// <summary>Addresses that get a copy and that every recipient sees. The Message is the destination&apos;salone and names no copy. A copy to an address in Suppression is left out and the rest goes; asuppressed `destination` sends nothing to anyone. Copies cannot go with `track`, which could nottell who opened the email.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Cc
+        {
+            get { return BackingStore?.Get<List<string>?>("cc"); }
+            set { BackingStore?.Set("cc", value); }
+        }
+#nullable restore
+#else
+        public List<string> Cc
+        {
+            get { return BackingStore?.Get<List<string>>("cc"); }
+            set { BackingStore?.Set("cc", value); }
+        }
+#endif
         /// <summary>The destination email address</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -30,6 +78,22 @@ namespace Sphericon.Generated.Models
         {
             get { return BackingStore?.Get<string>("destination"); }
             set { BackingStore?.Set("destination", value); }
+        }
+#endif
+        /// <summary>Where a reply goes; left out, the Sending domain&apos;s default Reply-To</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReplyTo
+        {
+            get { return BackingStore?.Get<string?>("replyTo"); }
+            set { BackingStore?.Set("replyTo", value); }
+        }
+#nullable restore
+#else
+        public string ReplyTo
+        {
+            get { return BackingStore?.Get<string>("replyTo"); }
+            set { BackingStore?.Set("replyTo", value); }
         }
 #endif
         /// <summary>The Template to render at send time (bound by reference, not copied)</summary>
@@ -96,7 +160,11 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.EmailAttachmentInput>(global::Sphericon.Generated.Models.EmailAttachmentInput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "bcc", n => { Bcc = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "cc", n => { Cc = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "destination", n => { Destination = n.GetStringValue(); } },
+                { "replyTo", n => { ReplyTo = n.GetStringValue(); } },
                 { "templateId", n => { TemplateId = n.GetStringValue(); } },
                 { "track", n => { Track = n.GetBoolValue(); } },
                 { "variables", n => { Variables = n.GetObjectValue<global::Sphericon.Generated.Models.JsonObject>(global::Sphericon.Generated.Models.JsonObject.CreateFromDiscriminatorValue); } },
@@ -109,7 +177,11 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.EmailAttachmentInput>("attachments", Attachments);
+            writer.WriteCollectionOfPrimitiveValues<string>("bcc", Bcc);
+            writer.WriteCollectionOfPrimitiveValues<string>("cc", Cc);
             writer.WriteStringValue("destination", Destination);
+            writer.WriteStringValue("replyTo", ReplyTo);
             writer.WriteStringValue("templateId", TemplateId);
             writer.WriteBoolValue("track", Track);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.JsonObject>("variables", Variables);

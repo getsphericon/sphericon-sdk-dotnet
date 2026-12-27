@@ -36,18 +36,18 @@ namespace Sphericon.Generated.Contacts.Item.Messages
         /// <summary>
         /// List the messages of a Contact, newest first: what was sent, and what was skipped or failed andwhy. A message exists once a send was decided for the Contact. One missing here was neverdecided: the Contact was not in the Broadcast&apos;s audience, or the send still waits.
         /// </summary>
-        /// <returns>A <see cref="global::Sphericon.Generated.Models.ContactMessagePage"/></returns>
+        /// <returns>A <see cref="global::Sphericon.Generated.Models.MessagePage"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Sphericon.Generated.Models.ProblemDetails">When receiving a 429 status code</exception>
         /// <exception cref="global::Sphericon.Generated.Models.ProblemDetails">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Sphericon.Generated.Models.ContactMessagePage?> GetAsync(Action<RequestConfiguration<global::Sphericon.Generated.Contacts.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Sphericon.Generated.Models.MessagePage?> GetAsync(Action<RequestConfiguration<global::Sphericon.Generated.Contacts.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Sphericon.Generated.Models.ContactMessagePage> GetAsync(Action<RequestConfiguration<global::Sphericon.Generated.Contacts.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Sphericon.Generated.Models.MessagePage> GetAsync(Action<RequestConfiguration<global::Sphericon.Generated.Contacts.Item.Messages.MessagesRequestBuilder.MessagesRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -56,7 +56,7 @@ namespace Sphericon.Generated.Contacts.Item.Messages
                 { "429", global::Sphericon.Generated.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "XXX", global::Sphericon.Generated.Models.ProblemDetails.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.ContactMessagePage>(requestInfo, global::Sphericon.Generated.Models.ContactMessagePage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.MessagePage>(requestInfo, global::Sphericon.Generated.Models.MessagePage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List the messages of a Contact, newest first: what was sent, and what was skipped or failed andwhy. A message exists once a send was decided for the Contact. One missing here was neverdecided: the Contact was not in the Broadcast&apos;s audience, or the send still waits.

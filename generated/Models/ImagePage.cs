@@ -9,10 +9,10 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// A page of the messages of a Contact, newest first, with the exact totals of the Contact&apos;s messages (ADR 0342)
+    /// A page of the Workspace&apos;s Images, newest first, with the exact totals of the list (ADR 0342)
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ContactMessagePage : IAdditionalDataHolder, IBackedModel, IParsable
+    public partial class ImagePage : IAdditionalDataHolder, IBackedModel, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
@@ -25,16 +25,16 @@ namespace Sphericon.Generated.Models
         /// <summary>The items of the page, in the order of the list</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Sphericon.Generated.Models.MessageResource>? Items
+        public List<global::Sphericon.Generated.Models.ImageResource>? Items
         {
-            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.MessageResource>?>("items"); }
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.ImageResource>?>("items"); }
             set { BackingStore?.Set("items", value); }
         }
 #nullable restore
 #else
-        public List<global::Sphericon.Generated.Models.MessageResource> Items
+        public List<global::Sphericon.Generated.Models.ImageResource> Items
         {
-            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.MessageResource>>("items"); }
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.ImageResource>>("items"); }
             set { BackingStore?.Set("items", value); }
         }
 #endif
@@ -51,9 +51,9 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("totalPages", value); }
         }
         /// <summary>
-        /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ContactMessagePage"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ImagePage"/> and sets the default values.
         /// </summary>
-        public ContactMessagePage()
+        public ImagePage()
         {
             BackingStore = BackingStoreFactorySingleton.Instance.CreateBackingStore();
             AdditionalData = new Dictionary<string, object>();
@@ -61,12 +61,12 @@ namespace Sphericon.Generated.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Sphericon.Generated.Models.ContactMessagePage"/></returns>
+        /// <returns>A <see cref="global::Sphericon.Generated.Models.ImagePage"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Sphericon.Generated.Models.ContactMessagePage CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Sphericon.Generated.Models.ImagePage CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Sphericon.Generated.Models.ContactMessagePage();
+            return new global::Sphericon.Generated.Models.ImagePage();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -76,7 +76,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.MessageResource>(global::Sphericon.Generated.Models.MessageResource.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ImageResource>(global::Sphericon.Generated.Models.ImageResource.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "totalItems", n => { TotalItems = n.GetIntValue(); } },
                 { "totalPages", n => { TotalPages = n.GetIntValue(); } },
             };
@@ -88,7 +88,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.MessageResource>("items", Items);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ImageResource>("items", Items);
             writer.WriteIntValue("totalItems", TotalItems);
             writer.WriteIntValue("totalPages", TotalPages);
             writer.WriteAdditionalData(AdditionalData);

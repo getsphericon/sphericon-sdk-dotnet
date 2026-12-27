@@ -129,7 +129,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("emailConsent", value); }
         }
 #endif
-        /// <summary>The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-consents` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone</summary>
+        /// <summary>The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.ContactEngagementTrackingInput? EngagementTracking
