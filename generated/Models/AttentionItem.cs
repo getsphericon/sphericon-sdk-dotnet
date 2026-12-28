@@ -86,11 +86,17 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("contentRefusals", value); }
         }
 #endif
-        /// <summary>How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.</summary>
+        /// <summary>How many the item stands for: failed runs of an Automation, the estimated audience of a `scheduledBroadcastOverSendCap` or `scheduledBroadcastOverProviderLimit` Broadcast, the Sender rejections of a `mailboxProviderRejectsSendingDomain` item, 1 for every other kind.</summary>
         public int? Count
         {
             get { return BackingStore?.Get<int?>("count"); }
             set { BackingStore?.Set("count", value); }
+        }
+        /// <summary>When the limits are expected to have let the Broadcast out, set on a `scheduledBroadcastOverSendCap` and a `scheduledBroadcastOverProviderLimit` item only: the same estimate as the Broadcast&apos;s progress once it is sending.</summary>
+        public DateTimeOffset? EstimatedCompletionAt
+        {
+            get { return BackingStore?.Get<DateTimeOffset?>("estimatedCompletionAt"); }
+            set { BackingStore?.Set("estimatedCompletionAt", value); }
         }
         /// <summary>The reason a broadcast is held or an automation cannot send.</summary>
         public global::Sphericon.Generated.Models.HoldReason? HoldReason
@@ -124,6 +130,22 @@ namespace Sphericon.Generated.Models
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.AttentionObject>("object"); }
             set { BackingStore?.Set("object", value); }
+        }
+#endif
+        /// <summary>The Connection and what its Provider limit lets out, set on a `scheduledBroadcastOverProviderLimit` item only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.AttentionProviderLimit? ProviderLimit
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AttentionProviderLimit?>("providerLimit"); }
+            set { BackingStore?.Set("providerLimit", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.AttentionProviderLimit ProviderLimit
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.AttentionProviderLimit>("providerLimit"); }
+            set { BackingStore?.Set("providerLimit", value); }
         }
 #endif
         /// <summary>What happens to sending now; the list orders items by it, most urgent first. A closed set:`blocked` (some mail does not go out at all), `degraded` (mail goes out later, in part or atrisk) and `notice` (sending is not hurt now: something failed or switched itself off).</summary>
@@ -259,10 +281,12 @@ namespace Sphericon.Generated.Models
                 { "bounces", n => { Bounces = n.GetObjectValue<global::Sphericon.Generated.Models.AttentionBounces>(global::Sphericon.Generated.Models.AttentionBounces.CreateFromDiscriminatorValue); } },
                 { "contentRefusals", n => { ContentRefusals = n.GetObjectValue<global::Sphericon.Generated.Models.AttentionContentRefusals>(global::Sphericon.Generated.Models.AttentionContentRefusals.CreateFromDiscriminatorValue); } },
                 { "count", n => { Count = n.GetIntValue(); } },
+                { "estimatedCompletionAt", n => { EstimatedCompletionAt = n.GetDateTimeOffsetValue(); } },
                 { "holdReason", n => { HoldReason = n.GetEnumValue<global::Sphericon.Generated.Models.HoldReason>(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Sphericon.Generated.Models.AttentionKind>(); } },
                 { "mailboxProvider", n => { MailboxProvider = n.GetEnumValue<global::Sphericon.Generated.Models.MailboxProvider>(); } },
                 { "object", n => { Object = n.GetObjectValue<global::Sphericon.Generated.Models.AttentionObject>(global::Sphericon.Generated.Models.AttentionObject.CreateFromDiscriminatorValue); } },
+                { "providerLimit", n => { ProviderLimit = n.GetObjectValue<global::Sphericon.Generated.Models.AttentionProviderLimit>(global::Sphericon.Generated.Models.AttentionProviderLimit.CreateFromDiscriminatorValue); } },
                 { "severity", n => { Severity = n.GetEnumValue<global::Sphericon.Generated.Models.AttentionSeverity>(); } },
                 { "since", n => { Since = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "statusCode", n => { StatusCode = n.GetObjectValue<global::Sphericon.Generated.Models.AttentionItem.AttentionItem_statusCode>(global::Sphericon.Generated.Models.AttentionItem.AttentionItem_statusCode.CreateFromDiscriminatorValue); } },
@@ -284,10 +308,12 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AttentionBounces>("bounces", Bounces);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AttentionContentRefusals>("contentRefusals", ContentRefusals);
             writer.WriteIntValue("count", Count);
+            writer.WriteDateTimeOffsetValue("estimatedCompletionAt", EstimatedCompletionAt);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.HoldReason>("holdReason", HoldReason);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.AttentionKind>("kind", Kind);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.MailboxProvider>("mailboxProvider", MailboxProvider);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AttentionObject>("object", Object);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.AttentionProviderLimit>("providerLimit", ProviderLimit);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.AttentionSeverity>("severity", Severity);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("since", Since);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.AttentionItem.AttentionItem_statusCode>("statusCode", StatusCode);

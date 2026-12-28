@@ -63,6 +63,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         ScheduledBroadcastOverSendCap,
         #pragma warning restore CS1591
+        [EnumMember(Value = "scheduledBroadcastOverProviderLimit")]
+        #pragma warning disable CS1591
+        ScheduledBroadcastOverProviderLimit,
+        #pragma warning restore CS1591
         [EnumMember(Value = "connectionProviderProbation")]
         #pragma warning disable CS1591
         ConnectionProviderProbation,

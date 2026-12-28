@@ -34,7 +34,7 @@ namespace Sphericon.Generated.Automations.Item.Report
         {
         }
         /// <summary>
-        /// Read the report: the engagement of the automation&apos;s emails over its whole history, the ordersand revenue credited to it and its Revenue per recipient, and its results over a period of Report days in the Workspace time zone (entered, completed,goal_reached, exited and failed enrollments, their average duration and the revenue credited),each with the period just before it, and each Split of a version (the live one by default) withits paths compared with the first on the goal rate (ADR 0192). Needs the automations:read scope.
+        /// Read the report: the engagement of the automation&apos;s emails over its whole history, the ordersand revenue credited to it and its Revenue per recipient, and its results over a period of Report days in the Workspace time zone (entered, completed,goal_reached, exited and failed enrollments, their average duration and the revenue credited),each with the period just before it, and each Split of a version (the live one by default) withits paths compared with the first on the goal rate (ADR 0192) and, beside it, on every Result ofthe Workspace&apos;s list (ADR 0404). Needs the automations:read scope.
         /// </summary>
         /// <returns>A <see cref="global::Sphericon.Generated.Models.AutomationReport"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Sphericon.Generated.Automations.Item.Report
             return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.AutomationReport>(requestInfo, global::Sphericon.Generated.Models.AutomationReport.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Read the report: the engagement of the automation&apos;s emails over its whole history, the ordersand revenue credited to it and its Revenue per recipient, and its results over a period of Report days in the Workspace time zone (entered, completed,goal_reached, exited and failed enrollments, their average duration and the revenue credited),each with the period just before it, and each Split of a version (the live one by default) withits paths compared with the first on the goal rate (ADR 0192). Needs the automations:read scope.
+        /// Read the report: the engagement of the automation&apos;s emails over its whole history, the ordersand revenue credited to it and its Revenue per recipient, and its results over a period of Report days in the Workspace time zone (entered, completed,goal_reached, exited and failed enrollments, their average duration and the revenue credited),each with the period just before it, and each Split of a version (the live one by default) withits paths compared with the first on the goal rate (ADR 0192) and, beside it, on every Result ofthe Workspace&apos;s list (ADR 0404). Needs the automations:read scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Sphericon.Generated.Automations.Item.Report
             return new global::Sphericon.Generated.Automations.Item.Report.ReportRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Read the report: the engagement of the automation&apos;s emails over its whole history, the ordersand revenue credited to it and its Revenue per recipient, and its results over a period of Report days in the Workspace time zone (entered, completed,goal_reached, exited and failed enrollments, their average duration and the revenue credited),each with the period just before it, and each Split of a version (the live one by default) withits paths compared with the first on the goal rate (ADR 0192). Needs the automations:read scope.
+        /// Read the report: the engagement of the automation&apos;s emails over its whole history, the ordersand revenue credited to it and its Revenue per recipient, and its results over a period of Report days in the Workspace time zone (entered, completed,goal_reached, exited and failed enrollments, their average duration and the revenue credited),each with the period just before it, and each Split of a version (the live one by default) withits paths compared with the first on the goal rate (ADR 0192) and, beside it, on every Result ofthe Workspace&apos;s list (ADR 0404). Needs the automations:read scope.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReportRequestBuilderGetQueryParameters 

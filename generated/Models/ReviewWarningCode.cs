@@ -15,6 +15,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Send_cap,
         #pragma warning restore CS1591
+        [EnumMember(Value = "provider_limit")]
+        #pragma warning disable CS1591
+        Provider_limit,
+        #pragma warning restore CS1591
         [EnumMember(Value = "volume_jump")]
         #pragma warning disable CS1591
         Volume_jump,

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>How an SMS sender&apos;s callbacks reach the Integration&apos;s hook (ADR 0308).</summary>
+    /// <summary>How the callbacks of an SMS or a WhatsApp sender reach the Integration&apos;s hook (ADR 0308).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CallbackSetup
     {

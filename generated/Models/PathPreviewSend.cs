@@ -50,7 +50,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<DateTimeOffset?>("deferredUntil"); }
             set { BackingStore?.Set("deferredUntil", value); }
         }
-        /// <summary>Why the send would be held: its Sending setup is not ready.</summary>
+        /// <summary>Why the send would be held: its Sending setup is not ready, or its WhatsApp template cannot be sent.</summary>
         public global::Sphericon.Generated.Models.HoldReason? HoldReason
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.HoldReason?>("holdReason"); }
@@ -148,6 +148,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.PreviewSendVerdict?>("verdict"); }
             set { BackingStore?.Set("verdict", value); }
         }
+        /// <summary>The WhatsApp template message a send Step would send: the values rendered for the Contact. Meta keeps the template&apos;s text, which the Integration&apos;s template list reads.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.PathPreviewWhatsApp? Whatsapp
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.PathPreviewWhatsApp?>("whatsapp"); }
+            set { BackingStore?.Set("whatsapp", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.PathPreviewWhatsApp Whatsapp
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.PathPreviewWhatsApp>("whatsapp"); }
+            set { BackingStore?.Set("whatsapp", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.PathPreviewSend"/> and sets the default values.
         /// </summary>
@@ -185,6 +201,7 @@ namespace Sphericon.Generated.Models
                 { "subject", n => { Subject = n.GetStringValue(); } },
                 { "text", n => { Text = n.GetStringValue(); } },
                 { "verdict", n => { Verdict = n.GetEnumValue<global::Sphericon.Generated.Models.PreviewSendVerdict>(); } },
+                { "whatsapp", n => { Whatsapp = n.GetObjectValue<global::Sphericon.Generated.Models.PathPreviewWhatsApp>(global::Sphericon.Generated.Models.PathPreviewWhatsApp.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -205,6 +222,7 @@ namespace Sphericon.Generated.Models
             writer.WriteStringValue("subject", Subject);
             writer.WriteStringValue("text", Text);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.PreviewSendVerdict>("verdict", Verdict);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.PathPreviewWhatsApp>("whatsapp", Whatsapp);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

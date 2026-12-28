@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// The data of `telegram.received`
+    /// The data of `telegram.received`, a message from the person to the Workspace
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TelegramReceivedWebhookData : IAdditionalDataHolder, IBackedModel, IParsable

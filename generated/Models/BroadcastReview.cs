@@ -104,7 +104,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("segmentVersion"); }
             set { BackingStore?.Set("segmentVersion", value); }
         }
-        /// <summary>Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap</summary>
+        /// <summary>Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Sphericon.Generated.Models.ReviewWarning>? Warnings

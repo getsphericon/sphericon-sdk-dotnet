@@ -28,19 +28,35 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("busiestDay"); }
             set { BackingStore?.Set("busiestDay", value); }
         }
-        /// <summary>About when the broadcast would have gone out in full (`send_cap`)</summary>
+        /// <summary>The Connection whose Provider limit it is (`provider_limit`)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.ReviewWarningConnection? Connection
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ReviewWarningConnection?>("connection"); }
+            set { BackingStore?.Set("connection", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.ReviewWarningConnection Connection
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ReviewWarningConnection>("connection"); }
+            set { BackingStore?.Set("connection", value); }
+        }
+#endif
+        /// <summary>About when the broadcast would have gone out in full (`send_cap`, `provider_limit`)</summary>
         public DateTimeOffset? FinishesAt
         {
             get { return BackingStore?.Get<DateTimeOffset?>("finishesAt"); }
             set { BackingStore?.Set("finishesAt", value); }
         }
-        /// <summary>The messages per 24 hours the send cap lets broadcasts send (`send_cap`)</summary>
+        /// <summary>The messages per 24 hours the send cap or the Provider limit lets broadcasts send (`send_cap`, `provider_limit`)</summary>
         public int? PerDay
         {
             get { return BackingStore?.Get<int?>("perDay"); }
             set { BackingStore?.Set("perDay", value); }
         }
-        /// <summary>The recipients the broadcast would take now (`send_cap`, `volume_jump`)</summary>
+        /// <summary>The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)</summary>
         public int? Recipients
         {
             get { return BackingStore?.Get<int?>("recipients"); }
@@ -89,6 +105,7 @@ namespace Sphericon.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "busiestDay", n => { BusiestDay = n.GetIntValue(); } },
+                { "connection", n => { Connection = n.GetObjectValue<global::Sphericon.Generated.Models.ReviewWarningConnection>(global::Sphericon.Generated.Models.ReviewWarningConnection.CreateFromDiscriminatorValue); } },
                 { "finishesAt", n => { FinishesAt = n.GetDateTimeOffsetValue(); } },
                 { "perDay", n => { PerDay = n.GetIntValue(); } },
                 { "recipients", n => { Recipients = n.GetIntValue(); } },
@@ -103,6 +120,7 @@ namespace Sphericon.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("busiestDay", BusiestDay);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.ReviewWarningConnection>("connection", Connection);
             writer.WriteDateTimeOffsetValue("finishesAt", FinishesAt);
             writer.WriteIntValue("perDay", PerDay);
             writer.WriteIntValue("recipients", Recipients);

@@ -22,7 +22,7 @@ namespace Sphericon.Generated.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>How an SMS sender&apos;s callbacks reach the Integration&apos;s hook (ADR 0308).</summary>
+        /// <summary>How the callbacks of an SMS or a WhatsApp sender reach the Integration&apos;s hook (ADR 0308).</summary>
         public global::Sphericon.Generated.Models.CallbackSetup? Setup
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.CallbackSetup?>("setup"); }

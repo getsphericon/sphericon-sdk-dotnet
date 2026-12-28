@@ -24,9 +24,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Control_group,
         #pragma warning restore CS1591
-        [EnumMember(Value = "unconfirmed")]
+        [EnumMember(Value = "no_confirmation")]
         #pragma warning disable CS1591
-        Unconfirmed,
+        No_confirmation,
         #pragma warning restore CS1591
         [EnumMember(Value = "no_destination")]
         #pragma warning disable CS1591

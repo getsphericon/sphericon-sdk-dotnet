@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure&apos;s value over them
+    /// One side of a comparison: a path, its counted samples, how many of them succeeded and thefigure&apos;s value over them. For a Result the samples are the counted enrollments and the successesthose with the Result
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ComparedPath : IAdditionalDataHolder, IBackedModel, IParsable
@@ -34,7 +34,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<Guid?>("pathId"); }
             set { BackingStore?.Set("pathId", value); }
         }
-        /// <summary>Samples that succeeded: conversions, clicked messages or credited orders</summary>
+        /// <summary>Samples that succeeded: conversions, enrollments with the Result, clicked messages or creditedorders</summary>
         public int? Successes
         {
             get { return BackingStore?.Get<int?>("successes"); }

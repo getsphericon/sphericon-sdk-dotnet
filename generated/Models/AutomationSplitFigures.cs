@@ -88,6 +88,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("version"); }
             set { BackingStore?.Set("version", value); }
         }
+        /// <summary>Every Result of the Workspace&apos;s list over the Split&apos;s paths, in the list&apos;s order; empty whilethe list is</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.AutomationSplitWorkspaceResult>? WorkspaceResults
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.AutomationSplitWorkspaceResult>?>("workspaceResults"); }
+            set { BackingStore?.Set("workspaceResults", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.AutomationSplitWorkspaceResult> WorkspaceResults
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.AutomationSplitWorkspaceResult>>("workspaceResults"); }
+            set { BackingStore?.Set("workspaceResults", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.AutomationSplitFigures"/> and sets the default values.
         /// </summary>
@@ -120,6 +136,7 @@ namespace Sphericon.Generated.Models
                 { "paths", n => { Paths = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationSplitPathFigures>(global::Sphericon.Generated.Models.AutomationSplitPathFigures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "stepId", n => { StepId = n.GetGuidValue(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
+                { "workspaceResults", n => { WorkspaceResults = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationSplitWorkspaceResult>(global::Sphericon.Generated.Models.AutomationSplitWorkspaceResult.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -135,6 +152,7 @@ namespace Sphericon.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationSplitPathFigures>("paths", Paths);
             writer.WriteGuidValue("stepId", StepId);
             writer.WriteIntValue("version", Version);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.AutomationSplitWorkspaceResult>("workspaceResults", WorkspaceResults);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

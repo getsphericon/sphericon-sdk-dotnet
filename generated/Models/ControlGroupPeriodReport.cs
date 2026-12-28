@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side and their Orders over the period, read from the OrderMovements and never stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
+    /// One period of the Control group, from when it was set until it was reset or turned off (nullwhile it runs): the Contacts of each side, their Orders over the period, read from the OrderMovements, and their Results, read from the Events; nothing of it is stored. A Contact counts on its side from its creation, as long as it wascreated before the period ended.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ControlGroupPeriodReport : IAdditionalDataHolder, IBackedModel, IParsable
@@ -98,6 +98,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("restContacts"); }
             set { BackingStore?.Set("restContacts", value); }
         }
+        /// <summary>Every Result of the Workspace&apos;s Results list, in the list&apos;s order; empty while the list is</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.ControlGroupResultComparison>? Results
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.ControlGroupResultComparison>?>("results"); }
+            set { BackingStore?.Set("results", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.ControlGroupResultComparison> Results
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.ControlGroupResultComparison>>("results"); }
+            set { BackingStore?.Set("results", value); }
+        }
+#endif
         /// <summary>Net revenue per Contact of the Orders&apos; Movements in the period, in the main unit of theReporting currency (dollars for USD); Orders in another currency count nowhere</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -158,6 +174,7 @@ namespace Sphericon.Generated.Models
                 { "ordersPerContact", n => { OrdersPerContact = n.GetObjectValue<global::Sphericon.Generated.Models.ControlGroupComparison>(global::Sphericon.Generated.Models.ControlGroupComparison.CreateFromDiscriminatorValue); } },
                 { "reportingCurrency", n => { ReportingCurrency = n.GetObjectValue<global::Sphericon.Generated.Models.CurrencyCode>(global::Sphericon.Generated.Models.CurrencyCode.CreateFromDiscriminatorValue); } },
                 { "restContacts", n => { RestContacts = n.GetIntValue(); } },
+                { "results", n => { Results = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ControlGroupResultComparison>(global::Sphericon.Generated.Models.ControlGroupResultComparison.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "revenuePerContact", n => { RevenuePerContact = n.GetObjectValue<global::Sphericon.Generated.Models.ControlGroupComparison>(global::Sphericon.Generated.Models.ControlGroupComparison.CreateFromDiscriminatorValue); } },
                 { "share", n => { Share = n.GetIntValue(); } },
                 { "startedAt", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
@@ -176,6 +193,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ControlGroupComparison>("ordersPerContact", OrdersPerContact);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.CurrencyCode>("reportingCurrency", ReportingCurrency);
             writer.WriteIntValue("restContacts", RestContacts);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ControlGroupResultComparison>("results", Results);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ControlGroupComparison>("revenuePerContact", RevenuePerContact);
             writer.WriteIntValue("share", Share);
             writer.WriteDateTimeOffsetValue("startedAt", StartedAt);

@@ -23,6 +23,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         SetupRequired,
         #pragma warning restore CS1591
+        [EnumMember(Value = "requestRefused")]
+        #pragma warning disable CS1591
+        RequestRefused,
+        #pragma warning restore CS1591
         [EnumMember(Value = "temporarilyUnavailable")]
         #pragma warning disable CS1591
         TemporarilyUnavailable,

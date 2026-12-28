@@ -19,6 +19,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Provider,
         #pragma warning restore CS1591
+        [EnumMember(Value = "provider_not_answering")]
+        #pragma warning disable CS1591
+        Provider_not_answering,
+        #pragma warning restore CS1591
         [EnumMember(Value = "sending_window")]
         #pragma warning disable CS1591
         Sending_window,

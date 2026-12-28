@@ -35,5 +35,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Service_unavailable,
         #pragma warning restore CS1591
+        [EnumMember(Value = "request_refused")]
+        #pragma warning disable CS1591
+        Request_refused,
+        #pragma warning restore CS1591
     }
 }
