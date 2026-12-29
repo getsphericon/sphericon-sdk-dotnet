@@ -50,6 +50,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.EventResultStatus?>("status"); }
             set { BackingStore?.Set("status", value); }
         }
+        /// <summary>Traits of the Event worth a look; absent when there are none or the Event failed</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.EventWarning?>? Warnings
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.EventWarning?>?>("warnings"); }
+            set { BackingStore?.Set("warnings", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.EventWarning?> Warnings
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.EventWarning?>>("warnings"); }
+            set { BackingStore?.Set("warnings", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.EventResult"/> and sets the default values.
         /// </summary>
@@ -79,6 +95,7 @@ namespace Sphericon.Generated.Models
                 { "error", n => { Error = n.GetObjectValue<global::Sphericon.Generated.Models.ProblemDetails>(global::Sphericon.Generated.Models.ProblemDetails.CreateFromDiscriminatorValue); } },
                 { "index", n => { Index = n.GetIntValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Sphericon.Generated.Models.EventResultStatus>(); } },
+                { "warnings", n => { Warnings = n.GetCollectionOfEnumValues<global::Sphericon.Generated.Models.EventWarning>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -91,6 +108,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ProblemDetails>("error", Error);
             writer.WriteIntValue("index", Index);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.EventResultStatus>("status", Status);
+            writer.WriteCollectionOfEnumValues<global::Sphericon.Generated.Models.EventWarning>("warnings", Warnings);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

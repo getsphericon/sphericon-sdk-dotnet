@@ -27,6 +27,14 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Forbidden,
         #pragma warning restore CS1591
+        [EnumMember(Value = "organization_token_required")]
+        #pragma warning disable CS1591
+        Organization_token_required,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "api_token_required")]
+        #pragma warning disable CS1591
+        Api_token_required,
+        #pragma warning restore CS1591
         [EnumMember(Value = "not_found")]
         #pragma warning disable CS1591
         Not_found,
@@ -63,6 +71,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Rate_limited,
         #pragma warning restore CS1591
+        [EnumMember(Value = "backfill_in_progress")]
+        #pragma warning disable CS1591
+        Backfill_in_progress,
+        #pragma warning restore CS1591
         [EnumMember(Value = "internal_error")]
         #pragma warning disable CS1591
         Internal_error,
@@ -70,6 +82,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "unavailable")]
         #pragma warning disable CS1591
         Unavailable,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "not_processed")]
+        #pragma warning disable CS1591
+        Not_processed,
         #pragma warning restore CS1591
         [EnumMember(Value = "required")]
         #pragma warning disable CS1591
@@ -154,6 +170,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "unverified_from")]
         #pragma warning disable CS1591
         Unverified_from,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workspace_suspended_in_organization")]
+        #pragma warning disable CS1591
+        Workspace_suspended_in_organization,
         #pragma warning restore CS1591
         [EnumMember(Value = "bootstrap_token_spent")]
         #pragma warning disable CS1591

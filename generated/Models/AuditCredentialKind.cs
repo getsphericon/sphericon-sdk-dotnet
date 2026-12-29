@@ -23,5 +23,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Api_token,
         #pragma warning restore CS1591
+        [EnumMember(Value = "organization_token")]
+        #pragma warning disable CS1591
+        Organization_token,
+        #pragma warning restore CS1591
     }
 }

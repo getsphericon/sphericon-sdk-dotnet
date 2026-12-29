@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>Why a delivery to a webhook endpoint failed. A closed set: `timeout` (no answer intime), `blocked_address` (the URL names an address this instance does not permit),`http_status` (a non-2xx answer, see `status`) and `network` (any other transportfailure).</summary>
+    /// <summary>Why a delivery to a webhook endpoint failed. A closed set: `timeout` (no answer intime), `blocked_address` (the URL names an address this instance does not permit),`http_status` (a non-2xx answer, see `status`), `dns` (the host name did not resolve),`connection_refused` (nothing accepts connections on the port), `connection_reset` (theconnection was reset or closed before an answer), `tls` (the handshake failed or thecertificate was not accepted), `protocol` (the answer is not HTTP) and `network` (anyother transport failure).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WebhookErrorKind
     {
@@ -18,6 +18,26 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "http_status")]
         #pragma warning disable CS1591
         Http_status,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "dns")]
+        #pragma warning disable CS1591
+        Dns,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "connection_refused")]
+        #pragma warning disable CS1591
+        Connection_refused,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "connection_reset")]
+        #pragma warning disable CS1591
+        Connection_reset,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "tls")]
+        #pragma warning disable CS1591
+        Tls,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "protocol")]
+        #pragma warning disable CS1591
+        Protocol,
         #pragma warning restore CS1591
         [EnumMember(Value = "network")]
         #pragma warning disable CS1591

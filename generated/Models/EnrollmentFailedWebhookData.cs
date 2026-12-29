@@ -91,7 +91,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("enrollmentId", value); }
         }
 #endif
-        /// <summary>Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step&apos;s body did not renderto valid JSON), `timeout` (no answer in time), `blocked_address` (the URL names an addressthis instance does not permit), `http_status` (a non-2xx answer, see `status`) and`network` (any other transport failure) and `execution` (another Step execution failure).</summary>
+        /// <summary>Why an Enrollment failed. A closed set: `invalid_body` (an HTTP step&apos;s body did not renderto valid JSON), `execution` (another Step execution failure) and the kinds of a failed call,as WebhookErrorKind names them (`status` goes with `http_status`).</summary>
         public global::Sphericon.Generated.Models.EnrollmentFailureKind? FailureKind
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.EnrollmentFailureKind?>("failureKind"); }

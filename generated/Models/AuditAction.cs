@@ -7,6 +7,22 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AuditAction
     {
+        [EnumMember(Value = "ad_audience.enable")]
+        #pragma warning disable CS1591
+        Ad_audienceEnable,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_audience.take_version")]
+        #pragma warning disable CS1591
+        Ad_audienceTake_version,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_audience.turn_off")]
+        #pragma warning disable CS1591
+        Ad_audienceTurn_off,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_audience.leave")]
+        #pragma warning disable CS1591
+        Ad_audienceLeave,
+        #pragma warning restore CS1591
         [EnumMember(Value = "api_token.bootstrap")]
         #pragma warning disable CS1591
         Api_tokenBootstrap,
@@ -58,6 +74,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "membership.reactivate")]
         #pragma warning disable CS1591
         MembershipReactivate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "membership.take_ownership")]
+        #pragma warning disable CS1591
+        MembershipTake_ownership,
         #pragma warning restore CS1591
         [EnumMember(Value = "membership.delete")]
         #pragma warning disable CS1591

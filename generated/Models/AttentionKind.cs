@@ -75,6 +75,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         ConnectionProviderSandbox,
         #pragma warning restore CS1591
+        [EnumMember(Value = "connectionProviderSilent")]
+        #pragma warning disable CS1591
+        ConnectionProviderSilent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "enrollmentsFailed")]
         #pragma warning disable CS1591
         EnrollmentsFailed,

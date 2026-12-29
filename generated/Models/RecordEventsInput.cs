@@ -14,7 +14,7 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RecordEventsInput : IBackedModel, IParsable
     {
-        /// <summary>Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Defaults to false.</summary>
+        /// <summary>Load history: the events are only recorded, so segments see them but no Automationenrolls on them and no webhook endpoint receives them. Use it to bring the events ofan earlier system into a new setup. Each backfilled Event needs a `clientEventId`, whichmakes a repeated load record nothing twice. Send batches of history one after another, eachwhen the last one is answered: by default one runs at a time in a Workspace. Defaults to false.</summary>
         public bool? Backfill
         {
             get { return BackingStore?.Get<bool?>("backfill"); }

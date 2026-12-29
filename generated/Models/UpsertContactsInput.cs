@@ -14,7 +14,7 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpsertContactsInput : IBackedModel, IParsable
     {
-        /// <summary>Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Defaults to false.</summary>
+        /// <summary>Load history: the contacts, their tags and their consent are written as in any other call, butthe events this records are history, so segments see them and no Automation, Rule or webhookendpoint reacts to them. Use it to bring the contacts of an earlier system into a new setup,then their events with `backfill` on `POST /events`. Send batches of history one after another,each when the last one is answered: by default one runs at a time in a Workspace. Defaults to false.</summary>
         public bool? Backfill
         {
             get { return BackingStore?.Get<bool?>("backfill"); }

@@ -34,6 +34,7 @@ using Sphericon.Generated.InitialTokens;
 using Sphericon.Generated.Integrations;
 using Sphericon.Generated.Me;
 using Sphericon.Generated.Messages;
+using Sphericon.Generated.Organizations;
 using Sphericon.Generated.PreferenceLinks;
 using Sphericon.Generated.PrivacyDataExports;
 using Sphericon.Generated.PrivacyErasures;
@@ -203,6 +204,11 @@ namespace Sphericon.Generated
         public global::Sphericon.Generated.Messages.MessagesRequestBuilder Messages
         {
             get => new global::Sphericon.Generated.Messages.MessagesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The organizations property</summary>
+        public global::Sphericon.Generated.Organizations.OrganizationsRequestBuilder Organizations
+        {
+            get => new global::Sphericon.Generated.Organizations.OrganizationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The preferenceLinks property</summary>
         public global::Sphericon.Generated.PreferenceLinks.PreferenceLinksRequestBuilder PreferenceLinks

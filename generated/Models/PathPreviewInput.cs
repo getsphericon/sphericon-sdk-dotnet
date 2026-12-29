@@ -14,6 +14,22 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PathPreviewInput : IBackedModel, IParsable
     {
+        /// <summary>Sample properties of the awaited Event by Wait for event name, read by the Steps after a wait onan Event assumed `arrived`, as an Event of the first action it awaits.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.PreviewAwaitedSamples? AwaitedSamples
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.PreviewAwaitedSamples?>("awaitedSamples"); }
+            set { BackingStore?.Set("awaitedSamples", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.PreviewAwaitedSamples AwaitedSamples
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.PreviewAwaitedSamples>("awaitedSamples"); }
+            set { BackingStore?.Set("awaitedSamples", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>An id: a decimal string</summary>
@@ -111,6 +127,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "awaitedSamples", n => { AwaitedSamples = n.GetObjectValue<global::Sphericon.Generated.Models.PreviewAwaitedSamples>(global::Sphericon.Generated.Models.PreviewAwaitedSamples.CreateFromDiscriminatorValue); } },
                 { "contactId", n => { ContactId = n.GetStringValue(); } },
                 { "eventProperties", n => { EventProperties = n.GetObjectValue<global::Sphericon.Generated.Models.JsonObject>(global::Sphericon.Generated.Models.JsonObject.CreateFromDiscriminatorValue); } },
                 { "httpSamples", n => { HttpSamples = n.GetObjectValue<global::Sphericon.Generated.Models.PreviewHttpSamples>(global::Sphericon.Generated.Models.PreviewHttpSamples.CreateFromDiscriminatorValue); } },
@@ -125,6 +142,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.PreviewAwaitedSamples>("awaitedSamples", AwaitedSamples);
             writer.WriteStringValue("contactId", ContactId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.JsonObject>("eventProperties", EventProperties);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.PreviewHttpSamples>("httpSamples", HttpSamples);
