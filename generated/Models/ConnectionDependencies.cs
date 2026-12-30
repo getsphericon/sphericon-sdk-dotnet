@@ -14,6 +14,12 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ConnectionDependencies : IAdditionalDataHolder, IBackedModel, IParsable
     {
+        /// <summary>An Ad audience uses the Connection: it must be turned off or left before the Connection can be removed.</summary>
+        public bool? AdAudiences
+        {
+            get { return BackingStore?.Get<bool?>("adAudiences"); }
+            set { BackingStore?.Set("adAudiences", value); }
+        }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData
         {
@@ -70,6 +76,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "adAudiences", n => { AdAudiences = n.GetBoolValue(); } },
                 { "senders", n => { Senders = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ConnectionSender>(global::Sphericon.Generated.Models.ConnectionSender.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "topicSubscriptions", n => { TopicSubscriptions = n.GetBoolValue(); } },
             };
@@ -81,6 +88,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("adAudiences", AdAudiences);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ConnectionSender>("senders", Senders);
             writer.WriteBoolValue("topicSubscriptions", TopicSubscriptions);
             writer.WriteAdditionalData(AdditionalData);

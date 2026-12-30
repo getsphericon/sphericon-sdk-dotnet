@@ -3,7 +3,7 @@
 A .NET client of Sphericon's external API (`/api`), generated from its OpenAPI document with Kiota.
 The library targets .NET Standard 2.1.
 
-Generated from Sphericon v0.29.1.
+Generated from Sphericon v0.30.0.
 
 ## Install
 

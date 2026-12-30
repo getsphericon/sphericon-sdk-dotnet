@@ -22,6 +22,22 @@ namespace Sphericon.Generated.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>What made the change; a Redelivery sends the source the first delivery had</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.WebhookChangeSource? ChangeSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.WebhookChangeSource?>("changeSource"); }
+            set { BackingStore?.Set("changeSource", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.WebhookChangeSource ChangeSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.WebhookChangeSource>("changeSource"); }
+            set { BackingStore?.Set("changeSource", value); }
+        }
+#endif
         /// <summary>The Contact the event is about; null for an anonymous Event and for an event about no Contact</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -150,6 +166,7 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "changeSource", n => { ChangeSource = n.GetObjectValue<global::Sphericon.Generated.Models.WebhookChangeSource>(global::Sphericon.Generated.Models.WebhookChangeSource.CreateFromDiscriminatorValue); } },
                 { "contactId", n => { ContactId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "data", n => { Data = n.GetObjectValue<global::Sphericon.Generated.Models.CustomerEventWebhookData>(global::Sphericon.Generated.Models.CustomerEventWebhookData.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -166,6 +183,7 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.WebhookChangeSource>("changeSource", ChangeSource);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("contactId", ContactId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.CustomerEventWebhookData>("data", Data);
             writer.WriteStringValue("id", Id);

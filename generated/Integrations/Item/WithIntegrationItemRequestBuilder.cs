@@ -101,7 +101,7 @@ namespace Sphericon.Generated.Integrations.Item
             return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.IntegrationResource>(requestInfo, global::Sphericon.Generated.Models.IntegrationResource.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an integration; a deleted one is read-only and answers 404
+        /// Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
         /// </summary>
         /// <returns>A <see cref="global::Sphericon.Generated.Models.IntegrationResource"/></returns>
         /// <param name="body">Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.</param>
@@ -170,7 +170,7 @@ namespace Sphericon.Generated.Integrations.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an integration; a deleted one is read-only and answers 404
+        /// Update an integration; a deleted one is read-only and answers 404. A `config` that names another Connection moves the sender there, which a paused Connection refuses with 409; one that keeps the sender on its Connection is saved, also while that Connection is paused
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Update an Integration. Omit `config` to keep stored credentials; blank secret fields inside it keep the stored secret.</param>

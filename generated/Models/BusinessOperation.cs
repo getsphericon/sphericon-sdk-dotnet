@@ -28,6 +28,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.BusinessOperationKind?>("kind"); }
             set { BackingStore?.Set("kind", value); }
         }
+        /// <summary>The names of what the claim of a person left out, never their values; only an accepted operation that left something out has them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.BusinessOperationLeftOut?>? LeftOut
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.BusinessOperationLeftOut?>?>("leftOut"); }
+            set { BackingStore?.Set("leftOut", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.BusinessOperationLeftOut?> LeftOut
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.BusinessOperationLeftOut?>>("leftOut"); }
+            set { BackingStore?.Set("leftOut", value); }
+        }
+#endif
         /// <summary>The outcome property</summary>
         public global::Sphericon.Generated.Models.BusinessOperationOutcome? Outcome
         {
@@ -83,6 +99,7 @@ namespace Sphericon.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "kind", n => { Kind = n.GetEnumValue<global::Sphericon.Generated.Models.BusinessOperationKind>(); } },
+                { "leftOut", n => { LeftOut = n.GetCollectionOfEnumValues<global::Sphericon.Generated.Models.BusinessOperationLeftOut>()?.AsList(); } },
                 { "outcome", n => { Outcome = n.GetEnumValue<global::Sphericon.Generated.Models.BusinessOperationOutcome>(); } },
                 { "propertiesAsOf", n => { PropertiesAsOf = n.GetDateTimeOffsetValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
@@ -96,6 +113,7 @@ namespace Sphericon.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Sphericon.Generated.Models.BusinessOperationKind>("kind", Kind);
+            writer.WriteCollectionOfEnumValues<global::Sphericon.Generated.Models.BusinessOperationLeftOut>("leftOut", LeftOut);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.BusinessOperationOutcome>("outcome", Outcome);
             writer.WriteDateTimeOffsetValue("propertiesAsOf", PropertiesAsOf);
             writer.WriteStringValue("reason", Reason);

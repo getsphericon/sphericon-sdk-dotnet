@@ -78,6 +78,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("eventTypes", value); }
         }
 #endif
+        /// <summary>The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty when it leaves nothing out. A revoked token stays in the list until it is taken out.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedApiTokenIds
+        {
+            get { return BackingStore?.Get<List<string>?>("excludedApiTokenIds"); }
+            set { BackingStore?.Set("excludedApiTokenIds", value); }
+        }
+#nullable restore
+#else
+        public List<string> ExcludedApiTokenIds
+        {
+            get { return BackingStore?.Get<List<string>>("excludedApiTokenIds"); }
+            set { BackingStore?.Set("excludedApiTokenIds", value); }
+        }
+#endif
         /// <summary>Present while deliveries are failing; cleared by the next 2xx</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,6 +126,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
+        /// <summary>Until when the receiver is paused: it answered a delivery with `429`, or `503` with `Retry-After`, so queued deliveries wait until then. `null` with no pause, or once the time has passed. Disabling and enabling the endpoint, or changing its URL, ends the pause</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.Timestamp? PausedUntil
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp?>("pausedUntil"); }
+            set { BackingStore?.Set("pausedUntil", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.Timestamp PausedUntil
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("pausedUntil"); }
+            set { BackingStore?.Set("pausedUntil", value); }
+        }
+#endif
         /// <summary>The revision of the state this answer shows (ADR 0119, 0222), which is also the answer&apos;s `ETag`: an update names it in `If-Match`</summary>
         public int? Revision
         {
@@ -138,6 +170,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("url", value); }
         }
 #endif
+        /// <summary>How many deliveries wait: those that have not had their turn, and those a disabled endpointkeeps. A retry after a failure is not counted. Set where the endpoint is answered on its own,absent in a list (ADR 0418)</summary>
+        public int? WaitingDeliveries
+        {
+            get { return BackingStore?.Get<int?>("waitingDeliveries"); }
+            set { BackingStore?.Set("waitingDeliveries", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.WebhookResource"/> and sets the default values.
         /// </summary>
@@ -170,11 +208,14 @@ namespace Sphericon.Generated.Models
                 { "disabledReason", n => { DisabledReason = n.GetEnumValue<global::Sphericon.Generated.Models.WebhookDisabledReason>(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "eventTypes", n => { EventTypes = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.WebhookEventSelection>(global::Sphericon.Generated.Models.WebhookEventSelection.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "excludedApiTokenIds", n => { ExcludedApiTokenIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "failure", n => { Failure = n.GetObjectValue<global::Sphericon.Generated.Models.WebhookFailure>(global::Sphericon.Generated.Models.WebhookFailure.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "pausedUntil", n => { PausedUntil = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
+                { "waitingDeliveries", n => { WaitingDeliveries = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -190,11 +231,14 @@ namespace Sphericon.Generated.Models
             writer.WriteEnumValue<global::Sphericon.Generated.Models.WebhookDisabledReason>("disabledReason", DisabledReason);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.WebhookEventSelection>("eventTypes", EventTypes);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedApiTokenIds", ExcludedApiTokenIds);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.WebhookFailure>("failure", Failure);
             writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("pausedUntil", PausedUntil);
             writer.WriteIntValue("revision", Revision);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("url", Url);
+            writer.WriteIntValue("waitingDeliveries", WaitingDeliveries);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

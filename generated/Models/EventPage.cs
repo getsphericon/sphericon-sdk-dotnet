@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// A page of the Workspace&apos;s Events, the last recorded first, with the exact totals of the list (ADR 0342)
+    /// A page of the Workspace&apos;s Events, the newest first by `occurredAt`, with the exact totals of the list (ADR 0342)
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EventPage : IAdditionalDataHolder, IBackedModel, IParsable

@@ -23,5 +23,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         ProviderSandbox,
         #pragma warning restore CS1591
+        [EnumMember(Value = "providerSilent")]
+        #pragma warning disable CS1591
+        ProviderSilent,
+        #pragma warning restore CS1591
     }
 }

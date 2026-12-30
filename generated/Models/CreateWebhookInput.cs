@@ -38,6 +38,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("eventTypes", value); }
         }
 #endif
+        /// <summary>The API tokens whose changes the endpoint leaves out, by id: an Event a request with one of them publishes is not sent here, whatever the Event selections. What the app does later in answer, such as an Action of a Rule or a Step of an Automation, and what a background job finishes is sent. What the change does at once is part of it: an Enrollment that an opt-out ends is not sent. Empty by default, which leaves nothing out. Each is an API token of this Workspace that is not revoked: not a Personal token, an Agent connection or an Organization token.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedApiTokenIds
+        {
+            get { return BackingStore?.Get<List<string>?>("excludedApiTokenIds"); }
+            set { BackingStore?.Set("excludedApiTokenIds", value); }
+        }
+#nullable restore
+#else
+        public List<string> ExcludedApiTokenIds
+        {
+            get { return BackingStore?.Get<List<string>>("excludedApiTokenIds"); }
+            set { BackingStore?.Set("excludedApiTokenIds", value); }
+        }
+#endif
         /// <summary>Destination URL (absolute http or https)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,6 +97,7 @@ namespace Sphericon.Generated.Models
             {
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "eventTypes", n => { EventTypes = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.WebhookEventSelectionInput>(global::Sphericon.Generated.Models.WebhookEventSelectionInput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "excludedApiTokenIds", n => { ExcludedApiTokenIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
         }
@@ -93,6 +110,7 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.WebhookEventSelectionInput>("eventTypes", EventTypes);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedApiTokenIds", ExcludedApiTokenIds);
             writer.WriteStringValue("url", Url);
         }
     }
