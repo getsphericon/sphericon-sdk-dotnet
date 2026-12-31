@@ -33,6 +33,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.ProviderCapability?>("capability"); }
             set { BackingStore?.Set("capability", value); }
         }
+        /// <summary>The tables of a Warehouse feed whose names are taken in the database by tables the feed did not make: it needs a database of its own. Present for a Warehouse feed only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.WarehouseFeedTableName?>? ForeignTables
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.WarehouseFeedTableName?>?>("foreignTables"); }
+            set { BackingStore?.Set("foreignTables", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.WarehouseFeedTableName?> ForeignTables
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.WarehouseFeedTableName?>>("foreignTables"); }
+            set { BackingStore?.Set("foreignTables", value); }
+        }
+#endif
         /// <summary>Present for delivery callbacks only.</summary>
         public global::Sphericon.Generated.Models.ConnectionHookState? HookState
         {
@@ -45,6 +61,38 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.ConnectionCheckIssue?>("issue"); }
             set { BackingStore?.Set("issue", value); }
         }
+        /// <summary>The rights the account lacks, as the service names them, such as `CREATE VIEW`; only beside `permissionDenied`, when known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? MissingRights
+        {
+            get { return BackingStore?.Get<List<string>?>("missingRights"); }
+            set { BackingStore?.Set("missingRights", value); }
+        }
+#nullable restore
+#else
+        public List<string> MissingRights
+        {
+            get { return BackingStore?.Get<List<string>>("missingRights"); }
+            set { BackingStore?.Set("missingRights", value); }
+        }
+#endif
+        /// <summary>The property of the account schema that is wrong; only beside `setupRequired`, when known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Setting
+        {
+            get { return BackingStore?.Get<string?>("setting"); }
+            set { BackingStore?.Set("setting", value); }
+        }
+#nullable restore
+#else
+        public string Setting
+        {
+            get { return BackingStore?.Get<string>("setting"); }
+            set { BackingStore?.Set("setting", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ConnectionFeatureCheck"/> and sets the default values.
         /// </summary>
@@ -73,8 +121,11 @@ namespace Sphericon.Generated.Models
             {
                 { "availability", n => { Availability = n.GetEnumValue<global::Sphericon.Generated.Models.ConnectionCheckState>(); } },
                 { "capability", n => { Capability = n.GetEnumValue<global::Sphericon.Generated.Models.ProviderCapability>(); } },
+                { "foreignTables", n => { ForeignTables = n.GetCollectionOfEnumValues<global::Sphericon.Generated.Models.WarehouseFeedTableName>()?.AsList(); } },
                 { "hookState", n => { HookState = n.GetEnumValue<global::Sphericon.Generated.Models.ConnectionHookState>(); } },
                 { "issue", n => { Issue = n.GetEnumValue<global::Sphericon.Generated.Models.ConnectionCheckIssue>(); } },
+                { "missingRights", n => { MissingRights = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "setting", n => { Setting = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -86,8 +137,11 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Sphericon.Generated.Models.ConnectionCheckState>("availability", Availability);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.ProviderCapability>("capability", Capability);
+            writer.WriteCollectionOfEnumValues<global::Sphericon.Generated.Models.WarehouseFeedTableName>("foreignTables", ForeignTables);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.ConnectionHookState>("hookState", HookState);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.ConnectionCheckIssue>("issue", Issue);
+            writer.WriteCollectionOfPrimitiveValues<string>("missingRights", MissingRights);
+            writer.WriteStringValue("setting", Setting);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

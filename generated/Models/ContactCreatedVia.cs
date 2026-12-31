@@ -5,7 +5,7 @@ namespace Sphericon.Generated.Models
 {
     /// <summary>How the contact first came to exist</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum ContactExportSource
+    public enum ContactCreatedVia
     {
         [EnumMember(Value = "manual")]
         #pragma warning disable CS1591

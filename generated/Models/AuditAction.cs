@@ -23,6 +23,30 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Ad_audienceLeave,
         #pragma warning restore CS1591
+        [EnumMember(Value = "warehouse_feed.enable")]
+        #pragma warning disable CS1591
+        Warehouse_feedEnable,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "warehouse_feed.pause")]
+        #pragma warning disable CS1591
+        Warehouse_feedPause,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "warehouse_feed.resume")]
+        #pragma warning disable CS1591
+        Warehouse_feedResume,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "warehouse_feed.update")]
+        #pragma warning disable CS1591
+        Warehouse_feedUpdate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "warehouse_feed.turn_off")]
+        #pragma warning disable CS1591
+        Warehouse_feedTurn_off,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "warehouse_feed.start_over")]
+        #pragma warning disable CS1591
+        Warehouse_feedStart_over,
+        #pragma warning restore CS1591
         [EnumMember(Value = "api_token.bootstrap")]
         #pragma warning disable CS1591
         Api_tokenBootstrap,
@@ -602,6 +626,26 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "webhook_endpoint.delete")]
         #pragma warning disable CS1591
         Webhook_endpointDelete,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend.import")]
+        #pragma warning disable CS1591
+        Ad_spendImport,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend.delete")]
+        #pragma warning disable CS1591
+        Ad_spendDelete,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend_entry.create")]
+        #pragma warning disable CS1591
+        Ad_spend_entryCreate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend_entry.update")]
+        #pragma warning disable CS1591
+        Ad_spend_entryUpdate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend_entry.delete")]
+        #pragma warning disable CS1591
+        Ad_spend_entryDelete,
         #pragma warning restore CS1591
         [EnumMember(Value = "workspace_result.create")]
         #pragma warning disable CS1591

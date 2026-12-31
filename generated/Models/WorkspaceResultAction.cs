@@ -23,6 +23,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         EmailConfirmed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "email.verified")]
+        #pragma warning disable CS1591
+        EmailVerified,
+        #pragma warning restore CS1591
         [EnumMember(Value = "contact.tagged")]
         #pragma warning disable CS1591
         ContactTagged,

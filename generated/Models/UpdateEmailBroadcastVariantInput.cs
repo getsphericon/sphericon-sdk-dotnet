@@ -54,7 +54,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("fromName", value); }
         }
 #endif
-        /// <summary>The id of the Variant to write; omitted is the Broadcast&apos;s one Variant. An id the Broadcast has no Variant of is refused with 400.</summary>
+        /// <summary>The id of the Variant to write; omitted is the Variant at its place in the list when no Variant names an id, else a new one. An id the Broadcast has no Variant of is refused with 400.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id

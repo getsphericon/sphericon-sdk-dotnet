@@ -95,6 +95,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         WebhookDeliveriesLate,
         #pragma warning restore CS1591
+        [EnumMember(Value = "warehouseFeedFailing")]
+        #pragma warning disable CS1591
+        WarehouseFeedFailing,
+        #pragma warning restore CS1591
         [EnumMember(Value = "sendingDomainNotBulkReady")]
         #pragma warning disable CS1591
         SendingDomainNotBulkReady,

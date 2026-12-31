@@ -7,6 +7,14 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ApiTokenScope
     {
+        [EnumMember(Value = "ad_spend:read")]
+        #pragma warning disable CS1591
+        Ad_spendRead,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend:write")]
+        #pragma warning disable CS1591
+        Ad_spendWrite,
+        #pragma warning restore CS1591
         [EnumMember(Value = "analytics:read")]
         #pragma warning disable CS1591
         AnalyticsRead,

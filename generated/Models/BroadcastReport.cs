@@ -394,6 +394,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("untrackedCount"); }
             set { BackingStore?.Set("untrackedCount", value); }
         }
+        /// <summary>The figures of each Variant of a Split test, in the Variants&apos; order; empty for a broadcast that is no Split test</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Sphericon.Generated.Models.BroadcastVariantFigures>? Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.BroadcastVariantFigures>?>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#nullable restore
+#else
+        public List<global::Sphericon.Generated.Models.BroadcastVariantFigures> Variants
+        {
+            get { return BackingStore?.Get<List<global::Sphericon.Generated.Models.BroadcastVariantFigures>>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
+#endif
         /// <summary>The pending recipients whose send waits now, by the cause of its latest Deferral (ADR 0178): every cause of the closed list in its order, one none waits for at zero; all zero once the broadcast is no longer sending</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -468,6 +484,7 @@ namespace Sphericon.Generated.Models
                 { "undeliveredCount", n => { UndeliveredCount = n.GetObjectValue<global::Sphericon.Generated.Models.BroadcastReport.BroadcastReport_undeliveredCount>(global::Sphericon.Generated.Models.BroadcastReport.BroadcastReport_undeliveredCount.CreateFromDiscriminatorValue); } },
                 { "unsubscribedCount", n => { UnsubscribedCount = n.GetIntValue(); } },
                 { "untrackedCount", n => { UntrackedCount = n.GetIntValue(); } },
+                { "variants", n => { Variants = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.BroadcastVariantFigures>(global::Sphericon.Generated.Models.BroadcastVariantFigures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "waitingByCause", n => { WaitingByCause = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.DeferralCauseCount>(global::Sphericon.Generated.Models.DeferralCauseCount.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -510,6 +527,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.BroadcastReport.BroadcastReport_undeliveredCount>("undeliveredCount", UndeliveredCount);
             writer.WriteIntValue("unsubscribedCount", UnsubscribedCount);
             writer.WriteIntValue("untrackedCount", UntrackedCount);
+            writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.BroadcastVariantFigures>("variants", Variants);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.DeferralCauseCount>("waitingByCause", WaitingByCause);
             writer.WriteAdditionalData(AdditionalData);
         }

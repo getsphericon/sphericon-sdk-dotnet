@@ -56,7 +56,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("perDay"); }
             set { BackingStore?.Set("perDay", value); }
         }
-        /// <summary>The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`)</summary>
+        /// <summary>The recipients the broadcast would take now (`send_cap`, `provider_limit`, `volume_jump`, `split_test_variants`)</summary>
         public int? Recipients
         {
             get { return BackingStore?.Get<int?>("recipients"); }
@@ -78,6 +78,18 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("sendingDomain", value); }
         }
 #endif
+        /// <summary>The recipients under which so many Variants are warned of (`split_test_variants`)</summary>
+        public int? SmallAudience
+        {
+            get { return BackingStore?.Get<int?>("smallAudience"); }
+            set { BackingStore?.Set("smallAudience", value); }
+        }
+        /// <summary>How many Variants the broadcast has (`split_test_variants`)</summary>
+        public int? Variants
+        {
+            get { return BackingStore?.Get<int?>("variants"); }
+            set { BackingStore?.Set("variants", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ReviewWarningFigures"/> and sets the default values.
         /// </summary>
@@ -110,6 +122,8 @@ namespace Sphericon.Generated.Models
                 { "perDay", n => { PerDay = n.GetIntValue(); } },
                 { "recipients", n => { Recipients = n.GetIntValue(); } },
                 { "sendingDomain", n => { SendingDomain = n.GetStringValue(); } },
+                { "smallAudience", n => { SmallAudience = n.GetIntValue(); } },
+                { "variants", n => { Variants = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -125,6 +139,8 @@ namespace Sphericon.Generated.Models
             writer.WriteIntValue("perDay", PerDay);
             writer.WriteIntValue("recipients", Recipients);
             writer.WriteStringValue("sendingDomain", SendingDomain);
+            writer.WriteIntValue("smallAudience", SmallAudience);
+            writer.WriteIntValue("variants", Variants);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

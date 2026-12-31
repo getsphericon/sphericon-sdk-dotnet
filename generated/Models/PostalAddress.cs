@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// A Workspace’s physical mailing address in the layout of its country (ADR 0183).
+    /// A Workspace’s physical mailing address in the layout of its country (ADR 0156).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PostalAddress : IAdditionalDataHolder, IBackedModel, IParsable

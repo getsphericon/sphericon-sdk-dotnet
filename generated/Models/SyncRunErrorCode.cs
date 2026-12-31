@@ -23,6 +23,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Settings_rejected,
         #pragma warning restore CS1591
+        [EnumMember(Value = "foreign_tables")]
+        #pragma warning disable CS1591
+        Foreign_tables,
+        #pragma warning restore CS1591
         [EnumMember(Value = "records_rejected")]
         #pragma warning disable CS1591
         Records_rejected,

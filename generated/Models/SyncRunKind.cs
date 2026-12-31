@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>What started a Sync run: a Member&apos;s import, or the schedule&apos;s reconciliation.</summary>
+    /// <summary>What runs: a Member&apos;s import, the schedule&apos;s reconciliation, or a load of a Warehouse feed.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SyncRunKind
     {
@@ -14,6 +14,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "reconciliation")]
         #pragma warning disable CS1591
         Reconciliation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "warehouse_feed")]
+        #pragma warning disable CS1591
+        Warehouse_feed,
         #pragma warning restore CS1591
     }
 }

@@ -23,10 +23,6 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Telegram_link,
         #pragma warning restore CS1591
-        [EnumMember(Value = "reply")]
-        #pragma warning disable CS1591
-        Reply,
-        #pragma warning restore CS1591
         [EnumMember(Value = "merged")]
         #pragma warning disable CS1591
         Merged,

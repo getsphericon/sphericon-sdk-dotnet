@@ -23,5 +23,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Volume_jump,
         #pragma warning restore CS1591
+        [EnumMember(Value = "split_test_variants")]
+        #pragma warning disable CS1591
+        Split_test_variants,
+        #pragma warning restore CS1591
     }
 }

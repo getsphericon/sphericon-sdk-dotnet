@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Sphericon.Generated.Models;
 using Sphericon.Generated.SmsBroadcasts.Item.Archive;
 using Sphericon.Generated.SmsBroadcasts.Item.Cancel;
+using Sphericon.Generated.SmsBroadcasts.Item.PickWinner;
 using Sphericon.Generated.SmsBroadcasts.Item.Report;
 using Sphericon.Generated.SmsBroadcasts.Item.Review;
 using Sphericon.Generated.SmsBroadcasts.Item.Schedule;
@@ -35,6 +36,11 @@ namespace Sphericon.Generated.SmsBroadcasts.Item
         public global::Sphericon.Generated.SmsBroadcasts.Item.Cancel.CancelRequestBuilder Cancel
         {
             get => new global::Sphericon.Generated.SmsBroadcasts.Item.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pickWinner property</summary>
+        public global::Sphericon.Generated.SmsBroadcasts.Item.PickWinner.PickWinnerRequestBuilder PickWinner
+        {
+            get => new global::Sphericon.Generated.SmsBroadcasts.Item.PickWinner.PickWinnerRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The report property</summary>
         public global::Sphericon.Generated.SmsBroadcasts.Item.Report.ReportRequestBuilder Report

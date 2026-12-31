@@ -64,6 +64,38 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("segmentId", value); }
         }
 #endif
+        /// <summary>Test hours; default 4, 24 on revenue</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.SplitTestHours? TestDuration
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SplitTestHours?>("testDuration"); }
+            set { BackingStore?.Set("testDuration", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.SplitTestHours TestDuration
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SplitTestHours>("testDuration"); }
+            set { BackingStore?.Set("testDuration", value); }
+        }
+#endif
+        /// <summary>Test share %, default 20</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.SplitTestShare? TestShare
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SplitTestShare?>("testShare"); }
+            set { BackingStore?.Set("testShare", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.SplitTestShare TestShare
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SplitTestShare>("testShare"); }
+            set { BackingStore?.Set("testShare", value); }
+        }
+#endif
         /// <summary>The topic the broadcast belongs to (ADR 0276), chosen while it is a draft; null removes it, omitted keeps it. An unknown or archived topic is refused with 400; the stored one written again is kept.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,7 +112,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("topicId", value); }
         }
 #endif
-        /// <summary>What the broadcast says, one Variant for now; an omitted field of it keeps its value. Omitted keeps the content.</summary>
+        /// <summary>Its content: one Variant, or up to 8 to split test; an omitted field of it keeps its value. Omitted keeps the content.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Sphericon.Generated.Models.UpdateTelegramBroadcastVariantInput>? Variants
@@ -96,6 +128,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("variants", value); }
         }
 #endif
+        /// <summary>Default click_rate</summary>
+        public global::Sphericon.Generated.Models.WinnerMetric? WinnerMetric
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.WinnerMetric?>("winnerMetric"); }
+            set { BackingStore?.Set("winnerMetric", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.UpdateTelegramBroadcastInput"/> and sets the default values.
         /// </summary>
@@ -124,8 +162,11 @@ namespace Sphericon.Generated.Models
                 { "integrationId", n => { IntegrationId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "segmentId", n => { SegmentId = n.GetStringValue(); } },
+                { "testDuration", n => { TestDuration = n.GetObjectValue<global::Sphericon.Generated.Models.SplitTestHours>(global::Sphericon.Generated.Models.SplitTestHours.CreateFromDiscriminatorValue); } },
+                { "testShare", n => { TestShare = n.GetObjectValue<global::Sphericon.Generated.Models.SplitTestShare>(global::Sphericon.Generated.Models.SplitTestShare.CreateFromDiscriminatorValue); } },
                 { "topicId", n => { TopicId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "variants", n => { Variants = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.UpdateTelegramBroadcastVariantInput>(global::Sphericon.Generated.Models.UpdateTelegramBroadcastVariantInput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "winnerMetric", n => { WinnerMetric = n.GetEnumValue<global::Sphericon.Generated.Models.WinnerMetric>(); } },
             };
         }
         /// <summary>
@@ -138,8 +179,11 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("integrationId", IntegrationId);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("segmentId", SegmentId);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.SplitTestHours>("testDuration", TestDuration);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.SplitTestShare>("testShare", TestShare);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("topicId", TopicId);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.UpdateTelegramBroadcastVariantInput>("variants", Variants);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.WinnerMetric>("winnerMetric", WinnerMetric);
         }
     }
 }

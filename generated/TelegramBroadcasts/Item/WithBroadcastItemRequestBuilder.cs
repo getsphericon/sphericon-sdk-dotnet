@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Sphericon.Generated.Models;
 using Sphericon.Generated.TelegramBroadcasts.Item.Archive;
 using Sphericon.Generated.TelegramBroadcasts.Item.Cancel;
+using Sphericon.Generated.TelegramBroadcasts.Item.PickWinner;
 using Sphericon.Generated.TelegramBroadcasts.Item.Report;
 using Sphericon.Generated.TelegramBroadcasts.Item.Review;
 using Sphericon.Generated.TelegramBroadcasts.Item.Schedule;
@@ -34,6 +35,11 @@ namespace Sphericon.Generated.TelegramBroadcasts.Item
         public global::Sphericon.Generated.TelegramBroadcasts.Item.Cancel.CancelRequestBuilder Cancel
         {
             get => new global::Sphericon.Generated.TelegramBroadcasts.Item.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pickWinner property</summary>
+        public global::Sphericon.Generated.TelegramBroadcasts.Item.PickWinner.PickWinnerRequestBuilder PickWinner
+        {
+            get => new global::Sphericon.Generated.TelegramBroadcasts.Item.PickWinner.PickWinnerRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The report property</summary>
         public global::Sphericon.Generated.TelegramBroadcasts.Item.Report.ReportRequestBuilder Report

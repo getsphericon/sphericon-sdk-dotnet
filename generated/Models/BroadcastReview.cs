@@ -82,6 +82,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("revision"); }
             set { BackingStore?.Set("revision", value); }
         }
+        /// <summary>The size of a Split test&apos;s groups; absent for a broadcast that is no Split test or has no countable audience</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.SplitTestSampleSize? SampleSize
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SplitTestSampleSize?>("sampleSize"); }
+            set { BackingStore?.Set("sampleSize", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.SplitTestSampleSize SampleSize
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SplitTestSampleSize>("sampleSize"); }
+            set { BackingStore?.Set("sampleSize", value); }
+        }
+#endif
         /// <summary>Who last changed the segment the broadcast is sent to: its author with the latest write. Absent while no segment is chosen or when nobody wrote the segment</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -104,7 +120,13 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<int?>("segmentVersion"); }
             set { BackingStore?.Set("segmentVersion", value); }
         }
-        /// <summary>Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap and the Provider limit</summary>
+        /// <summary>Of `recipients`, how many the test share of a Split test would take; absent for a broadcast that is no Split test</summary>
+        public int? TestRecipients
+        {
+            get { return BackingStore?.Get<int?>("testRecipients"); }
+            set { BackingStore?.Set("testRecipients", value); }
+        }
+        /// <summary>Everything the broadcast would go out with that deserves a look and blocks nothing (ADR 0272): the content checks of an email, the send cap or the Provider limit, a jump in the sending domain&apos;s volume. Empty for a broadcast with none, and always for a channel other than email beyond the send cap, the Provider limit and the Variants of a Split test</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Sphericon.Generated.Models.ReviewWarning>? Warnings
@@ -151,8 +173,10 @@ namespace Sphericon.Generated.Models
                 { "recipients", n => { Recipients = n.GetIntValue(); } },
                 { "refusals", n => { Refusals = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewRefusal>(global::Sphericon.Generated.Models.ReviewRefusal.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
+                { "sampleSize", n => { SampleSize = n.GetObjectValue<global::Sphericon.Generated.Models.SplitTestSampleSize>(global::Sphericon.Generated.Models.SplitTestSampleSize.CreateFromDiscriminatorValue); } },
                 { "segmentAuthor", n => { SegmentAuthor = n.GetObjectValue<global::Sphericon.Generated.Models.Author>(global::Sphericon.Generated.Models.Author.CreateFromDiscriminatorValue); } },
                 { "segmentVersion", n => { SegmentVersion = n.GetIntValue(); } },
+                { "testRecipients", n => { TestRecipients = n.GetIntValue(); } },
                 { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewWarning>(global::Sphericon.Generated.Models.ReviewWarning.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -168,8 +192,10 @@ namespace Sphericon.Generated.Models
             writer.WriteIntValue("recipients", Recipients);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewRefusal>("refusals", Refusals);
             writer.WriteIntValue("revision", Revision);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.SplitTestSampleSize>("sampleSize", SampleSize);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Author>("segmentAuthor", SegmentAuthor);
             writer.WriteIntValue("segmentVersion", SegmentVersion);
+            writer.WriteIntValue("testRecipients", TestRecipients);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewWarning>("warnings", Warnings);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -125,6 +125,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("email", value); }
         }
 #endif
+        /// <summary>Whether the email address is known to be the person&apos;s. It says nothing about consent</summary>
+        public bool? EmailVerified
+        {
+            get { return BackingStore?.Get<bool?>("emailVerified"); }
+            set { BackingStore?.Set("emailVerified", value); }
+        }
         /// <summary>First name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -282,6 +288,7 @@ namespace Sphericon.Generated.Models
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Sphericon.Generated.Models.JsonObject>(global::Sphericon.Generated.Models.JsonObject.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.EmailAddress>(global::Sphericon.Generated.Models.EmailAddress.CreateFromDiscriminatorValue); } },
+                { "emailVerified", n => { EmailVerified = n.GetBoolValue(); } },
                 { "firstName", n => { FirstName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
@@ -307,6 +314,7 @@ namespace Sphericon.Generated.Models
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.JsonObject>("customFields", CustomFields);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailAddress>("email", Email);
+            writer.WriteBoolValue("emailVerified", EmailVerified);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("firstName", FirstName);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("lastName", LastName);

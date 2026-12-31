@@ -10,7 +10,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`: a new address or phone another contact holds is left out,the rest of the item is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact&apos;s, and nullclears it.
+    /// One contact to upsert, matched by its alias keys (subject id, email, phone). `subjectId` fillsonly a contact that has none. `email` and `phone` fill a contact that has none, and replace thoseof a contact found by its `subjectId`. In either case, an email or phone another contact holdsis left out. The rest is written and the item carries the `keys_name_two_contacts` warning. A null`email` or `phone` clears nothing. Every other attribute given replaces the contact&apos;s, and nullclears it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpsertContactInput : IBackedModel, IParsable
@@ -129,6 +129,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("emailConsent", value); }
         }
 #endif
+        /// <summary>Whether your site verified the address as the person&apos;s: `true` verifies the item&apos;s `email`,refused without one, `false` takes it back. A new address starts unverified. Ignored whenthe contact keeps another address; `false` is refused when the contact has none. No consent isrecorded</summary>
+        public bool? EmailVerified
+        {
+            get { return BackingStore?.Get<bool?>("emailVerified"); }
+            set { BackingStore?.Set("emailVerified", value); }
+        }
         /// <summary>The Engagement tracking consent the contact&apos;s Destinations gave outside sphericon, recorded as`imported`, as `POST /engagement-tracking-grants` does. An item with consent for its emailand no email fails, and so does one with consent for its phone and no phone</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -321,6 +327,7 @@ namespace Sphericon.Generated.Models
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Sphericon.Generated.Models.JsonObject>(global::Sphericon.Generated.Models.JsonObject.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.EmailAddress>(global::Sphericon.Generated.Models.EmailAddress.CreateFromDiscriminatorValue); } },
                 { "emailConsent", n => { EmailConsent = n.GetObjectValue<global::Sphericon.Generated.Models.ImportedConsentEvidence>(global::Sphericon.Generated.Models.ImportedConsentEvidence.CreateFromDiscriminatorValue); } },
+                { "emailVerified", n => { EmailVerified = n.GetBoolValue(); } },
                 { "engagementTracking", n => { EngagementTracking = n.GetObjectValue<global::Sphericon.Generated.Models.ContactEngagementTrackingInput>(global::Sphericon.Generated.Models.ContactEngagementTrackingInput.CreateFromDiscriminatorValue); } },
                 { "firstName", n => { FirstName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
                 { "lastName", n => { LastName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
@@ -347,6 +354,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.JsonObject>("customFields", CustomFields);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailAddress>("email", Email);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ImportedConsentEvidence>("emailConsent", EmailConsent);
+            writer.WriteBoolValue("emailVerified", EmailVerified);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactEngagementTrackingInput>("engagementTracking", EngagementTracking);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("firstName", FirstName);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("lastName", LastName);

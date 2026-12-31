@@ -44,7 +44,7 @@ namespace Sphericon.Generated.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>The features property</summary>
+        /// <summary>`warehouseFeed` is absent for an account with other uses and no feed turned on.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Sphericon.Generated.Models.ConnectionFeatureCheck>? Features
@@ -98,6 +98,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("senders", value); }
         }
 #endif
+        /// <summary>The property of the account schema that is wrong; only beside `setupRequired`, when known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Setting
+        {
+            get { return BackingStore?.Get<string?>("setting"); }
+            set { BackingStore?.Set("setting", value); }
+        }
+#nullable restore
+#else
+        public string Setting
+        {
+            get { return BackingStore?.Get<string>("setting"); }
+            set { BackingStore?.Set("setting", value); }
+        }
+#endif
         /// <summary>What the check found wrong with a setting, by code and property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -146,6 +162,7 @@ namespace Sphericon.Generated.Models
                 { "issue", n => { Issue = n.GetEnumValue<global::Sphericon.Generated.Models.ConnectionCheckIssue>(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ConnectionPermissionCheck>(global::Sphericon.Generated.Models.ConnectionPermissionCheck.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "senders", n => { Senders = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ConnectionSenderCheck>(global::Sphericon.Generated.Models.ConnectionSenderCheck.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "setting", n => { Setting = n.GetStringValue(); } },
                 { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.SenderWarning>(global::Sphericon.Generated.Models.SenderWarning.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -162,6 +179,7 @@ namespace Sphericon.Generated.Models
             writer.WriteEnumValue<global::Sphericon.Generated.Models.ConnectionCheckIssue>("issue", Issue);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ConnectionPermissionCheck>("permissions", Permissions);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ConnectionSenderCheck>("senders", Senders);
+            writer.WriteStringValue("setting", Setting);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.SenderWarning>("warnings", Warnings);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -27,6 +27,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Needs_attention,
         #pragma warning restore CS1591
+        [EnumMember(Value = "needs_setup")]
+        #pragma warning disable CS1591
+        Needs_setup,
+        #pragma warning restore CS1591
         [EnumMember(Value = "working")]
         #pragma warning disable CS1591
         Working,

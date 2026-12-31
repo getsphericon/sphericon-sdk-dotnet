@@ -136,7 +136,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("schedule", value); }
         }
 #endif
-        /// <summary>Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0202). All contacts is a segment whose condition is empty. Once the broadcast leaves draft it pins the segment&apos;s latest version (`segmentVersion`), which its recipients are resolved from.</summary>
+        /// <summary>Segment this broadcast goes to; null while its audience is not chosen, which Schedule refuses (ADR 0149). All contacts is a segment whose condition is empty. Once the broadcast leaves draft it pins the segment&apos;s latest version (`segmentVersion`), which its recipients are resolved from.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.EntityId? SegmentId
@@ -190,6 +190,54 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("sentAt", value); }
         }
 #endif
+        /// <summary>How many hours the test window stays open; null for a broadcast that was never a Split test</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration? TestDuration
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration?>("testDuration"); }
+            set { BackingStore?.Set("testDuration", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration TestDuration
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration>("testDuration"); }
+            set { BackingStore?.Set("testDuration", value); }
+        }
+#endif
+        /// <summary>When the Split test&apos;s window ends: the test duration after the last message of the test share went out. Null until it did, and for a broadcast that is no Split test</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.Timestamp? TestEndsAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp?>("testEndsAt"); }
+            set { BackingStore?.Set("testEndsAt", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.Timestamp TestEndsAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("testEndsAt"); }
+            set { BackingStore?.Set("testEndsAt", value); }
+        }
+#endif
+        /// <summary>The percent of the audience that receives the test share; null for a broadcast that was never a Split test</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare? TestShare
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare?>("testShare"); }
+            set { BackingStore?.Set("testShare", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare TestShare
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare>("testShare"); }
+            set { BackingStore?.Set("testShare", value); }
+        }
+#endif
         /// <summary>The topic the broadcast belongs to (ADR 0276); null for none. An opt-out of it stops the broadcast&apos;s email with an opt-out of all broadcasts, and the broadcast&apos;s unsubscribe link leaves the topic. It is chosen while the broadcast is a draft and fixed with its content.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -212,7 +260,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<DateTimeOffset?>("updatedAt"); }
             set { BackingStore?.Set("updatedAt", value); }
         }
-        /// <summary>What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One for now.</summary>
+        /// <summary>What the broadcast says: its Variants, each in the shape of its Channel (ADR 0152). One, or up to 8 for a Split test.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Sphericon.Generated.Models.EmailBroadcastVariant>? Variants
@@ -228,6 +276,34 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("variants", value); }
         }
 #endif
+        /// <summary>What the Split test&apos;s Winner is picked by; null for a broadcast that was never a Split test</summary>
+        public global::Sphericon.Generated.Models.WinnerMetric? WinnerMetric
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.WinnerMetric?>("winnerMetric"); }
+            set { BackingStore?.Set("winnerMetric", value); }
+        }
+        /// <summary>The Variant picked as the Winner of the Split test; null while none is</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EntityId? WinnerVariantId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId?>("winnerVariantId"); }
+            set { BackingStore?.Set("winnerVariantId", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EntityId WinnerVariantId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId>("winnerVariantId"); }
+            set { BackingStore?.Set("winnerVariantId", value); }
+        }
+#endif
+        /// <summary>How it was picked, read once; null while no Winner is</summary>
+        public global::Sphericon.Generated.Models.WinnerVerdict? WinnerVerdict
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.WinnerVerdict?>("winnerVerdict"); }
+            set { BackingStore?.Set("winnerVerdict", value); }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource"/> and sets the default values.
         /// </summary>
@@ -267,9 +343,15 @@ namespace Sphericon.Generated.Models
                 { "segmentVersion", n => { SegmentVersion = n.GetObjectValue<global::Sphericon.Generated.Models.VersionNumber>(global::Sphericon.Generated.Models.VersionNumber.CreateFromDiscriminatorValue); } },
                 { "sendState", n => { SendState = n.GetEnumValue<global::Sphericon.Generated.Models.BroadcastSendState>(); } },
                 { "sentAt", n => { SentAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
+                { "testDuration", n => { TestDuration = n.GetObjectValue<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration>(global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration.CreateFromDiscriminatorValue); } },
+                { "testEndsAt", n => { TestEndsAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
+                { "testShare", n => { TestShare = n.GetObjectValue<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare>(global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare.CreateFromDiscriminatorValue); } },
                 { "topicId", n => { TopicId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "variants", n => { Variants = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.EmailBroadcastVariant>(global::Sphericon.Generated.Models.EmailBroadcastVariant.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "winnerMetric", n => { WinnerMetric = n.GetEnumValue<global::Sphericon.Generated.Models.WinnerMetric>(); } },
+                { "winnerVariantId", n => { WinnerVariantId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
+                { "winnerVerdict", n => { WinnerVerdict = n.GetEnumValue<global::Sphericon.Generated.Models.WinnerVerdict>(); } },
             };
         }
         /// <summary>
@@ -292,10 +374,182 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.VersionNumber>("segmentVersion", SegmentVersion);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.BroadcastSendState>("sendState", SendState);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("sentAt", SentAt);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration>("testDuration", TestDuration);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("testEndsAt", TestEndsAt);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare>("testShare", TestShare);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("topicId", TopicId);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.EmailBroadcastVariant>("variants", Variants);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.WinnerMetric>("winnerMetric", WinnerMetric);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("winnerVariantId", WinnerVariantId);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.WinnerVerdict>("winnerVerdict", WinnerVerdict);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EmailBroadcastResource_testDuration : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1? EmailBroadcastResourceTestDurationMember1
+            {
+                get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1?>("EmailBroadcastResource_testDurationMember1"); }
+                set { BackingStore?.Set("EmailBroadcastResource_testDurationMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1 EmailBroadcastResourceTestDurationMember1
+            {
+                get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1>("EmailBroadcastResource_testDurationMember1"); }
+                set { BackingStore?.Set("EmailBroadcastResource_testDurationMember1", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer
+            {
+                get { return BackingStore?.Get<int?>("integer"); }
+                set { BackingStore?.Set("integer", value); }
+            }
+            /// <summary>
+            /// Instantiates a new <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration"/> and sets the default values.
+            /// </summary>
+            public EmailBroadcastResource_testDuration()
+            {
+                BackingStore = BackingStoreFactorySingleton.Instance.CreateBackingStore();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testDuration();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.EmailBroadcastResourceTestDurationMember1 = new global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(EmailBroadcastResourceTestDurationMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(EmailBroadcastResourceTestDurationMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailBroadcastResource_testDurationMember1>(null, EmailBroadcastResourceTestDurationMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EmailBroadcastResource_testShare : IBackedModel, IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Stores model information.</summary>
+            public IBackingStore BackingStore { get; private set; }
+            /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1? EmailBroadcastResourceTestShareMember1
+            {
+                get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1?>("EmailBroadcastResource_testShareMember1"); }
+                set { BackingStore?.Set("EmailBroadcastResource_testShareMember1", value); }
+            }
+#nullable restore
+#else
+            public global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1 EmailBroadcastResourceTestShareMember1
+            {
+                get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1>("EmailBroadcastResource_testShareMember1"); }
+                set { BackingStore?.Set("EmailBroadcastResource_testShareMember1", value); }
+            }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer
+            {
+                get { return BackingStore?.Get<int?>("integer"); }
+                set { BackingStore?.Set("integer", value); }
+            }
+            /// <summary>
+            /// Instantiates a new <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare"/> and sets the default values.
+            /// </summary>
+            public EmailBroadcastResource_testShare()
+            {
+                BackingStore = BackingStoreFactorySingleton.Instance.CreateBackingStore();
+            }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Sphericon.Generated.Models.EmailBroadcastResource.EmailBroadcastResource_testShare();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.EmailBroadcastResourceTestShareMember1 = new global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(EmailBroadcastResourceTestShareMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(EmailBroadcastResourceTestShareMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailBroadcastResource_testShareMember1>(null, EmailBroadcastResourceTestShareMember1);
+                }
+            }
         }
     }
 }

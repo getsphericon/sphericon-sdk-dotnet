@@ -31,5 +31,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         WhatsappSend,
         #pragma warning restore CS1591
+        [EnumMember(Value = "warehouseFeed")]
+        #pragma warning disable CS1591
+        WarehouseFeed,
+        #pragma warning restore CS1591
     }
 }

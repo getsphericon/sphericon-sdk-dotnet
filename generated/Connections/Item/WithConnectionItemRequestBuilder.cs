@@ -12,6 +12,7 @@ using Sphericon.Generated.Connections.Item.Pause;
 using Sphericon.Generated.Connections.Item.Resume;
 using Sphericon.Generated.Connections.Item.SenderOptions;
 using Sphericon.Generated.Connections.Item.TopicSubscriptions;
+using Sphericon.Generated.Connections.Item.WarehouseFeed;
 using Sphericon.Generated.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -70,6 +71,11 @@ namespace Sphericon.Generated.Connections.Item
         public global::Sphericon.Generated.Connections.Item.TopicSubscriptions.TopicSubscriptionsRequestBuilder TopicSubscriptions
         {
             get => new global::Sphericon.Generated.Connections.Item.TopicSubscriptions.TopicSubscriptionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The warehouseFeed property</summary>
+        public global::Sphericon.Generated.Connections.Item.WarehouseFeed.WarehouseFeedRequestBuilder WarehouseFeed
+        {
+            get => new global::Sphericon.Generated.Connections.Item.WarehouseFeed.WarehouseFeedRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Connections.Item.WithConnectionItemRequestBuilder"/> and sets the default values.

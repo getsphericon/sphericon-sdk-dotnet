@@ -15,7 +15,7 @@ namespace Sphericon.Generated.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateContactInput : IBackedModel, IParsable
     {
-        /// <summary>https URL of the contact&apos;s photo</summary>
+        /// <summary>https URL of the photo</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.ImageUrl? Avatar
@@ -81,7 +81,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("country", value); }
         }
 #endif
-        /// <summary>Typed custom field values keyed by the field&apos;s machine key. A new key&apos;s first value sets thefield&apos;s type: a boolean, a number, a date (an ISO string: `2026-01-15T10:00:00Z`,`2026-01-15T10:00:00` or `2026-01-15`, the last two read in the Workspace time zone) or text.Send a date without time as a `YYYY-MM-DD` string, not a JavaScript `Date`: that serializesas UTC and lands on the previous day east of UTC</summary>
+        /// <summary>Custom field values by machine key. A new key&apos;s first value sets its type: a boolean,a number, a date (`2026-01-15T10:00:00Z`, or `2026-01-15T10:00:00` and `2026-01-15` in theWorkspace time zone) or text. Send a date without time as `YYYY-MM-DD`, not a JavaScript`Date`, which may shift the day</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.JsonObject? CustomFields
@@ -97,7 +97,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("customFields", value); }
         }
 #endif
-        /// <summary>Email address — optional; any alias key may be absent</summary>
+        /// <summary>Email address — an alias key; each is optional</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.EmailAddress? Email
@@ -113,6 +113,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("email", value); }
         }
 #endif
+        /// <summary>Your site verified that the `email` is the person&apos;s, which is no consent. Refused without one</summary>
+        public bool? EmailVerified
+        {
+            get { return BackingStore?.Get<bool?>("emailVerified"); }
+            set { BackingStore?.Set("emailVerified", value); }
+        }
         /// <summary>First name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -145,7 +151,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("lastName", value); }
         }
 #endif
-        /// <summary>BCP 47 language tag of the language the contact reads in</summary>
+        /// <summary>BCP 47 tag of the contact&apos;s language</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.LocaleTag? Locale
@@ -161,7 +167,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("locale", value); }
         }
 #endif
-        /// <summary>Phone number — an alias key, stored in E.164 (`+14155550100`). A number without a country codeis read with the contact&apos;s `country`; one that does not parse is refused on `phone`</summary>
+        /// <summary>Phone number — an alias key, stored in E.164 (`+14155550100`). Without a country code it isread with the contact&apos;s `country`; refused on `phone` if it does not parse</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.CreateContactInput.CreateContactInput_phone? Phone
@@ -193,7 +199,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("subjectId", value); }
         }
 #endif
-        /// <summary>IANA time zone identifier</summary>
+        /// <summary>IANA time zone</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.TimeZoneName? TimeZone
@@ -240,6 +246,7 @@ namespace Sphericon.Generated.Models
                 { "country", n => { Country = n.GetObjectValue<global::Sphericon.Generated.Models.CountryCode>(global::Sphericon.Generated.Models.CountryCode.CreateFromDiscriminatorValue); } },
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Sphericon.Generated.Models.JsonObject>(global::Sphericon.Generated.Models.JsonObject.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.EmailAddress>(global::Sphericon.Generated.Models.EmailAddress.CreateFromDiscriminatorValue); } },
+                { "emailVerified", n => { EmailVerified = n.GetBoolValue(); } },
                 { "firstName", n => { FirstName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
                 { "lastName", n => { LastName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
                 { "locale", n => { Locale = n.GetObjectValue<global::Sphericon.Generated.Models.LocaleTag>(global::Sphericon.Generated.Models.LocaleTag.CreateFromDiscriminatorValue); } },
@@ -261,6 +268,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.CountryCode>("country", Country);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.JsonObject>("customFields", CustomFields);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailAddress>("email", Email);
+            writer.WriteBoolValue("emailVerified", EmailVerified);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("firstName", FirstName);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("lastName", LastName);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.LocaleTag>("locale", Locale);

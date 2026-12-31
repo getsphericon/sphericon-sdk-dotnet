@@ -38,6 +38,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("contactId", value); }
         }
 #endif
+        /// <summary>How the Contact first came to exist.</summary>
+        public global::Sphericon.Generated.Models.ContactCreatedVia? CreatedVia
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactCreatedVia?>("createdVia"); }
+            set { BackingStore?.Set("createdVia", value); }
+        }
         /// <summary>The Contact&apos;s email address</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,12 +60,6 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("email", value); }
         }
 #endif
-        /// <summary>How the Contact first came to exist.</summary>
-        public global::Sphericon.Generated.Models.ContactExportSource? Source
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactExportSource?>("source"); }
-            set { BackingStore?.Set("source", value); }
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ContactCreatedWebhookData"/> and sets the default values.
         /// </summary>
@@ -87,8 +87,8 @@ namespace Sphericon.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "contactId", n => { ContactId = n.GetStringValue(); } },
+                { "createdVia", n => { CreatedVia = n.GetEnumValue<global::Sphericon.Generated.Models.ContactCreatedVia>(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
-                { "source", n => { Source = n.GetEnumValue<global::Sphericon.Generated.Models.ContactExportSource>(); } },
             };
         }
         /// <summary>
@@ -99,8 +99,8 @@ namespace Sphericon.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("contactId", ContactId);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.ContactCreatedVia>("createdVia", CreatedVia);
             writer.WriteStringValue("email", Email);
-            writer.WriteEnumValue<global::Sphericon.Generated.Models.ContactExportSource>("source", Source);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

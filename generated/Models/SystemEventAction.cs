@@ -23,6 +23,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Onsite_formSubmitted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "visit.started")]
+        #pragma warning disable CS1591
+        VisitStarted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "contact.created")]
         #pragma warning disable CS1591
         ContactCreated,
@@ -82,6 +86,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "email.confirmed")]
         #pragma warning disable CS1591
         EmailConfirmed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "email.verified")]
+        #pragma warning disable CS1591
+        EmailVerified,
         #pragma warning restore CS1591
         [EnumMember(Value = "contact.tagged")]
         #pragma warning disable CS1591

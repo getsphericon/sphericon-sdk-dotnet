@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Sphericon.Generated.Models;
 using Sphericon.Generated.WhatsappBroadcasts.Item.Archive;
 using Sphericon.Generated.WhatsappBroadcasts.Item.Cancel;
+using Sphericon.Generated.WhatsappBroadcasts.Item.PickWinner;
 using Sphericon.Generated.WhatsappBroadcasts.Item.Report;
 using Sphericon.Generated.WhatsappBroadcasts.Item.Review;
 using Sphericon.Generated.WhatsappBroadcasts.Item.Schedule;
@@ -34,6 +35,11 @@ namespace Sphericon.Generated.WhatsappBroadcasts.Item
         public global::Sphericon.Generated.WhatsappBroadcasts.Item.Cancel.CancelRequestBuilder Cancel
         {
             get => new global::Sphericon.Generated.WhatsappBroadcasts.Item.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pickWinner property</summary>
+        public global::Sphericon.Generated.WhatsappBroadcasts.Item.PickWinner.PickWinnerRequestBuilder PickWinner
+        {
+            get => new global::Sphericon.Generated.WhatsappBroadcasts.Item.PickWinner.PickWinnerRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The report property</summary>
         public global::Sphericon.Generated.WhatsappBroadcasts.Item.Report.ReportRequestBuilder Report

@@ -93,6 +93,12 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<DateTimeOffset?>("createdAt"); }
             set { BackingStore?.Set("createdAt", value); }
         }
+        /// <summary>The door the contact came through</summary>
+        public global::Sphericon.Generated.Models.ContactCreatedVia? CreatedVia
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactCreatedVia?>("createdVia"); }
+            set { BackingStore?.Set("createdVia", value); }
+        }
         /// <summary>Typed custom field values keyed by the field&apos;s machine key</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,6 +131,28 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("email", value); }
         }
 #endif
+        /// <summary>When the email address was verified; null while it is not</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.Timestamp? EmailVerifiedAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp?>("emailVerifiedAt"); }
+            set { BackingStore?.Set("emailVerifiedAt", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.Timestamp EmailVerifiedAt
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("emailVerifiedAt"); }
+            set { BackingStore?.Set("emailVerifiedAt", value); }
+        }
+#endif
+        /// <summary>How the email address was verified; null while it is not</summary>
+        public global::Sphericon.Generated.Models.EmailVerifiedVia? EmailVerifiedVia
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EmailVerifiedVia?>("emailVerifiedVia"); }
+            set { BackingStore?.Set("emailVerifiedVia", value); }
+        }
         /// <summary>Given name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -205,12 +233,6 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("phone", value); }
         }
 #endif
-        /// <summary>The door the contact came through</summary>
-        public global::Sphericon.Generated.Models.ContactExportSource? Source
-        {
-            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactExportSource?>("source"); }
-            set { BackingStore?.Set("source", value); }
-        }
         /// <summary>Canonical subject identifier</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -280,14 +302,16 @@ namespace Sphericon.Generated.Models
                 { "city", n => { City = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_city>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_city.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_country>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_country.CreateFromDiscriminatorValue); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "createdVia", n => { CreatedVia = n.GetEnumValue<global::Sphericon.Generated.Models.ContactCreatedVia>(); } },
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Sphericon.Generated.Models.JsonObject>(global::Sphericon.Generated.Models.JsonObject.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_email>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_email.CreateFromDiscriminatorValue); } },
+                { "emailVerifiedAt", n => { EmailVerifiedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
+                { "emailVerifiedVia", n => { EmailVerifiedVia = n.GetEnumValue<global::Sphericon.Generated.Models.EmailVerifiedVia>(); } },
                 { "firstName", n => { FirstName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_firstName>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_firstName.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_lastName>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_lastName.CreateFromDiscriminatorValue); } },
                 { "locale", n => { Locale = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_locale>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_locale.CreateFromDiscriminatorValue); } },
                 { "phone", n => { Phone = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_phone>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_phone.CreateFromDiscriminatorValue); } },
-                { "source", n => { Source = n.GetEnumValue<global::Sphericon.Generated.Models.ContactExportSource>(); } },
                 { "subjectId", n => { SubjectId = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_subjectId>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_subjectId.CreateFromDiscriminatorValue); } },
                 { "timeZone", n => { TimeZone = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_timeZone>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_timeZone.CreateFromDiscriminatorValue); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
@@ -305,14 +329,16 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_city>("city", City);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_country>("country", Country);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.ContactCreatedVia>("createdVia", CreatedVia);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.JsonObject>("customFields", CustomFields);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_email>("email", Email);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("emailVerifiedAt", EmailVerifiedAt);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.EmailVerifiedVia>("emailVerifiedVia", EmailVerifiedVia);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_firstName>("firstName", FirstName);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_lastName>("lastName", LastName);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_locale>("locale", Locale);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_phone>("phone", Phone);
-            writer.WriteEnumValue<global::Sphericon.Generated.Models.ContactExportSource>("source", Source);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_subjectId>("subjectId", SubjectId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_timeZone>("timeZone", TimeZone);
             writer.WriteDateTimeOffsetValue("updatedAt", UpdatedAt);
