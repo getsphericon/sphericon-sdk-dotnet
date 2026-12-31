@@ -1,11 +1,13 @@
 min_version = "2026.12.19"
 
 [tools]
+arbitre = "3.2.0"
 dotnet = "10.0.405"
 
 [tasks.test]
-description = "Build the package and run the tests"
+description = "Check the workflows, build the package and run the tests"
 run = [
+  "arbitre",
   "dotnet pack Sphericon.csproj --output tmp/package",
   "dotnet run --file tests/Client.cs",
 ]
