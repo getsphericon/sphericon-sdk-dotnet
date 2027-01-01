@@ -86,6 +86,38 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("events", value); }
         }
 #endif
+        /// <summary>What brought the person first; `null` when it is unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.ContactSource? FirstSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource?>("firstSource"); }
+            set { BackingStore?.Set("firstSource", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.ContactSource FirstSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource>("firstSource"); }
+            set { BackingStore?.Set("firstSource", value); }
+        }
+#endif
+        /// <summary>What brought the person last, a direct visit only when there is nothing else; `null` when it is unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.ContactSource? LastSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource?>("lastSource"); }
+            set { BackingStore?.Set("lastSource", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.ContactSource LastSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource>("lastSource"); }
+            set { BackingStore?.Set("lastSource", value); }
+        }
+#endif
         /// <summary>Delivery metadata of messages sent to the contact&apos;s addresses</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -212,6 +244,8 @@ namespace Sphericon.Generated.Models
                 { "confirmations", n => { Confirmations = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportConfirmation>(global::Sphericon.Generated.Models.ContactExportConfirmation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "contact", n => { Contact = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact>(global::Sphericon.Generated.Models.ContactExportContact.CreateFromDiscriminatorValue); } },
                 { "events", n => { Events = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportEvent>(global::Sphericon.Generated.Models.ContactExportEvent.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "firstSource", n => { FirstSource = n.GetObjectValue<global::Sphericon.Generated.Models.ContactSource>(global::Sphericon.Generated.Models.ContactSource.CreateFromDiscriminatorValue); } },
+                { "lastSource", n => { LastSource = n.GetObjectValue<global::Sphericon.Generated.Models.ContactSource>(global::Sphericon.Generated.Models.ContactSource.CreateFromDiscriminatorValue); } },
                 { "outboundMessages", n => { OutboundMessages = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportOutboundMessage>(global::Sphericon.Generated.Models.ContactExportOutboundMessage.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "suppressions", n => { Suppressions = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportSuppression>(global::Sphericon.Generated.Models.ContactExportSuppression.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tags", n => { Tags = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportTag>(global::Sphericon.Generated.Models.ContactExportTag.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -231,6 +265,8 @@ namespace Sphericon.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportConfirmation>("confirmations", Confirmations);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact>("contact", Contact);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportEvent>("events", Events);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactSource>("firstSource", FirstSource);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactSource>("lastSource", LastSource);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportOutboundMessage>("outboundMessages", OutboundMessages);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportSuppression>("suppressions", Suppressions);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ContactExportTag>("tags", Tags);

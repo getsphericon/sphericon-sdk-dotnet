@@ -28,7 +28,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<long?>("created"); }
             set { BackingStore?.Set("created", value); }
         }
-        /// <summary>Order operations processed, or the rows a Warehouse feed sent.</summary>
+        /// <summary>Order operations processed, or the rows a Warehouse feed sent or a read of ad spend brought.</summary>
         public long? Processed
         {
             get { return BackingStore?.Get<long?>("processed"); }

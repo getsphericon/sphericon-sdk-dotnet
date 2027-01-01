@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>What a check or a sender&apos;s setting found wrong, from a closed set the console words itself from the code and the title of the property.</summary>
+    /// <summary>What a check or a sender&apos;s setting found wrong, from a closed set the app&apos;s page words itself from the code and the title of the property.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SenderWarningCode
     {

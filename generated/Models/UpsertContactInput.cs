@@ -113,7 +113,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("email", value); }
         }
 #endif
-        /// <summary>The evidence of the email consent the contact&apos;s address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does, which a workspacerequiring confirmed opt-in needs to mail it. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails</summary>
+        /// <summary>The evidence of the email consent the contact&apos;s address gave outside sphericon: records an`imported` email confirmation for the address, as `POST /confirmations` does. It verifiesno address: that is `emailVerified`. It lifts no opt-out, and a confirmation alreadystanding that is stronger stays. An item with it and no email fails</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.ImportedConsentEvidence? EmailConsent

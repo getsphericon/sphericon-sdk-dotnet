@@ -35,5 +35,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Automations,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend")]
+        #pragma warning disable CS1591
+        Ad_spend,
+        #pragma warning restore CS1591
     }
 }

@@ -215,6 +215,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         EmailResubscribed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "contact.merged")]
+        #pragma warning disable CS1591
+        ContactMerged,
+        #pragma warning restore CS1591
         [EnumMember(Value = "contact.erased")]
         #pragma warning disable CS1591
         ContactErased,

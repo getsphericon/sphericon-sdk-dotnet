@@ -34,7 +34,7 @@ namespace Sphericon.Generated.Providers
         {
         }
         /// <summary>
-        /// Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the console.
+        /// Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the app.
         /// </summary>
         /// <returns>A <see cref="global::Sphericon.Generated.Models.ProviderCatalogList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Sphericon.Generated.Providers
             return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.ProviderCatalogList>(requestInfo, global::Sphericon.Generated.Models.ProviderCatalogList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the console.
+        /// Discover the effective Provider implementations on this Instance, every one in one response: a bounded set, with no cursor and no total. Connections that require browser authorization are set up in the app.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

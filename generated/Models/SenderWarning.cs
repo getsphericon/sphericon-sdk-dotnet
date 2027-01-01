@@ -22,7 +22,7 @@ namespace Sphericon.Generated.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>What a check or a sender&apos;s setting found wrong, from a closed set the console words itself from the code and the title of the property.</summary>
+        /// <summary>What a check or a sender&apos;s setting found wrong, from a closed set the app&apos;s page words itself from the code and the title of the property.</summary>
         public global::Sphericon.Generated.Models.SenderWarningCode? Code
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.SenderWarningCode?>("code"); }

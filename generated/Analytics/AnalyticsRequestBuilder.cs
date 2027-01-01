@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Sphericon.Generated.Analytics.AdLinks;
+using Sphericon.Generated.Analytics.Campaigns;
 using Sphericon.Generated.Analytics.Overview;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +17,16 @@ namespace Sphericon.Generated.Analytics
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AnalyticsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The adLinks property</summary>
+        public global::Sphericon.Generated.Analytics.AdLinks.AdLinksRequestBuilder AdLinks
+        {
+            get => new global::Sphericon.Generated.Analytics.AdLinks.AdLinksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The campaigns property</summary>
+        public global::Sphericon.Generated.Analytics.Campaigns.CampaignsRequestBuilder Campaigns
+        {
+            get => new global::Sphericon.Generated.Analytics.Campaigns.CampaignsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The overview property</summary>
         public global::Sphericon.Generated.Analytics.Overview.OverviewRequestBuilder Overview
         {

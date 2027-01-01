@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>A role in the Organization itself, which only the console gives and takes</summary>
+    /// <summary>A role in the Organization itself, which only the app gives and takes</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum OrganizationPersonOrganizationRole
     {

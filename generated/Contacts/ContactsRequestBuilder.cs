@@ -86,7 +86,7 @@ namespace Sphericon.Generated.Contacts
         /// <summary>
         /// Create a Contact
         /// </summary>
-        /// <returns>A <see cref="global::Sphericon.Generated.Models.ContactResource"/></returns>
+        /// <returns>A <see cref="global::Sphericon.Generated.Models.CreatedContact"/></returns>
         /// <param name="body">Request body for creating a contact</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -94,11 +94,11 @@ namespace Sphericon.Generated.Contacts
         /// <exception cref="global::Sphericon.Generated.Models.ProblemDetails">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Sphericon.Generated.Models.ContactResource?> PostAsync(global::Sphericon.Generated.Models.CreateContactInput body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Sphericon.Generated.Models.CreatedContact?> PostAsync(global::Sphericon.Generated.Models.CreateContactInput body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Sphericon.Generated.Models.ContactResource> PostAsync(global::Sphericon.Generated.Models.CreateContactInput body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Sphericon.Generated.Models.CreatedContact> PostAsync(global::Sphericon.Generated.Models.CreateContactInput body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -108,7 +108,7 @@ namespace Sphericon.Generated.Contacts
                 { "429", global::Sphericon.Generated.Models.ProblemDetails.CreateFromDiscriminatorValue },
                 { "XXX", global::Sphericon.Generated.Models.ProblemDetails.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.ContactResource>(requestInfo, global::Sphericon.Generated.Models.ContactResource.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.CreatedContact>(requestInfo, global::Sphericon.Generated.Models.CreatedContact.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List Contacts, a page at a time

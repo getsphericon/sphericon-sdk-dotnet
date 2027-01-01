@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>A trait of an item worth the importer&apos;s attention; the contact is stored all the same.`disposable_email`: an address at a throwaway mailbox provider. `role_email`: an address of afunction rather than a person, such as `info@` or `sales@`. `email_typo`: an address whose domainlooks like a typo of a big mailbox domain; it is never corrected, and `suggestedEmail` holds thelikely address. `consent_time_in_future`: a consent&apos;s`occurredAt` was in the future, so it was dropped and the consent recorded as given now.`keys_name_two_contacts`: another contact holds the item&apos;s `email` or `phone`. Each taken keywas left out, even if the matched contact had none. A skipped email verifies neither contact.`phone_consent_not_carried`: the item replaced a `phone`that had a confirmation and the new number has none, so consent to texts did not move with it andtexts to the contact stop until the new number is confirmed; the item is written, and the oldnumber keeps its confirmation. To avoid it, send `smsConsent` or `whatsappConsent` with the new number, or ask theperson to confirm it. A changed `email` raises no such warning.</summary>
+    /// <summary>A trait of an item worth the importer&apos;s attention; the contact is stored all the same.`disposable_email`: an address at a throwaway mailbox provider. `role_email`: an address of afunction rather than a person, such as `info@` or `sales@`. `email_typo`: an address whose domainlooks like a typo of a big mailbox domain; it is never corrected, and `suggestedEmail` holds thelikely address. `consent_time_in_future`: a consent&apos;s`occurredAt` was in the future, so it was dropped and the consent recorded as given now.`keys_name_two_contacts`: another contact holds the item&apos;s `email` or `phone`. Each taken keywas left out, even if the matched contact had none. A skipped email verifies neither contact.`phone_consent_not_carried`: the item replaced a `phone`that had a confirmation and the new number has none, so consent to texts did not move with it andtexts to the contact stop until the new number is confirmed; the item is written, and the oldnumber keeps its confirmation. To avoid it, send `smsConsent` or `whatsappConsent` with the new number, or ask theperson to confirm it. A changed `email` raises no such warning.`email_not_verified`: the item gave the contact an email address it did not have, and nobody has saidthat it is the person&apos;s; `emailConsent` does not say so. Marketing email skips the address while theWorkspace&apos;s `requireVerifiedAddress` is on. Once your site has verified it, send`emailVerified: true` with the `email`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ContactBatchWarning
     {
@@ -30,6 +30,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "phone_consent_not_carried")]
         #pragma warning disable CS1591
         Phone_consent_not_carried,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "email_not_verified")]
+        #pragma warning disable CS1591
+        Email_not_verified,
         #pragma warning restore CS1591
     }
 }

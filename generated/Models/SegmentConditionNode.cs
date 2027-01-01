@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AttributeLeaf"/>, <see cref="global::Sphericon.Generated.Models.BirthdayLeaf"/>, <see cref="global::Sphericon.Generated.Models.ChannelStateLeaf"/>, <see cref="global::Sphericon.Generated.Models.CustomFieldLeaf"/>, <see cref="global::Sphericon.Generated.Models.EngagementTrackingLeaf"/>, <see cref="global::Sphericon.Generated.Models.EventLeaf"/>, <see cref="global::Sphericon.Generated.Models.OrderLeaf"/>, <see cref="global::Sphericon.Generated.Models.SegmentCondition"/>, <see cref="global::Sphericon.Generated.Models.TagLeaf"/>
+    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AttributeLeaf"/>, <see cref="global::Sphericon.Generated.Models.BirthdayLeaf"/>, <see cref="global::Sphericon.Generated.Models.ChannelStateLeaf"/>, <see cref="global::Sphericon.Generated.Models.CustomFieldLeaf"/>, <see cref="global::Sphericon.Generated.Models.EngagementTrackingLeaf"/>, <see cref="global::Sphericon.Generated.Models.EventLeaf"/>, <see cref="global::Sphericon.Generated.Models.OrderLeaf"/>, <see cref="global::Sphericon.Generated.Models.SegmentCondition"/>, <see cref="global::Sphericon.Generated.Models.SourceDetailLeaf"/>, <see cref="global::Sphericon.Generated.Models.SourceLeaf"/>, <see cref="global::Sphericon.Generated.Models.TagLeaf"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SegmentConditionNode : IBackedModel, IComposedTypeWrapper, IParsable
@@ -144,6 +144,38 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("SegmentCondition", value); }
         }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.SourceDetailLeaf"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.SourceDetailLeaf? SourceDetailLeaf
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceDetailLeaf?>("SourceDetailLeaf"); }
+            set { BackingStore?.Set("SourceDetailLeaf", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.SourceDetailLeaf SourceDetailLeaf
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceDetailLeaf>("SourceDetailLeaf"); }
+            set { BackingStore?.Set("SourceDetailLeaf", value); }
+        }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.SourceLeaf"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.SourceLeaf? SourceLeaf
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceLeaf?>("SourceLeaf"); }
+            set { BackingStore?.Set("SourceLeaf", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.SourceLeaf SourceLeaf
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceLeaf>("SourceLeaf"); }
+            set { BackingStore?.Set("SourceLeaf", value); }
+        }
+#endif
         /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.TagLeaf"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -209,6 +241,14 @@ namespace Sphericon.Generated.Models
             {
                 result.SegmentCondition = new global::Sphericon.Generated.Models.SegmentCondition();
             }
+            else if("sourceDetail".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.SourceDetailLeaf = new global::Sphericon.Generated.Models.SourceDetailLeaf();
+            }
+            else if("source".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.SourceLeaf = new global::Sphericon.Generated.Models.SourceLeaf();
+            }
             else if("tag".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.TagLeaf = new global::Sphericon.Generated.Models.TagLeaf();
@@ -252,6 +292,14 @@ namespace Sphericon.Generated.Models
             else if(SegmentCondition != null)
             {
                 return SegmentCondition.GetFieldDeserializers();
+            }
+            else if(SourceDetailLeaf != null)
+            {
+                return SourceDetailLeaf.GetFieldDeserializers();
+            }
+            else if(SourceLeaf != null)
+            {
+                return SourceLeaf.GetFieldDeserializers();
             }
             else if(TagLeaf != null)
             {
@@ -297,6 +345,14 @@ namespace Sphericon.Generated.Models
             else if(SegmentCondition != null)
             {
                 writer.WriteObjectValue<global::Sphericon.Generated.Models.SegmentCondition>(null, SegmentCondition);
+            }
+            else if(SourceDetailLeaf != null)
+            {
+                writer.WriteObjectValue<global::Sphericon.Generated.Models.SourceDetailLeaf>(null, SourceDetailLeaf);
+            }
+            else if(SourceLeaf != null)
+            {
+                writer.WriteObjectValue<global::Sphericon.Generated.Models.SourceLeaf>(null, SourceLeaf);
             }
             else if(TagLeaf != null)
             {

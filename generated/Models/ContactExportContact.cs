@@ -147,6 +147,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("emailVerifiedAt", value); }
         }
 #endif
+        /// <summary>Whether the person confirmed it through a link of a Captured message: it then counts only for sends that a Test inbox captures</summary>
+        public bool? EmailVerifiedCaptured
+        {
+            get { return BackingStore?.Get<bool?>("emailVerifiedCaptured"); }
+            set { BackingStore?.Set("emailVerifiedCaptured", value); }
+        }
         /// <summary>How the email address was verified; null while it is not</summary>
         public global::Sphericon.Generated.Models.EmailVerifiedVia? EmailVerifiedVia
         {
@@ -306,6 +312,7 @@ namespace Sphericon.Generated.Models
                 { "customFields", n => { CustomFields = n.GetObjectValue<global::Sphericon.Generated.Models.JsonObject>(global::Sphericon.Generated.Models.JsonObject.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_email>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_email.CreateFromDiscriminatorValue); } },
                 { "emailVerifiedAt", n => { EmailVerifiedAt = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
+                { "emailVerifiedCaptured", n => { EmailVerifiedCaptured = n.GetBoolValue(); } },
                 { "emailVerifiedVia", n => { EmailVerifiedVia = n.GetEnumValue<global::Sphericon.Generated.Models.EmailVerifiedVia>(); } },
                 { "firstName", n => { FirstName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_firstName>(global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_firstName.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -333,6 +340,7 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.JsonObject>("customFields", CustomFields);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_email>("email", Email);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("emailVerifiedAt", EmailVerifiedAt);
+            writer.WriteBoolValue("emailVerifiedCaptured", EmailVerifiedCaptured);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.EmailVerifiedVia>("emailVerifiedVia", EmailVerifiedVia);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactExportContact.ContactExportContact_firstName>("firstName", FirstName);
             writer.WriteStringValue("id", Id);

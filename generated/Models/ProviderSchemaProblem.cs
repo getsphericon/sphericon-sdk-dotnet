@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>Why the app cannot take a Provider&apos;s setup schema; the console words each itself.</summary>
+    /// <summary>Why the app cannot take a Provider&apos;s setup schema; its page words each itself.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ProviderSchemaProblem
     {

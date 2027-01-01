@@ -34,7 +34,7 @@ namespace Sphericon.Generated.AdSpend.Item
         {
         }
         /// <summary>
-        /// Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+        /// Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -58,7 +58,7 @@ namespace Sphericon.Generated.AdSpend.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the console
+        /// Delete one row of ad spend. A row of an entry made by hand is refused with 409: a member changesthe entry in the app
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

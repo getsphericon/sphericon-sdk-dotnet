@@ -20,6 +20,22 @@ namespace Sphericon.Generated.Models
             get { return BackingStore.Get<IDictionary<string, object>>("AdditionalData") ?? new Dictionary<string, object>(); }
             set { BackingStore.Set("AdditionalData", value); }
         }
+        /// <summary>The automationId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EntityId? AutomationId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId?>("automationId"); }
+            set { BackingStore?.Set("automationId", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EntityId AutomationId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId>("automationId"); }
+            set { BackingStore?.Set("automationId", value); }
+        }
+#endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
         /// <summary>An id: a decimal string</summary>
@@ -76,6 +92,28 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("phone", value); }
         }
 #endif
+        /// <summary>The Sending source the person returned to</summary>
+        public global::Sphericon.Generated.Models.SendingSourceKind? Source
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SendingSourceKind?>("source"); }
+            set { BackingStore?.Set("source", value); }
+        }
+        /// <summary>The topicId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.EntityId? TopicId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId?>("topicId"); }
+            set { BackingStore?.Set("topicId", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.EntityId TopicId
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.EntityId>("topicId"); }
+            set { BackingStore?.Set("topicId", value); }
+        }
+#endif
         /// <summary>How the person returned</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -118,10 +156,13 @@ namespace Sphericon.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "automationId", n => { AutomationId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "contactId", n => { ContactId = n.GetStringValue(); } },
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.WhatsappResubscribedWebhookData.WhatsappResubscribedWebhookData_email>(global::Sphericon.Generated.Models.WhatsappResubscribedWebhookData.WhatsappResubscribedWebhookData_email.CreateFromDiscriminatorValue); } },
                 { "observedAt", n => { ObservedAt = n.GetDateTimeOffsetValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
+                { "source", n => { Source = n.GetEnumValue<global::Sphericon.Generated.Models.SendingSourceKind>(); } },
+                { "topicId", n => { TopicId = n.GetObjectValue<global::Sphericon.Generated.Models.EntityId>(global::Sphericon.Generated.Models.EntityId.CreateFromDiscriminatorValue); } },
                 { "via", n => { Via = n.GetStringValue(); } },
             };
         }
@@ -132,10 +173,13 @@ namespace Sphericon.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("automationId", AutomationId);
             writer.WriteStringValue("contactId", ContactId);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.WhatsappResubscribedWebhookData.WhatsappResubscribedWebhookData_email>("email", Email);
             writer.WriteDateTimeOffsetValue("observedAt", ObservedAt);
             writer.WriteStringValue("phone", Phone);
+            writer.WriteEnumValue<global::Sphericon.Generated.Models.SendingSourceKind>("source", Source);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.EntityId>("topicId", TopicId);
             writer.WriteStringValue("via", Via);
             writer.WriteAdditionalData(AdditionalData);
         }

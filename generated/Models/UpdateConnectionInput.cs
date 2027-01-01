@@ -32,6 +32,12 @@ namespace Sphericon.Generated.Models
 #endif
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
+        /// <summary>Count the deals won in this CRM from now on as Orders, which messages may then be credited with; one that leaves Won cancels its Order. False makes no more of them and removes none; omit to keep. True is refused for a Provider that reports no won deals</summary>
+        public bool? CountWonDeals
+        {
+            get { return BackingStore?.Get<bool?>("countWonDeals"); }
+            set { BackingStore?.Set("countWonDeals", value); }
+        }
         /// <summary>Provider limit: most messages per rolling 24 hours (1 to 100 000 000) for every Integration through the Connection together; null clears the limit, omit to keep</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -106,6 +112,7 @@ namespace Sphericon.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "authorization", n => { Authorization = n.GetObjectValue<global::Sphericon.Generated.Models.ConnectionSettings>(global::Sphericon.Generated.Models.ConnectionSettings.CreateFromDiscriminatorValue); } },
+                { "countWonDeals", n => { CountWonDeals = n.GetBoolValue(); } },
                 { "maxPerDay", n => { MaxPerDay = n.GetObjectValue<global::Sphericon.Generated.Models.MaxPerDay>(global::Sphericon.Generated.Models.MaxPerDay.CreateFromDiscriminatorValue); } },
                 { "maxPerSecond", n => { MaxPerSecond = n.GetObjectValue<global::Sphericon.Generated.Models.MaxPerSecond>(global::Sphericon.Generated.Models.MaxPerSecond.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -119,6 +126,7 @@ namespace Sphericon.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ConnectionSettings>("authorization", Authorization);
+            writer.WriteBoolValue("countWonDeals", CountWonDeals);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.MaxPerDay>("maxPerDay", MaxPerDay);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.MaxPerSecond>("maxPerSecond", MaxPerSecond);
             writer.WriteStringValue("name", Name);

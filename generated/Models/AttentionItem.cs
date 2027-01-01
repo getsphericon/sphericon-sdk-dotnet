@@ -116,7 +116,7 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.MailboxProvider?>("mailboxProvider"); }
             set { BackingStore?.Set("mailboxProvider", value); }
         }
-        /// <summary>The affected object, null when the console&apos;s item has no individual object.</summary>
+        /// <summary>The affected object, null when the app&apos;s item has no individual object.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.AttentionObject? Object

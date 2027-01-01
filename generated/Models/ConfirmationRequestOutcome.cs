@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>What became of a Confirmation request (ADR 0013): its email is on its way (`sent`), or the address already holds a Confirmation and gets none (`alreadyConfirmed`)</summary>
+    /// <summary>What became of a Confirmation request (ADR 0013): its email is on its way (`sent`), or the address already holds a Confirmation and is verified, and gets none (`alreadyConfirmed`)</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ConfirmationRequestOutcome
     {

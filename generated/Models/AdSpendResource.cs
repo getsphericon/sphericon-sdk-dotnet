@@ -147,7 +147,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("impressions", value); }
         }
 #endif
-        /// <summary>Where the row came from. Rows of two origins stand side by side</summary>
+        /// <summary>Where the row came from. Rows of two origins stand side by side, unless a Connection replaces the others</summary>
         public global::Sphericon.Generated.Models.AdSpendOrigin? Origin
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.AdSpendOrigin?>("origin"); }

@@ -47,6 +47,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Address_change,
         #pragma warning restore CS1591
+        [EnumMember(Value = "merge")]
+        #pragma warning disable CS1591
+        Merge,
+        #pragma warning restore CS1591
         [EnumMember(Value = "action")]
         #pragma warning disable CS1591
         Action,

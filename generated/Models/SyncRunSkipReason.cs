@@ -27,5 +27,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Record_unsupported,
         #pragma warning restore CS1591
+        [EnumMember(Value = "order_conflict")]
+        #pragma warning disable CS1591
+        Order_conflict,
+        #pragma warning restore CS1591
     }
 }

@@ -99,6 +99,14 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         WarehouseFeedFailing,
         #pragma warning restore CS1591
+        [EnumMember(Value = "adSpendReadingFailing")]
+        #pragma warning disable CS1591
+        AdSpendReadingFailing,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "adSpendOverlap")]
+        #pragma warning disable CS1591
+        AdSpendOverlap,
+        #pragma warning restore CS1591
         [EnumMember(Value = "sendingDomainNotBulkReady")]
         #pragma warning disable CS1591
         SendingDomainNotBulkReady,
@@ -122,6 +130,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "consentStatementMissing")]
         #pragma warning disable CS1591
         ConsentStatementMissing,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "verifiedAddressRuleHeldBack")]
+        #pragma warning disable CS1591
+        VerifiedAddressRuleHeldBack,
         #pragma warning restore CS1591
         [EnumMember(Value = "notifyCapReached")]
         #pragma warning disable CS1591

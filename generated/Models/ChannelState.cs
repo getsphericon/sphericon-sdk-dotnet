@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>A Destination&apos;s standing on its Channel as a Broadcast meets it (ADR 0213): `none` without aDestination on the Channel, `may_receive` where a Broadcast reaches it, `needs_confirmation` wherethe Channel asks a Confirmation it has not given, `opted_out` where it opted out of everything orof Broadcasts, and `suppressed` where a Suppression stands. An opt-out of one Automation leaves it`may_receive`. On Telegram a Contact reads as the chat that fares best.</summary>
+    /// <summary>A Destination&apos;s standing on its Channel as a Broadcast meets it (ADR 0213): `none` without aDestination on the Channel, `may_receive` where a Broadcast reaches it, `needs_confirmation` wherethe Channel asks a Confirmation it has not given, `not_verified` where an email address is not aVerified address and the Workspace requires one, `opted_out` where it opted out of everything orof Broadcasts, and `suppressed` where a Suppression stands. An opt-out of one Automation leaves it`may_receive`. On Telegram a Contact reads as the chat that fares best.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ChannelState
     {
@@ -18,6 +18,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "needs_confirmation")]
         #pragma warning disable CS1591
         Needs_confirmation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "not_verified")]
+        #pragma warning disable CS1591
+        Not_verified,
         #pragma warning restore CS1591
         [EnumMember(Value = "opted_out")]
         #pragma warning disable CS1591

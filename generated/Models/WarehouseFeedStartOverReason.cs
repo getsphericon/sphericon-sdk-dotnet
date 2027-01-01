@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>Why a table is loaded anew: it stood still for longer than deletions are remembered, the Instance&apos;s own database was moved to another server or restored from a backup, the table was dropped from the customer&apos;s database, or somebody asked for it.</summary>
+    /// <summary>Why a table is loaded anew: it stood still for longer than deletions are remembered, the Instance&apos;s own database was moved to another server or restored from a backup, the table was dropped from the customer&apos;s database, somebody asked for it, or a new version of the app writes columns that the rows sent before lack.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WarehouseFeedStartOverReason
     {
@@ -22,6 +22,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "by_hand")]
         #pragma warning disable CS1591
         By_hand,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "columns_gained")]
+        #pragma warning disable CS1591
+        Columns_gained,
         #pragma warning restore CS1591
     }
 }

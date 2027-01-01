@@ -34,7 +34,7 @@ namespace Sphericon.Generated.Workspace.ControlGroupReport
         {
         }
         /// <summary>
-        /// Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+        /// Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the app.
         /// </summary>
         /// <returns>A <see cref="global::Sphericon.Generated.Models.ControlGroupReport"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Sphericon.Generated.Workspace.ControlGroupReport
             return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.ControlGroupReport>(requestInfo, global::Sphericon.Generated.Models.ControlGroupReport.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the console.
+        /// Read the Control group report (ADR 0163): per period, the Contacts held back from everymarketing message and the rest, their net revenue per Contact, the share of them that ordered,their Orders per Contact and, per Result of the Results list, the share of them with it, witheach difference (the rest&apos;s minus the Control group&apos;s) and its 95% confidence interval. Use it,not credited figures, to tell what the marketing adds: a credited Order or Result may have comeanyway. Empty while the Control group was never on; only a personturns it on, resets it or changes its share, in the app.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -47,6 +47,18 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Warehouse_feedStart_over,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend_reading.enable")]
+        #pragma warning disable CS1591
+        Ad_spend_readingEnable,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend_reading.settle_overlap")]
+        #pragma warning disable CS1591
+        Ad_spend_readingSettle_overlap,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend_reading.turn_off")]
+        #pragma warning disable CS1591
+        Ad_spend_readingTurn_off,
+        #pragma warning restore CS1591
         [EnumMember(Value = "api_token.bootstrap")]
         #pragma warning disable CS1591
         Api_tokenBootstrap,

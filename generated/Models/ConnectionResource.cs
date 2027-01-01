@@ -182,6 +182,38 @@ namespace Sphericon.Generated.Models
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.ConnectionStatus?>("status"); }
             set { BackingStore?.Set("status", value); }
         }
+        /// <summary>Since when an Owner or Admin vouches for the subscribers of this service (ADR 0428): their email addresses count as verified, of those whose consent is recorded. Null while nobody does. Set in the app</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.Timestamp? SubscribersVouchedSince
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp?>("subscribersVouchedSince"); }
+            set { BackingStore?.Set("subscribersVouchedSince", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.Timestamp SubscribersVouchedSince
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("subscribersVouchedSince"); }
+            set { BackingStore?.Set("subscribersVouchedSince", value); }
+        }
+#endif
+        /// <summary>Since when the deals won in this CRM are counted as Orders (ADR 0426): one won earlier makes none, whenever it is reported. Null while they are not counted</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.Timestamp? WonDealsCountedSince
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp?>("wonDealsCountedSince"); }
+            set { BackingStore?.Set("wonDealsCountedSince", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.Timestamp WonDealsCountedSince
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.Timestamp>("wonDealsCountedSince"); }
+            set { BackingStore?.Set("wonDealsCountedSince", value); }
+        }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Sphericon.Generated.Models.ConnectionResource"/> and sets the default values.
         /// </summary>
@@ -223,6 +255,8 @@ namespace Sphericon.Generated.Models
                 { "settingsVersion", n => { SettingsVersion = n.GetIntValue(); } },
                 { "standing", n => { Standing = n.GetObjectValue<global::Sphericon.Generated.Models.ConnectionStanding>(global::Sphericon.Generated.Models.ConnectionStanding.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetEnumValue<global::Sphericon.Generated.Models.ConnectionStatus>(); } },
+                { "subscribersVouchedSince", n => { SubscribersVouchedSince = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
+                { "wonDealsCountedSince", n => { WonDealsCountedSince = n.GetObjectValue<global::Sphericon.Generated.Models.Timestamp>(global::Sphericon.Generated.Models.Timestamp.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -247,6 +281,8 @@ namespace Sphericon.Generated.Models
             writer.WriteIntValue("settingsVersion", SettingsVersion);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ConnectionStanding>("standing", Standing);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.ConnectionStatus>("status", Status);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("subscribersVouchedSince", SubscribersVouchedSince);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.Timestamp>("wonDealsCountedSince", WonDealsCountedSince);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

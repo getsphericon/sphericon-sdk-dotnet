@@ -23,5 +23,9 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Onsite_form,
         #pragma warning restore CS1591
+        [EnumMember(Value = "merge")]
+        #pragma warning disable CS1591
+        Merge,
+        #pragma warning restore CS1591
     }
 }

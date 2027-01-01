@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>Why an Outbound message was Skipped: final for its Destination, never retried. The first fiveare Send-eligibility&apos;s; a client switches over the list.</summary>
+    /// <summary>Why an Outbound message was Skipped: final for its Destination, never retried. The first sixare Send-eligibility&apos;s; a client switches over the list.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SkippedReason
     {
@@ -26,6 +26,10 @@ namespace Sphericon.Generated.Models
         [EnumMember(Value = "no_confirmation")]
         #pragma warning disable CS1591
         No_confirmation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "address_not_verified")]
+        #pragma warning disable CS1591
+        Address_not_verified,
         #pragma warning restore CS1591
         [EnumMember(Value = "no_destination")]
         #pragma warning disable CS1591

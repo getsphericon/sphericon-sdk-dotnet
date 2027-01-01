@@ -147,6 +147,22 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("firstName", value); }
         }
 #endif
+        /// <summary>What brought the contact first: its earliest visit seen or ad lead, a direct visit included. Nullwhen unknown: no visit or lead was seen, as of an imported contact or one that refused tracking, which is not `direct`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.ContactSource? FirstSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource?>("firstSource"); }
+            set { BackingStore?.Set("firstSource", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.ContactSource FirstSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource>("firstSource"); }
+            set { BackingStore?.Set("firstSource", value); }
+        }
+#endif
         /// <summary>Unique identifier</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -177,6 +193,22 @@ namespace Sphericon.Generated.Models
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactName>("lastName"); }
             set { BackingStore?.Set("lastName", value); }
+        }
+#endif
+        /// <summary>What brought the contact last: its latest visit or ad lead that was not direct, and a direct one onlywhen there is no other. Null when unknown. A change of the sources alone does not move `updatedAt` or `revision`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.ContactSource? LastSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource?>("lastSource"); }
+            set { BackingStore?.Set("lastSource", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.ContactSource LastSource
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.ContactSource>("lastSource"); }
+            set { BackingStore?.Set("lastSource", value); }
         }
 #endif
         /// <summary>BCP 47 language tag of the language the contact reads in</summary>
@@ -290,8 +322,10 @@ namespace Sphericon.Generated.Models
                 { "email", n => { Email = n.GetObjectValue<global::Sphericon.Generated.Models.EmailAddress>(global::Sphericon.Generated.Models.EmailAddress.CreateFromDiscriminatorValue); } },
                 { "emailVerified", n => { EmailVerified = n.GetBoolValue(); } },
                 { "firstName", n => { FirstName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
+                { "firstSource", n => { FirstSource = n.GetObjectValue<global::Sphericon.Generated.Models.ContactSource>(global::Sphericon.Generated.Models.ContactSource.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetObjectValue<global::Sphericon.Generated.Models.ContactName>(global::Sphericon.Generated.Models.ContactName.CreateFromDiscriminatorValue); } },
+                { "lastSource", n => { LastSource = n.GetObjectValue<global::Sphericon.Generated.Models.ContactSource>(global::Sphericon.Generated.Models.ContactSource.CreateFromDiscriminatorValue); } },
                 { "locale", n => { Locale = n.GetObjectValue<global::Sphericon.Generated.Models.LocaleTag>(global::Sphericon.Generated.Models.LocaleTag.CreateFromDiscriminatorValue); } },
                 { "phone", n => { Phone = n.GetObjectValue<global::Sphericon.Generated.Models.ContactResource.ContactResource_phone>(global::Sphericon.Generated.Models.ContactResource.ContactResource_phone.CreateFromDiscriminatorValue); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
@@ -316,8 +350,10 @@ namespace Sphericon.Generated.Models
             writer.WriteObjectValue<global::Sphericon.Generated.Models.EmailAddress>("email", Email);
             writer.WriteBoolValue("emailVerified", EmailVerified);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("firstName", FirstName);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactSource>("firstSource", FirstSource);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactName>("lastName", LastName);
+            writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactSource>("lastSource", LastSource);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.LocaleTag>("locale", Locale);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.ContactResource.ContactResource_phone>("phone", Phone);
             writer.WriteIntValue("revision", Revision);

@@ -34,7 +34,7 @@ namespace Sphericon.Generated.AdSpend.Batch
         {
         }
         /// <summary>
-        /// Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`.A row that is refused does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
+        /// Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`. A Connection that reads the samecampaigns and days deletes your rows when a member chose so, and else both are added up.A row that breaks this schema, such as negative `clicks` or a too long `campaignId`, refuses thewhole request. A row refused for another reason does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
         /// </summary>
         /// <returns>A <see cref="global::Sphericon.Generated.Models.UpsertAdSpendResult"/></returns>
         /// <param name="body">Request body for keeping ad spend in batch</param>
@@ -61,7 +61,7 @@ namespace Sphericon.Generated.AdSpend.Batch
             return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.UpsertAdSpendResult>(requestInfo, global::Sphericon.Generated.Models.UpsertAdSpendResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`.A row that is refused does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
+        /// Keep what advertising campaigns spent, up to 1000 rows of a campaign and a day. A row you sendagain replaces the one before, so send the last days again whenever the platform corrects them. Aday the platform no longer reports is sent as a row that spent `0`. A Connection that reads the samecampaigns and days deletes your rows when a member chose so, and else both are added up.A row that breaks this schema, such as negative `clicks` or a too long `campaignId`, refuses thewhole request. A row refused for another reason does not stop the others. Two rows of one request for the same account,campaign and day are both refused: add up what they spent first.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request body for keeping ad spend in batch</param>

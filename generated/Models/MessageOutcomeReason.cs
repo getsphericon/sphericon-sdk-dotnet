@@ -28,6 +28,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         No_confirmation,
         #pragma warning restore CS1591
+        [EnumMember(Value = "address_not_verified")]
+        #pragma warning disable CS1591
+        Address_not_verified,
+        #pragma warning restore CS1591
         [EnumMember(Value = "no_destination")]
         #pragma warning disable CS1591
         No_destination,

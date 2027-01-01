@@ -72,7 +72,7 @@ namespace Sphericon.Generated.Organizations.Item.Workspaces
             return await RequestAdapter.SendAsync<global::Sphericon.Generated.Models.OrganizationWorkspacePage>(requestInfo, global::Sphericon.Generated.Models.OrganizationWorkspacePage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+        /// Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
         /// </summary>
         /// <returns>A <see cref="global::Sphericon.Generated.Models.CreatedOrganizationWorkspace"/></returns>
         /// <param name="body">A Workspace to create in the Organization</param>
@@ -118,7 +118,7 @@ namespace Sphericon.Generated.Organizations.Item.Workspaces
             return requestInfo;
         }
         /// <summary>
-        /// Create a Workspace in the Organization, by the rules of the console. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
+        /// Create a Workspace in the Organization, by the rules of the app. It needs an Owner, who isan Organization Owner. It may answer with one API token of the new Workspace. A token&apos;s secret isanswered once: when the answer of a request with an `Idempotency-Key` was lost on the server, arepeat answers the Workspace that request made, with a null`apiToken`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">A Workspace to create in the Organization</param>

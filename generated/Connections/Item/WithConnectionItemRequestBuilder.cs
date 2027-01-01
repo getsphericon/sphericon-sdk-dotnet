@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Sphericon.Generated.Connections.Item.AdSpendReading;
 using Sphericon.Generated.Connections.Item.Authorization;
 using Sphericon.Generated.Connections.Item.BusinessEventDeliveries;
 using Sphericon.Generated.Connections.Item.Checks;
@@ -27,6 +28,11 @@ namespace Sphericon.Generated.Connections.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithConnectionItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The adSpendReading property</summary>
+        public global::Sphericon.Generated.Connections.Item.AdSpendReading.AdSpendReadingRequestBuilder AdSpendReading
+        {
+            get => new global::Sphericon.Generated.Connections.Item.AdSpendReading.AdSpendReadingRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The authorization property</summary>
         public global::Sphericon.Generated.Connections.Item.Authorization.AuthorizationRequestBuilder Authorization
         {

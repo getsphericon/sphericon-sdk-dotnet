@@ -54,6 +54,12 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("hosts", value); }
         }
 #endif
+        /// <summary>How many contacts of the segment are left out of `recipients` for one reason alone: their email address is not a Verified address (ADR 0428). A contact left out for an earlier reason, such as an opt-out, is not in it. Absent when nobody is, and on a channel other than email</summary>
+        public int? LeftOutUnverified
+        {
+            get { return BackingStore?.Get<int?>("leftOutUnverified"); }
+            set { BackingStore?.Set("leftOutUnverified", value); }
+        }
         /// <summary>The recipients the broadcast would take now, the count Schedule answers (ADR 0149): absent while no audience is chosen or the audience cannot be counted</summary>
         public int? Recipients
         {
@@ -170,6 +176,7 @@ namespace Sphericon.Generated.Models
             {
                 { "authors", n => { Authors = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.Author>(global::Sphericon.Generated.Models.Author.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "hosts", n => { Hosts = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewHost>(global::Sphericon.Generated.Models.ReviewHost.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "leftOutUnverified", n => { LeftOutUnverified = n.GetIntValue(); } },
                 { "recipients", n => { Recipients = n.GetIntValue(); } },
                 { "refusals", n => { Refusals = n.GetCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewRefusal>(global::Sphericon.Generated.Models.ReviewRefusal.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
@@ -189,6 +196,7 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.Author>("authors", Authors);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewHost>("hosts", Hosts);
+            writer.WriteIntValue("leftOutUnverified", LeftOutUnverified);
             writer.WriteIntValue("recipients", Recipients);
             writer.WriteCollectionOfObjectValues<global::Sphericon.Generated.Models.ReviewRefusal>("refusals", Refusals);
             writer.WriteIntValue("revision", Revision);

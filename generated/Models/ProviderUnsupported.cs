@@ -22,7 +22,7 @@ namespace Sphericon.Generated.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Why the app cannot take a Provider&apos;s setup schema; the console words each itself.</summary>
+        /// <summary>Why the app cannot take a Provider&apos;s setup schema; its page words each itself.</summary>
         public global::Sphericon.Generated.Models.ProviderSchemaProblem? Problem
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.ProviderSchemaProblem?>("problem"); }

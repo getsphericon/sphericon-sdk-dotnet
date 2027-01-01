@@ -22,18 +22,34 @@ namespace Sphericon.Generated.Models
         }
         /// <summary>Stores model information.</summary>
         public IBackingStore BackingStore { get; private set; }
-        /// <summary>Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one, the Workspace does not require confirmed opt-in and noperson has stated, in the console&apos;s Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.</summary>
+        /// <summary>Whether a Consent statement (ADR 0268) is still required before marketing email is armed:true while the Instance asks for one and no person has stated, in the app&apos;s Workspace settings, that its list agreed to receive itsmarketing. While true, Schedule and Send of an email Broadcast and Publish of an Automation withan email send step are a 409 consent_statement_required. Read-only: only a person states it.</summary>
         public bool? ConsentStatementRequired
         {
             get { return BackingStore?.Get<bool?>("consentStatementRequired"); }
             set { BackingStore?.Set("consentStatementRequired", value); }
         }
-        /// <summary>The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theconsole&apos;s Workspace settings.</summary>
+        /// <summary>The Engagement tracking default (ADR 0120): whether a Destination with no Engagement trackingconsent recorded has its opens and clicks tracked. Read-only: only a person changes it, in theapp&apos;s Workspace settings.</summary>
         public global::Sphericon.Generated.Models.EngagementTrackingDecision? EngagementTrackingDefault
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.EngagementTrackingDecision?>("engagementTrackingDefault"); }
             set { BackingStore?.Set("engagementTrackingDefault", value); }
         }
+        /// <summary>The hostnames that are never a source of a contact, each with its subdomains, beside the commonpayment and sign-in pages, the visited site&apos;s own domain and `linkIdentityHosts` (ADR 0425).Read-only: only a person changes them, in the app&apos;s tracking settings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExcludedReferrers
+        {
+            get { return BackingStore?.Get<List<string>?>("excludedReferrers"); }
+            set { BackingStore?.Set("excludedReferrers", value); }
+        }
+#nullable restore
+#else
+        public List<string> ExcludedReferrers
+        {
+            get { return BackingStore?.Get<List<string>>("excludedReferrers"); }
+            set { BackingStore?.Set("excludedReferrers", value); }
+        }
+#endif
         /// <summary>The Workspace id: its short opaque public address</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,7 +66,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
-        /// <summary>Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient&apos;s contact. Read-only: only a person changes it, in the console&apos;s tracking settings.</summary>
+        /// <summary>Whether the click of a tracked link adds a Link identity token to a destination on one of`linkIdentityHosts` (ADR 0160), so the tracker there binds the anonymous visitor to therecipient&apos;s contact. Read-only: only a person changes it, in the app&apos;s tracking settings.</summary>
         public bool? LinkIdentityEnabled
         {
             get { return BackingStore?.Get<bool?>("linkIdentityEnabled"); }
@@ -88,7 +104,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("name", value); }
         }
 #endif
-        /// <summary>The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the console&apos;s Workspace settings.</summary>
+        /// <summary>The physical postal address printed in the footer of every marketing email (ADR 0156); nullwhile the Workspace has none, and then Schedule of an email Broadcast and Publish of anAutomation with an email send step are a 409 postal_address_required. Read-only: only a personsets it, in the app&apos;s Workspace settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Sphericon.Generated.Models.PostalAddress? PostalAddress
@@ -104,11 +120,11 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("postalAddress", value); }
         }
 #endif
-        /// <summary>Whether email reaches an address only once it holds a Confirmation (confirmed opt-in, ADR0013); off, email is single opt-in by the Workspace&apos;s choice. Read-only: only a person turns iton, in the console&apos;s Workspace settings, affirming that the current mailable list consented.</summary>
-        public bool? RequireConfirmedOptIn
+        /// <summary>Whether marketing email goes only to a Verified address (`emailVerified` of the contact, ADR0428): an address that is not is skipped with `address_not_verified`. Off, no address is held backfor being unverified. On in a new Workspace. Read-only: only a person changes it, in the app&apos;s Workspace settings.</summary>
+        public bool? RequireVerifiedAddress
         {
-            get { return BackingStore?.Get<bool?>("requireConfirmedOptIn"); }
-            set { BackingStore?.Set("requireConfirmedOptIn", value); }
+            get { return BackingStore?.Get<bool?>("requireVerifiedAddress"); }
+            set { BackingStore?.Set("requireVerifiedAddress", value); }
         }
         /// <summary>The revision of the Workspace this answer shows (ADR 0119)</summary>
         public int? Revision
@@ -176,12 +192,13 @@ namespace Sphericon.Generated.Models
             {
                 { "consentStatementRequired", n => { ConsentStatementRequired = n.GetBoolValue(); } },
                 { "engagementTrackingDefault", n => { EngagementTrackingDefault = n.GetEnumValue<global::Sphericon.Generated.Models.EngagementTrackingDecision>(); } },
+                { "excludedReferrers", n => { ExcludedReferrers = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "linkIdentityEnabled", n => { LinkIdentityEnabled = n.GetBoolValue(); } },
                 { "linkIdentityHosts", n => { LinkIdentityHosts = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "postalAddress", n => { PostalAddress = n.GetObjectValue<global::Sphericon.Generated.Models.PostalAddress>(global::Sphericon.Generated.Models.PostalAddress.CreateFromDiscriminatorValue); } },
-                { "requireConfirmedOptIn", n => { RequireConfirmedOptIn = n.GetBoolValue(); } },
+                { "requireVerifiedAddress", n => { RequireVerifiedAddress = n.GetBoolValue(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
                 { "sendCap", n => { SendCap = n.GetObjectValue<global::Sphericon.Generated.Models.SendCap>(global::Sphericon.Generated.Models.SendCap.CreateFromDiscriminatorValue); } },
                 { "timezone", n => { Timezone = n.GetStringValue(); } },
@@ -196,12 +213,13 @@ namespace Sphericon.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("consentStatementRequired", ConsentStatementRequired);
             writer.WriteEnumValue<global::Sphericon.Generated.Models.EngagementTrackingDecision>("engagementTrackingDefault", EngagementTrackingDefault);
+            writer.WriteCollectionOfPrimitiveValues<string>("excludedReferrers", ExcludedReferrers);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("linkIdentityEnabled", LinkIdentityEnabled);
             writer.WriteCollectionOfPrimitiveValues<string>("linkIdentityHosts", LinkIdentityHosts);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.PostalAddress>("postalAddress", PostalAddress);
-            writer.WriteBoolValue("requireConfirmedOptIn", RequireConfirmedOptIn);
+            writer.WriteBoolValue("requireVerifiedAddress", RequireVerifiedAddress);
             writer.WriteIntValue("revision", Revision);
             writer.WriteObjectValue<global::Sphericon.Generated.Models.SendCap>("sendCap", SendCap);
             writer.WriteStringValue("timezone", Timezone);

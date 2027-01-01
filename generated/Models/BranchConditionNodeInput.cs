@@ -9,7 +9,7 @@ using System;
 namespace Sphericon.Generated.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AttributeLeafInput"/>, <see cref="global::Sphericon.Generated.Models.BirthdayLeafInput"/>, <see cref="global::Sphericon.Generated.Models.BranchConditionInput"/>, <see cref="global::Sphericon.Generated.Models.BranchPropertyLeafInput"/>, <see cref="global::Sphericon.Generated.Models.ChannelStateLeafInput"/>, <see cref="global::Sphericon.Generated.Models.CustomFieldLeafInput"/>, <see cref="global::Sphericon.Generated.Models.EngagementTrackingLeafInput"/>, <see cref="global::Sphericon.Generated.Models.EventLeafInput"/>, <see cref="global::Sphericon.Generated.Models.OrderLeafInput"/>, <see cref="global::Sphericon.Generated.Models.StepMessageLeafInput"/>, <see cref="global::Sphericon.Generated.Models.TagLeafInput"/>
+    /// Composed type wrapper for classes <see cref="global::Sphericon.Generated.Models.AttributeLeafInput"/>, <see cref="global::Sphericon.Generated.Models.BirthdayLeafInput"/>, <see cref="global::Sphericon.Generated.Models.BranchConditionInput"/>, <see cref="global::Sphericon.Generated.Models.BranchPropertyLeafInput"/>, <see cref="global::Sphericon.Generated.Models.ChannelStateLeafInput"/>, <see cref="global::Sphericon.Generated.Models.CustomFieldLeafInput"/>, <see cref="global::Sphericon.Generated.Models.EngagementTrackingLeafInput"/>, <see cref="global::Sphericon.Generated.Models.EventLeafInput"/>, <see cref="global::Sphericon.Generated.Models.OrderLeafInput"/>, <see cref="global::Sphericon.Generated.Models.SourceDetailLeafInput"/>, <see cref="global::Sphericon.Generated.Models.SourceLeafInput"/>, <see cref="global::Sphericon.Generated.Models.StepMessageLeafInput"/>, <see cref="global::Sphericon.Generated.Models.TagLeafInput"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BranchConditionNodeInput : IBackedModel, IComposedTypeWrapper, IParsable
@@ -160,6 +160,38 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("OrderLeafInput", value); }
         }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.SourceDetailLeafInput"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.SourceDetailLeafInput? SourceDetailLeafInput
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceDetailLeafInput?>("SourceDetailLeafInput"); }
+            set { BackingStore?.Set("SourceDetailLeafInput", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.SourceDetailLeafInput SourceDetailLeafInput
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceDetailLeafInput>("SourceDetailLeafInput"); }
+            set { BackingStore?.Set("SourceDetailLeafInput", value); }
+        }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.SourceLeafInput"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Sphericon.Generated.Models.SourceLeafInput? SourceLeafInput
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceLeafInput?>("SourceLeafInput"); }
+            set { BackingStore?.Set("SourceLeafInput", value); }
+        }
+#nullable restore
+#else
+        public global::Sphericon.Generated.Models.SourceLeafInput SourceLeafInput
+        {
+            get { return BackingStore?.Get<global::Sphericon.Generated.Models.SourceLeafInput>("SourceLeafInput"); }
+            set { BackingStore?.Set("SourceLeafInput", value); }
+        }
+#endif
         /// <summary>Composed type representation for type <see cref="global::Sphericon.Generated.Models.StepMessageLeafInput"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -245,6 +277,14 @@ namespace Sphericon.Generated.Models
             {
                 result.OrderLeafInput = new global::Sphericon.Generated.Models.OrderLeafInput();
             }
+            else if("sourceDetail".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.SourceDetailLeafInput = new global::Sphericon.Generated.Models.SourceDetailLeafInput();
+            }
+            else if("source".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                result.SourceLeafInput = new global::Sphericon.Generated.Models.SourceLeafInput();
+            }
             else if("stepMessage".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 result.StepMessageLeafInput = new global::Sphericon.Generated.Models.StepMessageLeafInput();
@@ -296,6 +336,14 @@ namespace Sphericon.Generated.Models
             else if(OrderLeafInput != null)
             {
                 return OrderLeafInput.GetFieldDeserializers();
+            }
+            else if(SourceDetailLeafInput != null)
+            {
+                return SourceDetailLeafInput.GetFieldDeserializers();
+            }
+            else if(SourceLeafInput != null)
+            {
+                return SourceLeafInput.GetFieldDeserializers();
             }
             else if(StepMessageLeafInput != null)
             {
@@ -349,6 +397,14 @@ namespace Sphericon.Generated.Models
             else if(OrderLeafInput != null)
             {
                 writer.WriteObjectValue<global::Sphericon.Generated.Models.OrderLeafInput>(null, OrderLeafInput);
+            }
+            else if(SourceDetailLeafInput != null)
+            {
+                writer.WriteObjectValue<global::Sphericon.Generated.Models.SourceDetailLeafInput>(null, SourceDetailLeafInput);
+            }
+            else if(SourceLeafInput != null)
+            {
+                writer.WriteObjectValue<global::Sphericon.Generated.Models.SourceLeafInput>(null, SourceLeafInput);
             }
             else if(StepMessageLeafInput != null)
             {

@@ -75,7 +75,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("id", value); }
         }
 #endif
-        /// <summary>What runs: a Member&apos;s import, the schedule&apos;s reconciliation, or a load of a Warehouse feed.</summary>
+        /// <summary>What runs: a Member&apos;s import, the schedule&apos;s reconciliation, a load of a Warehouse feed, or a read of ad spend.</summary>
         public global::Sphericon.Generated.Models.SyncRunKind? Kind
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.SyncRunKind?>("kind"); }
