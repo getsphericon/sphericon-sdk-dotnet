@@ -8,6 +8,7 @@ using Microsoft.Kiota.Serialization.Json;
 using Microsoft.Kiota.Serialization.Multipart;
 using Microsoft.Kiota.Serialization.Text;
 using Sphericon.Generated.AdSpend;
+using Sphericon.Generated.AdSpendLoads;
 using Sphericon.Generated.Analytics;
 using Sphericon.Generated.Attention;
 using Sphericon.Generated.AuditEntries;
@@ -75,6 +76,11 @@ namespace Sphericon.Generated
         public global::Sphericon.Generated.AdSpend.AdSpendRequestBuilder AdSpend
         {
             get => new global::Sphericon.Generated.AdSpend.AdSpendRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The adSpendLoads property</summary>
+        public global::Sphericon.Generated.AdSpendLoads.AdSpendLoadsRequestBuilder AdSpendLoads
+        {
+            get => new global::Sphericon.Generated.AdSpendLoads.AdSpendLoadsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The analytics property</summary>
         public global::Sphericon.Generated.Analytics.AnalyticsRequestBuilder Analytics

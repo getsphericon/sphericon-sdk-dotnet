@@ -19,6 +19,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Api,
         #pragma warning restore CS1591
+        [EnumMember(Value = "account")]
+        #pragma warning disable CS1591
+        Account,
+        #pragma warning restore CS1591
         [EnumMember(Value = "start")]
         #pragma warning disable CS1591
         Start,

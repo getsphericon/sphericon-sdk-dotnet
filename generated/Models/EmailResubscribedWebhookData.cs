@@ -98,7 +98,7 @@ namespace Sphericon.Generated.Models
             set { BackingStore?.Set("topicId", value); }
         }
 #endif
-        /// <summary>How it returned: `confirmation`, `page` for the Preference page, or `api` where the customer&apos;s server lifted an opt-out it recorded (ADR 0270)</summary>
+        /// <summary>How it returned: `confirmation`, `page` for the Preference page, `api` where the customer&apos;s server lifted an opt-out it recorded (ADR 0270), or `account` where a User of the Instance agreed to the operator&apos;s mailings again in their account settings (ADR 0231)</summary>
         public global::Sphericon.Generated.Models.ConsentReturnVia? Via
         {
             get { return BackingStore?.Get<global::Sphericon.Generated.Models.ConsentReturnVia?>("via"); }

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Sphericon.Generated.Models
 {
-    /// <summary>What an Erasure request named the person by; `user_id` is the Instance erasing the Internal Contact of a deleted User</summary>
+    /// <summary>What an Erasure request named the person by; `user_id` is the Instance erasing the Contact of a deleted User</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ErasureIdentifierKind
     {

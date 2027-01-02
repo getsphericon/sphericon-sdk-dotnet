@@ -643,6 +643,10 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Ad_spendImport,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ad_spend.undo_import")]
+        #pragma warning disable CS1591
+        Ad_spendUndo_import,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ad_spend.delete")]
         #pragma warning disable CS1591
         Ad_spendDelete,

@@ -23,10 +23,6 @@ namespace Sphericon.Generated.Models
         #pragma warning disable CS1591
         Import,
         #pragma warning restore CS1591
-        [EnumMember(Value = "instance")]
-        #pragma warning disable CS1591
-        Instance,
-        #pragma warning restore CS1591
         [EnumMember(Value = "event_source")]
         #pragma warning disable CS1591
         Event_source,
