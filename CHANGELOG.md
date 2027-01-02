@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/getsphericon/sphericon-sdk-dotnet/compare/v0.4.0...v0.5.0) (2027-01-02)
+
+
+### Features
+
+* generate from Sphericon v0.34.0 ([2843e38](https://github.com/getsphericon/sphericon-sdk-dotnet/commit/2843e386c4a5b84c64fc49d8ed5fc0007583c61b))
+* generate from Sphericon v0.35.0 ([6d4b61d](https://github.com/getsphericon/sphericon-sdk-dotnet/commit/6d4b61df8390de09822ee896db02e5937cc2e014))
+
 ## [0.4.0](https://github.com/getsphericon/sphericon-sdk-dotnet/compare/v0.3.0...v0.4.0) (2026-12-31)
 
 
